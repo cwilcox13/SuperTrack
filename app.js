@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="112";
+const VERSION="113";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
 const OFFER=TYPES.filter(t=>!t[3]);
@@ -618,13 +618,16 @@ const nice=d=>{if(!d)return "";const t=new Date(d+"T12:00:00");return isNaN(t)?d
 /* ---- haptics: a tap you can feel when you start or finish something, or mark an episode or chapter.
    Android vibrates; iPhone has no vibration API for web apps, so a hidden iOS switch is flipped, which gives the
    system's own tick (iOS 18 and later) */
-let hapOn=true,hapEl=null;
+let hapOn=true;
 function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14,70,24]}[kind]||[10];
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(!ios&&navigator.vibrate){try{navigator.vibrate(pat)}catch(e){}return}
   if(!ios)return;
-  if(!hapEl){hapEl=document.createElement("label");hapEl.setAttribute("aria-hidden","true");hapEl.className="hap";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;hapEl.appendChild(i);document.body.appendChild(hapEl)}
-  try{hapEl.click();if(pat.length>1)setTimeout(()=>{try{hapEl.click()}catch(e){}},110)}catch(e){}}
+  /* a fresh hidden switch each time, put inside any open pop-up (everything outside a pop-up is switched off while it's open) */
+  const tick=()=>{try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";
+    const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);
+    const host=[...document.querySelectorAll("dialog[open]")].pop()||document.head;host.appendChild(l);l.click();l.remove()}catch(e){}};
+  tick();if(pat.length>1)setTimeout(tick,120)}
 async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);
   {const n0=Object.keys(x.w||{}).length,n1=Object.keys(y.w||{}).length;
     haptic(y.st==="done"&&x.st!=="done"?"finish":x.st==="want"&&y.st==="doing"?"start":n1>n0?"tick":"")}items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
