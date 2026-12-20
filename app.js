@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="110";
+const VERSION="111";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
 const OFFER=TYPES.filter(t=>!t[3]);
@@ -164,7 +164,18 @@ const moreObs="IntersectionObserver" in window?new IntersectionObserver(es=>{if(
 function showMore(){shown+=PAGE;render()}
 const emptyTxt=()=>(ftype==="old"?"No older entries":"No "+plural(label(ftype)).toLowerCase().replace(/^tv/,"TV"))+" "+{now:"on your list.",doing:"in progress.",done:"finished yet."}[tab];
 function resetRender(){shown=PAGE;render()}
-function render(){$("recs").classList.toggle("hide",ftype!=="show");
+/* Rebuilding the list while a finger is down swaps the row out from under it, and the phone then drops the tap.
+   Background updates (posters, episode lists, release dates) wait until the touch is over. */
+let touching=0,touchT=0,renderWait=false;
+document.addEventListener("touchstart",()=>{touching++;clearTimeout(touchT)},{passive:true,capture:true});
+const touchOff=e=>{touching=Math.max(0,e.touches?e.touches.length:0);clearTimeout(touchT);touchT=setTimeout(()=>{touchT=0;if(touching)return;if(renderWait){renderWait=false;renderNow()}const w=idleWait.splice(0);for(const f of w)try{f()}catch(e){}},150)};
+/* other background changes to what's on screen wait the same way */
+const idleWait=[];const whenIdle=f=>{if(touching||touchT)idleWait.push(f);else f()};
+document.addEventListener("touchend",touchOff,{passive:true,capture:true});document.addEventListener("touchcancel",touchOff,{passive:true,capture:true});
+/* what a tap itself changes still shows at once */
+let userAct=false;for(const ev of ["click","change","input","submit","keydown"])document.addEventListener(ev,()=>{userAct=true;setTimeout(()=>{userAct=false},0)},true);
+function render(){if(!userAct&&(touching||touchT)){renderWait=true;return}renderWait=false;renderNow()}
+function renderNow(){$("recs").classList.toggle("hide",ftype!=="show");
   sortOpts();
   const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,so=$("so").value;
   drawChips(!!q);
@@ -886,7 +897,7 @@ async function fetchPoster(id){
     /* the image host didn't allow saving a copy: show it straight from there instead */
     await patchItem(id,{pi:{u:url,b:0,at:Date.now()}});
   }
-  paintPoster(id);if(eid===id&&$("edlg").open)drawEps();bnRedraw(id);
+  whenIdle(()=>{paintPoster(id);if(eid===id&&$("edlg").open)drawEps();bnRedraw(id)});
 }
 function paintPoster(id){
   const row=[...$("list").children].find(e=>e.dataset&&e.dataset.id===id),x=items.get(id);if(!row||!x)return;
