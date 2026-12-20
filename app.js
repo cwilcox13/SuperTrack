@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="111";
+const VERSION="112";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
 const OFFER=TYPES.filter(t=>!t[3]);
@@ -615,7 +615,19 @@ function progress(x){let tot=0,seen=0,next=null,up=null;const ss=seasonsOf(x).fi
   return {tot,seen,next,up,ss}}
 const epName=(a,e)=>"S"+a+"E"+e;
 const nice=d=>{if(!d)return "";const t=new Date(d+"T12:00:00");return isNaN(t)?d:t.toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"})};
-async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
+/* ---- haptics: a tap you can feel when you start or finish something, or mark an episode or chapter.
+   Android vibrates; iPhone has no vibration API for web apps, so a hidden iOS switch is flipped, which gives the
+   system's own tick (iOS 18 and later) */
+let hapOn=true,hapEl=null;
+function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14,70,24]}[kind]||[10];
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(!ios&&navigator.vibrate){try{navigator.vibrate(pat)}catch(e){}return}
+  if(!ios)return;
+  if(!hapEl){hapEl=document.createElement("label");hapEl.setAttribute("aria-hidden","true");hapEl.className="hap";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;hapEl.appendChild(i);document.body.appendChild(hapEl)}
+  try{hapEl.click();if(pat.length>1)setTimeout(()=>{try{hapEl.click()}catch(e){}},110)}catch(e){}}
+async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);
+  {const n0=Object.keys(x.w||{}).length,n1=Object.keys(y.w||{}).length;
+    haptic(y.st==="done"&&x.st!=="done"?"finish":x.st==="want"&&y.st==="doing"?"start":n1>n0?"tick":"")}items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
 /* watching the last episode of a show that has ended marks it Finished */
 /* an ended show you're caught up on is Finished, dated by the last episode you watched (or today if no dates are known) */
 function autoFinish(y){if(y.type==="show"&&y.tv&&y.tv.st==="Ended"&&y.st!=="done"&&y.st!=="drop"){const p=progress(y);if(p.tot&&!p.next&&!p.up){y.st="done";if(!y.d)y.d=Object.values(y.w).filter(Boolean).sort().pop()||today()}}}
@@ -659,11 +671,11 @@ $("list").addEventListener("change",e=>{const s=e.target.closest(".pfsel");if(!s
   if(s.value==="__other"){const x=items.get(id);s.value=x&&x.pf||"";askPlatform(id,true);return}setPlatform(id,s.value)});
 $("pdlg").addEventListener("click",e=>{if(e.target===$("pdlg"))$("pdlg").close()});
 function finishItem(id){const x=items.get(id);if(!x||x.st!=="doing")return;const y=clean({...x,st:"done",d:today(),up:Date.now(),...(x.type==="manga"&&x.ml&&x.ml.ast==="FINISHED"?{mc:{c:x.ml.ch||(x.mc&&x.mc.c)||0,v:x.ml.vo||(x.mc&&x.mc.v)||0}}:{})});
-  items.set(id,y);render();put(id,y);
+  items.set(id,y);render();put(id,y);haptic("finish");
   toast("Finished “"+x.t.slice(0,30)+"”. Moved to Finished",()=>{items.set(id,x);render();put(id,x)});askRating(id,x)}
 function startItem(id,pf){const x=items.get(id);if(!x||x.st!=="want")return;
   if(PLAT[x.type]&&pf===undefined){askPlatform(id);return}const y=clean({...x,st:"doing",up:Date.now(),...(pf?{pf}:{})});
-  items.set(id,y);render();put(id,y);
+  items.set(id,y);render();put(id,y);haptic("start");
   toast("Started “"+x.t.slice(0,30)+"”"+(y.pf?" on "+y.pf:"")+". Moved to In progress",()=>{items.set(id,x);render();put(id,x)})}
 async function quickMark(id){const x=items.get(id);const p=x&&progress(x);if(!p||!p.next)return;const k=epKey(...p.next);
   const y0=await changeShow(id,watch(k,today()));const y=items.get(id);
@@ -746,7 +758,8 @@ function mcBits(id,x){const t=mcTot(x),c=(x.mc&&x.mc.c)||0,v=(x.mc&&x.mc.v)||0;
   return [meta,bar,btn]}
 async function nextChapter(id){const x=items.get(id);if(!x||x.type!=="manga")return;const t=mcTot(x),vol=byVol(x),c0=(x.mc&&x.mc.c)||0,v0=(x.mc&&x.mc.v)||0;
   const n=Math.floor(vol?v0:c0)+1,tot=vol?t.vo:t.ch,word=vol?"volume":"chapter";
-  const y=clean({...x,mc:vol?{c:c0,v:n}:{c:n,v:v0},st:x.st==="want"?"doing":x.st,up:Date.now()});items.set(id,y);render();await put(id,y);
+  const y=clean({...x,mc:vol?{c:c0,v:n}:{c:n,v:v0},st:x.st==="want"?"doing":x.st,up:Date.now()});items.set(id,y);render();
+  if(!(t.done&&tot&&n>=tot))haptic(x.st==="want"?"start":"tick");await put(id,y);
   const undo=()=>{items.set(id,x);render();put(id,x)};
   if(t.done&&tot&&n>=tot){finishItem(id);const z=items.get(id);if(z&&z.st==="done")toast("Read "+word+" "+n+", the last one: marked Finished",undo);return}
   toast("Read "+word+" "+n+" of “"+x.t.slice(0,30)+"”"+(tot?" · "+(tot-n)+" left":""),undo)}
@@ -847,6 +860,7 @@ $("ndlg").addEventListener("close",newsDone);
 $("nok").onclick=()=>$("ndlg").close();
 $("nlist").onclick=e=>{const b=e.target.closest(".nrow");if(!b)return;$("ndlg").close();const id=b.dataset.id;if(items.has(id))setTimeout(()=>openItem(id),50)};
 for(const d of document.querySelectorAll("dialog"))if(d.id!=="ndlg")d.addEventListener("close",()=>setTimeout(showNews,400));
+$("hapon").onchange=async()=>{hapOn=$("hapon").checked;await metaSet("hapOn",hapOn).catch(()=>{});if(hapOn)haptic("tick")};
 $("newson").onchange=async()=>{newsOn=$("newson").checked;await metaSet("newsOn",newsOn).catch(()=>{});if(newsOn){queueMr();queueRl();checkNews()}};
 
 /* ---- posters: found on Wikipedia (TVmaze for shows), downloaded once and kept on this device ---- */
@@ -1135,6 +1149,7 @@ $("f").onsubmit=async e=>{
   if(look&&old&&old.t!==x.t&&!x.im)x.tv=null;
   $("dlg").close();items.set(id,x);render();await put(id,x);showBackup();
   if(tabOf(x)!==tab&&(!old||tabOf(old)!==tabOf(x)))toast("Saved to "+TABN[tabOf(x)]);
+  if(old&&old.st!==x.st)haptic(x.st==="done"?"finish":x.st==="doing"&&old.st==="want"?"start":"");
   askRating(id,old);
   if(look)queueTv([id],true);
   await applyFormPoster(id,items.get(id),old);
@@ -2028,7 +2043,7 @@ function drawGm(id){
     loadPosters().then(()=>{render();queueAllPosters()});
     metaGet("recs:show").then(v=>{if(v&&v.ver===2&&Array.isArray(v.l)&&+v.at>0)recs={at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),l:v.l.filter(r=>r&&+r.id>0&&r.n).map(r=>({id:+r.id,n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",p:/^\/[\w.-]{1,80}$/.test(r.p||"")?r.p:"",o:String(r.o||"").slice(0,400),v:+r.v||0,sc:+r.sc||0,why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0])}))}}).catch(()=>{});
     metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(Number).filter(n=>n>0))}).catch(()=>{});
-    Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;
+    Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;metaGet("hapOn").then(v=>{hapOn=v!==false;$("hapon").checked=hapOn}).catch(()=>{});
       const ok=o=>{const r={};if(o&&typeof o==="object")for(const [k,v] of Object.entries(o))if(isDay(v))r[k]=v;return r};newsSince=ok(si);newsSeen=ok(se);newsLoaded=true;
       if(newsOn){setTimeout(checkNews,1500);queueMr();queueRl()}});
     metaGet("dupIgnore").then(v=>{if(Array.isArray(v))dupIgnore=new Set(v.filter(x=>typeof x==="string"))}).catch(()=>{});
