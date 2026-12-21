@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="117";
+const VERSION="118";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1213,7 +1213,7 @@ const epCache=new Map();let epId=null,epK="";
 async function epLoad(tid,k){const ck=tid+":"+k;if(epCache.has(ck))return epCache.get(ck);const [a,e]=splitKey(k);
   const j=await tvGet("/shows/"+(+tid)+"/episodebynumber?season="+a+"&number="+e);
   const v=j?{n:String(j.name||"").slice(0,200),d:/^\d{4}-\d{2}-\d{2}$/.test(j.airdate||"")?j.airdate:"",rt:+j.runtime>0?Math.min(999,+j.runtime):0,r:j.rating&&+j.rating.average>0?+j.rating.average:0,
-    sum:plain(j.summary).slice(0,4000),img:(j.image&&IMGHOST.test(j.image.medium||"")&&j.image.medium)||""}:{none:1};
+    sum:plain(j.summary).slice(0,4000),img:(j.image&&[j.image.original,j.image.medium].find(u=>IMGHOST.test(u||"")))||"",sm:(j.image&&IMGHOST.test(j.image.medium||"")&&j.image.medium)||""}:{none:1};
   if(epCache.size>300)epCache.clear();epCache.set(ck,v);return v}
 const epList=x=>seasonsOf(x).filter(z=>z[0]>0).concat(seasonsOf(x).filter(z=>z[0]===0)).flatMap(([a,n])=>Array.from({length:n},(_,i)=>epKey(a,i+1)));
 function openEp(id,k){epId=id;epK=k;if(!$("vdlg").open)$("vdlg").showModal();drawEp()}
@@ -1222,9 +1222,9 @@ async function drawEp(){const x=items.get(epId);if(!x||!x.tv||!x.tv.id){$("vdlg"
   $("vmk").textContent=on?"✓ Watched":"Mark watched";$("vmk").classList.toggle("pri",!on);
   const head=(v)=>{const d=(v&&v.d)||inf[1]||"";return `<h3>${esc((v&&v.n)||inf[0]||epName(a,e))}</h3><p class="src">${esc([x.t,d?(d<=today()?"Aired ":"Airs ")+nice(d):"",v&&v.rt?v.rt+" min":"",v&&v.r?"★ "+v.r+"/10 on TVmaze":"",on?(x.w[k]?"You watched it "+nice(x.w[k]):"Watched"):""].filter(Boolean).join(" · "))}</p>`};
   const ck=x.tv.id+":"+k;let v=epCache.get(ck);
-  $("vbody").innerHTML=v?(v.img?`<img class="pimg" src="${esc(v.img)}" alt="">`:"")+head(v)+(v.sum?`<p class="psum">${esc(v.sum)}</p>`:`<p class="src">${v.none?"TVmaze doesn't have this episode.":"No summary yet."}</p>`)
+  $("vbody").innerHTML=v?(v.img?`<img class="pimg" src="${esc(v.sm||v.img)}" data-hi="${esc(v.img)}" alt="">`:"")+head(v)+(v.sum?`<p class="psum">${esc(v.sum)}</p>`:`<p class="src">${v.none?"TVmaze doesn't have this episode.":"No summary yet."}</p>`)
     :head(null)+'<p class="src">Loading the summary…</p>';
-  const im=$("vbody").querySelector(".pimg");if(im)im.onerror=()=>im.remove();
+  const im=$("vbody").querySelector(".pimg");if(im){im.onerror=()=>im.remove();const hi=im.dataset.hi;if(hi&&hi!==im.getAttribute("src")){const big=new Image();big.onload=()=>{if(im.isConnected)im.src=hi};big.src=hi}}
   if(!v){try{v=await epLoad(x.tv.id,k)}catch(err){if(epK===k&&$("vdlg").open)$("vbody").innerHTML=head(null)+`<p class="src">${navigator.onLine?"Couldn't reach TVmaze.":"You're offline."} <button class="lnk" type="button" id="vretry">Try again</button></p>`;return}
     if(epK===k&&$("vdlg").open)drawEp()}}
 $("vdlg").addEventListener("click",e=>{if(e.target.id==="vretry")drawEp()});
