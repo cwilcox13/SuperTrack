@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="127";
+const VERSION="129";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1429,6 +1429,13 @@ $("list").addEventListener("click",e=>{
   if(swJustMoved||swOpen){e.stopImmediatePropagation();if(swOpen)swClose()}},true);
 document.addEventListener("pointerdown",e=>{if(swOpen&&!swOpen.contains(e.target))swClose()});
 document.addEventListener("scroll",()=>{if(swOpen)swClose()},{passive:true});
+/* compact pinned menu: switches on once the full menu is out of sight; a spacer keeps the list from jumping */
+{const hd=document.querySelector("header"),sp=$("hdsp");let mini=false,full=0,raf=0;
+  const upd=()=>{raf=0;const y=window.scrollY;
+    if(!mini){full=hd.offsetHeight;if(y>full){mini=true;sp.style.height=full+"px";hd.classList.add("mini")}}
+    else if(y<full*.5){mini=false;hd.classList.remove("mini");sp.style.height="0"}};
+  document.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  addEventListener("resize",()=>{if(mini){hd.classList.remove("mini");full=hd.offsetHeight;sp.style.height=full+"px";hd.classList.add("mini")}})}
 
 /* ---- title suggestions ----
    Only the text typed in the Title box is sent, to Wikipedia (and AniList for manga)
