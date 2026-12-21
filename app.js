@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="121";
+const VERSION="122";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -382,7 +382,8 @@ const recSrc={
     return {g,lang:"",rec:rows.slice(0,30),sim:[]}}};
 /* the finer details TMDB knows: keywords ("time loop", "heist"), who made it (creators, or a movie's director)
    and where (networks, or studios) */
-function tmFeat(t,j){const ids=a=>(a||[]).map(v=>+v.id).filter(n=>n>0);
+const tmNames=new Map();   /* keyword and person names, for "why" lines */
+function tmFeat(t,j){const ids=a=>(a||[]).filter(v=>v&&+v.id>0).map(v=>{const nk=(v.job||v.credit_id?"p":"k")+v.id;if(v.name&&!tmNames.has(nk))tmNames.set(nk,String(v.name).slice(0,60));return +v.id});
   const kw=ids(t==="show"?j.keywords&&j.keywords.results:j.keywords&&j.keywords.keywords).slice(0,25);
   const cr=t==="show"?ids(j.created_by).slice(0,4):ids(((j.credits&&j.credits.crew)||[]).filter(c=>c.job==="Director"||c.job==="Screenplay"||c.job==="Writer")).slice(0,4);
   const nw=t==="show"?ids(j.networks).slice(0,3):ids(j.production_companies).slice(0,3);
@@ -390,6 +391,9 @@ function tmFeat(t,j){const ids=a=>(a||[]).map(v=>+v.id).filter(n=>n>0);
   return {kw,cr,nw,yr}}
 async function tmDetail(t,k){const j=await tmdb(t==="show"?"/tv/"+k+"?append_to_response=keywords":"/movie/"+k+"?append_to_response=keywords,credits");return j?tmFeat(t,j):null}
 let recNo={};
+const tmCand=(t,r)=>{const n=t==="show"?r&&r.name:r&&r.title,on=t==="show"?r&&r.original_name:r&&r.original_title,d=t==="show"?r&&r.first_air_date:r&&r.release_date,mv=t==="show"?25:50;
+  return r&&r.id&&n?{k:String(r.id),n:String(n).slice(0,200),on:on&&on!==n?String(on).slice(0,200):"",y:String(d||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",
+    q:(+r.vote_count||0)<mv?.35:clampQ(((+r.vote_average||0)-5)/(t==="show"?3:2.6))}:null};
 /* find the TMDB id of everything you've started, finished or dropped, once each, so suggestions can
    leave out what you've already seen even when TMDB spells the title differently */
 async function linkTmdb(t){let n=0;
@@ -410,6 +414,17 @@ async function buildRecs(t){
     const add=(x,r,i,base,why)=>{if(!r||!r.k||!r.n)return;const e=pool.get(r.k)||{...r,sc:0,hits:0,why:[]};
       e.sc+=base*(1-i/(TMT(t)?45:30));if(why){e.hits++;if(e.why.length<3&&!e.why.some(w=>w[0]===x.t))e.why.push([x.t,x.s||0,rMax(x)])}pool.set(r.k,e)};
     for(const [x,d] of data){const w=Math.pow(seedR(x)-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,t==="book"?1:0))}
+    if(TMT(t)){
+      /* new titles beyond TMDB's per-title lists: well-liked ones with the themes several of your favourites share, and (movies) by their directors */
+      const cnt=new Map();for(const [,d] of data)for(const k of d.kw||[])cnt.set(k,(cnt.get(k)||0)+1);
+      const topKw=[...kwW.entries()].filter(([k,v])=>v>0&&cnt.get(k)>=2).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);
+      const topCr=t==="film"?[...crW.entries()].filter(([,v])=>v>=2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]):[];
+      const seedOf=(f,k)=>data.filter(([,d])=>(d[f]||[]).includes(k)).sort((a,b)=>seedR(b[0])-seedR(a[0]))[0];
+      const T=t==="show"?"tv":"movie",minV=t==="show"?150:800;
+      for(const [f,k,q] of topKw.map(k=>["kw",k,"with_keywords="+k]).concat(topCr.map(k=>["cr",k,"with_crew="+k]))){
+        const j=await tmdb("/discover/"+T+"?"+q+"&sort_by=vote_average.desc&vote_count.gte="+minV+"&include_adult=false").catch(()=>null);await sleep(120);
+        const sd=seedOf(f,k);if(!j||!sd)continue;const w=Math.pow(seedR(sd[0])-1,2)*.7;
+        (j.results||[]).slice(0,15).map(r=>tmCand(t,r)).forEach((r,i)=>add(sd[0],r,i,w,1))}}
     /* things you rated low pull their recommendations down */
     const negF=[];
     for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d){d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});if(TMT(t))negF.push(d)}await sleep(150)}
@@ -429,15 +444,18 @@ async function buildRecs(t){
         const cm=f.cr.reduce((a,k)=>Math.max(a,(crW.get(k)||0)/crMax),0),nm=f.nw.reduce((a,k)=>Math.max(a,(nwW.get(k)||0)/nwMax),0);
         let neg=1;for(const n of no){const sk=f.kw.filter(k=>(n.kw||[]).includes(k)).length,sc=f.cr.some(k=>(n.cr||[]).includes(k));
           if(sc)neg*=.45;else if(sk>=4)neg*=.6;else if(sk>=2)neg*=.85}
-        e.score*=(.65+Math.min(1,km*6)*.9)*(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg)}
+        e.score*=(.65+Math.min(1,km*6)*.9)*(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg);
+        e.th=f.kw.filter(k=>(kwW.get(k)||0)>0).sort((a,b)=>kwW.get(b)-kwW.get(a)).map(k=>tmNames.get("k"+k)).filter(Boolean).slice(0,3);
+        e.by=f.cr.filter(k=>(crW.get(k)||0)>0).map(k=>tmNames.get("p"+k)).filter(Boolean).slice(0,2)}
       for(const e of pool.values())if(!topK.has(e.k))e.score*=.6}
-    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,on,y,img,o,c,why,g,kw,cr,nw})=>({k,n,on:on||"",y,img,o,c:c||"",why,f:TMT(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
-    recsBy[t]={ver:3,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
+    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,on,y,img,o,c,why,g,kw,cr,nw,th,by})=>({k,n,on:on||"",y,img,o,c:c||"",why,th:th||[],by:by||[],f:TMT(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
+    recsBy[t]={ver:4,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
-const cleanRecs=v=>v&&v.ver===3&&Array.isArray(v.l)&&+v.at>0?{ver:3,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
-  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f)}))}:null;
+const cleanRecs=v=>v&&v.ver===4&&Array.isArray(v.l)&&+v.at>0?{ver:4,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
+  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f),
+    th:(Array.isArray(r.th)?r.th:[]).slice(0,3).map(v=>String(v).slice(0,60)),by:(Array.isArray(r.by)?r.by:[]).slice(0,2).map(v=>String(v).slice(0,60))}))}:null;
 const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
 function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RECT[t].toLowerCase(),src=RECSRC[t];
   $("xtype").textContent=RECT[t];
@@ -453,6 +471,7 @@ function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RE
     <div class="recb"><h3>${esc(r.n)}${r.y?` <small>${esc(r.y.slice(0,4))}</small>`:""}</h3>
     ${x?'<p class="onl">✓ On your Up next</p>':""}
     <p class="src">Because you ${(()=>{const a=r.why.filter(w=>w[1]>0),b=r.why.filter(w=>!(w[1]>0));return [a.length?"rated "+a.map(w=>`${esc(w[0])} ${score(w[1])}/${w[2]}`).join(", "):"",b.length?"watched "+b.map(w=>esc(w[0])).join(", "):""].filter(Boolean).join(" and ")})()}</p>
+    ${r.by&&r.by.length?`<p class="src">By ${esc(r.by.join(" and "))}, who made ones you liked</p>`:""}${r.th&&r.th.length?`<p class="src">Themes you like: ${esc(r.th.join(", "))}</p>`:""}
     ${r.o?`<p class="note">${esc(r.o)}</p>`:""}
     <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-k="${esc(r.k)}">+ Up next</button>`}<button class="lnk xhide" type="button" data-x="hide" data-k="${esc(r.k)}">Not interested</button></div></div></div>`).join(""):`<p class="src">No new recommendations right now. Rate more ${word}, or tap Refresh later.</p>`;
   for(const im of el.querySelectorAll("img.fp"))im.onerror=()=>{const d=document.createElement("div");d.className="fp tag";d.textContent=RTAG[t];im.replaceWith(d)}}
