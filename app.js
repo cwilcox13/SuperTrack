@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="127";
+const VERSION="128";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1429,6 +1429,10 @@ $("list").addEventListener("click",e=>{
   if(swJustMoved||swOpen){e.stopImmediatePropagation();if(swOpen)swClose()}},true);
 document.addEventListener("pointerdown",e=>{if(swOpen&&!swOpen.contains(e.target))swClose()});
 document.addEventListener("scroll",()=>{if(swOpen)swClose()},{passive:true});
+/* back to top: appears once you're more than about a screen and a half down */
+{let raf=0;const tt=$("totop"),upd=()=>{raf=0;const on=window.scrollY>window.innerHeight*1.5;tt.classList.toggle("on",on);tt.tabIndex=on?0:-1};
+  document.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  tt.onclick=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});tt.blur()}}
 
 /* ---- title suggestions ----
    Only the text typed in the Title box is sent, to Wikipedia (and AniList for manga)
