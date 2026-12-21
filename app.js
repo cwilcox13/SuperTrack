@@ -1,7 +1,8 @@
 "use strict";
 {
-const VERSION="113";
+const VERSION="114";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
+const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
 const OFFER=TYPES.filter(t=>!t[3]);
 /* types that can belong to a series, with an example for the form */
@@ -175,7 +176,7 @@ document.addEventListener("touchend",touchOff,{passive:true,capture:true});docum
 /* what a tap itself changes still shows at once */
 let userAct=false;for(const ev of ["click","change","input","submit","keydown"])document.addEventListener(ev,()=>{userAct=true;setTimeout(()=>{userAct=false},0)},true);
 function render(){if(!userAct&&(touching||touchT)){renderWait=true;return}renderWait=false;renderNow()}
-function renderNow(){$("recs").classList.toggle("hide",ftype!=="show");
+function renderNow(){$("recs").classList.toggle("hide",!RECT[ftype]);
   sortOpts();
   const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,so=$("so").value;
   drawChips(!!q);
@@ -294,82 +295,141 @@ function drawBn(id,el){
     if(/library_hero\.jpg$/.test(im.src)){im.src=im.src.replace("library_hero.jpg","header.jpg");return}
     if(cover&&im.src!==cover){el.classList.add("blur");im.onerror=null;im.src=cover}else el.classList.add("hide")}}
 
-/* ---- recommendations (TV): TMDB's "recommended" shows for the ones you rated highest.
-   TMDB sees which shows those are, never the ratings. Kept on this device for 3 days. ---- */
-let recs=null,recBusy=false,recErr="",recHide=new Set();
-/* liked shows (4–5 out of 5, or 3s when there are few) steer towards; shows rated 1–2 steer away */
-const recSeeds=()=>{const r=[...items.entries()].filter(([,x])=>x.type==="show"&&x.s>0).sort((a,b)=>b[1].s-a[1].s||b[1].up-a[1].up);
-  const top=r.filter(([,x])=>x.s>=4);return (top.length>=3?top:r.filter(([,x])=>x.s>=3)).slice(0,20)};
-const recNeg=()=>[...items.entries()].filter(([,x])=>x.type==="show"&&x.s>0&&x.s<=2).slice(0,8);
-/* the log entry a recommendation is, matched by TMDB id or title */
-function recMatch(r){for(const [id,x] of items)if(x.type==="show"&&((x.wp&&x.wp.id===r.id)||nameKey(x.t)===nameKey(r.n)||(x.tv&&nameKey(x.tv.name)===nameKey(r.n))))return id;return null}
-/* TMDB TV genres that are rarely what you mean unless you already watch them: reality, talk, news, kids, soap */
-const RG_NICHE=new Set([10764,10767,10763,10762,10766]);
-async function recSeedData(id,x){
-  let tid=x.wp&&x.wp.id;if(!tid){tid=await tmdbId({...x,type:"show"});if(tid){const cur=items.get(id);if(cur&&!cur.wp){const y=clean({...cur,wp:{id:tid,c:wCC||"US",at:1}});items.set(id,y);put(id,y)}}}
-  if(!tid)return null;
-  const j=await tmdb("/tv/"+tid+"?append_to_response=recommendations,similar");if(!j)return null;
-  const list=(a,n)=>((a&&a.results)||[]).slice(0,n);
-  return {tid,g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:list(j.recommendations,20),sim:list(j.similar,10)}}
-async function buildRecs(){
-  if(recBusy||!wKey)return;recBusy=true;recErr="";drawRecs();
-  try{const seeds=recSeeds(),pool=new Map(),gW=new Map(),langs=new Map(),used=[];let n=0;
-    const data=[];
-    for(const [id,x] of seeds){const d=await recSeedData(id,x);if(d){data.push([x,d]);used.push(x.t)}await sleep(120)}
+/* ---- "For you": recommendations from what you rated highest, worked out on this phone. Only titles or ids are
+   looked up: TMDB for TV and movies, AniList for manga, Open Library for books, Wikidata for games ---- */
+const RECSRC={show:"TMDB",film:"TMDB",book:"Open Library",game:"Wikidata",manga:"AniList"};
+const RTAG={show:"TV",film:"MOV",book:"BK",game:"GM",manga:"MG"};
+let recsBy={},recBusyT=new Set(),recErrT={},recT="show",recHide=new Set();
+const r5=x=>x.s5?x.s:x.s/2;            /* every rating on a 1–5 scale */
+const rMax=x=>x.s5?5:10;
+const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0).sort((a,b)=>r5(b[1])-r5(a[1])||b[1].up-a[1].up);
+  const top=r.filter(([,x])=>r5(x)>=4);return (top.length>=3?top:r.filter(([,x])=>r5(x)>=3)).slice(0,t==="show"||t==="film"?20:12)};
+const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&x.s>0&&r5(x)<=2).slice(0,6);
+const recKey=(t,k)=>t+":"+k;
+/* the log entry a recommendation already is, matched by id or title */
+function recMatch(t,r){const nk=nameKey(r.n);for(const [id,x] of items){if(x.type!==t)continue;
+  if(nameKey(x.t)===nk||(x.tv&&nameKey(x.tv.name)===nk))return id;
+  if((t==="show"||t==="film")&&x.wp&&String(x.wp.id)===r.k)return id;
+  if(t==="manga"&&x.ml&&String(x.ml.id)===r.k)return id;
+  if(t==="book"&&x.bk&&x.bk.key===r.k)return id;
+  if(t==="game"&&x.gm&&x.gm.id===r.k)return id}return null}
+const RNICHE={show:new Set([10764,10767,10763,10762,10766]),film:new Set([99,10770])};
+const tmdbImg=p=>/^\/[\w.-]{1,80}$/.test(p||"")?"https://image.tmdb.org/t/p/w185"+p:"";
+const RIMG=/^https:\/\/(image\.tmdb\.org|s4\.anilist\.co|covers\.openlibrary\.org|cdn\.akamai\.steamstatic\.com)\/[^\s"'<>]{1,300}$/;
+const clampQ=v=>Math.min(1.15,Math.max(.5,v));
+/* what each source says about one of your favourites: its genres, and titles like it */
+const recSrc={
+  async show(id,x){let tid=x.wp&&x.wp.id;if(!tid){tid=await tmdbId({...x,type:"show"});if(tid){const cur=items.get(id);if(cur&&!cur.wp){const y=clean({...cur,wp:{id:tid,c:wCC||"US",at:1}});items.set(id,y);put(id,y)}}}
+    if(!tid)return null;const j=await tmdb("/tv/"+tid+"?append_to_response=recommendations,similar");if(!j)return null;
+    const c=r=>r&&r.id&&r.name?{k:String(r.id),n:String(r.name).slice(0,200),y:String(r.first_air_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<25?.35:clampQ(((+r.vote_average||0)-5)/3)}:null;
+    return {g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).slice(0,20).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
+  async film(id,x){const tid=await tmdbId({...x,type:"film"});if(!tid)return null;
+    const j=await tmdb("/movie/"+tid+"?append_to_response=recommendations,similar");if(!j)return null;
+    const c=r=>r&&r.id&&r.title?{k:String(r.id),n:String(r.title).slice(0,200),y:String(r.release_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<50?.35:clampQ(((+r.vote_average||0)-5)/2.6)}:null;
+    return {g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).slice(0,20).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
+  async manga(id,x){
+    const q="query($id:Int,$s:String){Media(id:$id,search:$s,type:MANGA){id genres countryOfOrigin recommendations(perPage:20,sort:RATING_DESC){nodes{rating mediaRecommendation{id type isAdult title{english romaji} startDate{year} coverImage{medium} description(asHtml:false) averageScore popularity genres countryOfOrigin}}}}}";
+    const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:q,variables:x.ml&&x.ml.id?{id:x.ml.id}:{s:x.t}}),credentials:"omit",referrerPolicy:"no-referrer"});
+    if(!r.ok)return null;const m=((await r.json()).data||{}).Media;if(!m)return null;
+    const rec=((m.recommendations&&m.recommendations.nodes)||[]).filter(n=>n&&n.rating>0&&n.mediaRecommendation&&n.mediaRecommendation.type==="MANGA"&&!n.mediaRecommendation.isAdult).map(n=>{const v=n.mediaRecommendation;
+      const t=cut((v.title&&(v.title.english||v.title.romaji))||"",200);if(!t)return null;
+      return {k:String(v.id),n:t,y:v.startDate&&v.startDate.year?String(v.startDate.year):"",img:v.coverImage&&v.coverImage.medium||"",o:String(v.description||"").replace(/<[^>]*>/g,"").replace(/\(Source:[^)]*\)/gi,"").trim().slice(0,400),g:v.genres||[],l:v.countryOfOrigin||"",q:(v.averageScore?clampQ((v.averageScore-55)/20):.6)*((v.popularity||0)<500?.8:1)}});
+    return {g:m.genres||[],lang:m.countryOfOrigin||"",rec,sim:[]}},
+  async book(id,x){const ol=u=>fetch("https://openlibrary.org"+u,{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json():null);
+    let key=x.bk&&x.bk.key;
+    if(!key){const j=await ol("/search.json?limit=1&fields=key&title="+encodeURIComponent(x.t)+(x.c?"&author="+encodeURIComponent(x.c):""));key=j&&j.docs&&j.docs[0]&&j.docs[0].key}
+    if(!/^\/works\/OL\d+W$/.test(key||""))return null;
+    const w=await ol(key+".json");if(!w)return null;
+    const JUNK=/^(fiction|general|fiction, general|novel|novels|literature|large type books|accessible book|protected daisy|in library|lending library|overdrive|ebooks?|reading level|nyt:|new york times|award|open library|english language|translations|juvenile|long now|staff picks|readers?)/i;
+    const subs=[...new Set((w.subjects||[]).map(s=>String(s).trim()).filter(s=>s&&s.length<40&&!JUNK.test(s)&&!/[:=]/.test(s)))].slice(0,5);
+    const ak=w.authors&&w.authors[0]&&w.authors[0].author&&w.authors[0].author.key;
+    const c=(d,g)=>d&&d.title&&/^\/works\/OL\d+W$/.test(d.key||"")&&d.key!==key?{k:d.key,n:cut(d.title,200),y:d.first_publish_year?String(d.first_publish_year):"",img:+d.cover_i>0?"https://covers.openlibrary.org/b/id/"+Math.floor(+d.cover_i)+"-M.jpg":"",o:(d.author_name&&d.author_name[0]?"by "+cut(d.author_name[0],100):""),c:cut((d.author_name||[])[0],120),g,l:"",q:(+d.ratings_count||0)<5?.45:clampQ(((+d.ratings_average||0)-3)/1.1)}:null;
+    const F="&fields=key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count";
+    const rec=[];for(const s of subs.slice(0,3)){const j=await ol("/search.json?sort=rating&limit=15"+F+"&subject="+encodeURIComponent(s.toLowerCase())).catch(()=>null);((j&&j.docs)||[]).forEach(d=>rec.push(c(d,[s])));await sleep(100)}
+    let sim=[];if(/^\/authors\/OL\d+A$/.test(ak||"")){const j=await ol("/search.json?sort=rating&limit=10"+F+"&author_key="+encodeURIComponent(ak.split("/").pop())).catch(()=>null);sim=((j&&j.docs)||[]).map(d=>c(d,[]))}
+    /* interleave so each subject gets a turn near the top */
+    const per=subs.slice(0,3).map(s=>rec.filter(r=>r&&r.g[0]===s)),mix=[];for(let i=0;i<15;i++)for(const p of per)if(p[i])mix.push(p[i]);
+    return {g:subs,lang:"",rec:mix,sim}},
+  async game(id,x){
+    let q=x.gm&&/^Q\d{1,12}$/.test(x.gm.id||"")?x.gm.id:"";
+    if(!q){const sr=await wd("action=wbsearchentities&type=item&language=en&uselang=en&limit=8&search="+encodeURIComponent(x.t));
+      const h=((sr&&sr.search)||[]).find(r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise/i.test(r.description||"")&&nameKey(r.label)===nameKey(x.t));q=h&&h.id}
+    if(!q)return null;
+    const sparql=`SELECT ?g ?gLabel (MIN(?d) AS ?date) (MAX(?sl) AS ?links) (SAMPLE(?st) AS ?steam) (COUNT(DISTINCT ?gen) AS ?ng) (COUNT(DISTINCT ?dev) AS ?nd) (GROUP_CONCAT(DISTINCT STRAFTER(STR(?gen),"entity/")) AS ?gens) WHERE {
+ { wd:${q} wdt:P136 ?gen . ?g wdt:P136 ?gen } UNION { wd:${q} wdt:P178 ?dev . ?g wdt:P178 ?dev }
+ ?g wdt:P31 wd:Q7889 ; wikibase:sitelinks ?sl . FILTER(?sl >= 15 && ?g != wd:${q})
+ FILTER NOT EXISTS { ?g wdt:P179 ?ser . wd:${q} wdt:P179 ?ser }
+ OPTIONAL { ?g wdt:P577 ?d } OPTIONAL { ?g wdt:P1733 ?st }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} GROUP BY ?g ?gLabel ORDER BY DESC(?nd) DESC(?ng) DESC(?links) LIMIT 40`;
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);let j=null;
+    try{const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(sparql),{signal:ctl.signal,headers:{Accept:"application/sparql-results+json"},credentials:"omit",referrerPolicy:"no-referrer"});j=r.ok?await r.json():null}finally{clearTimeout(tm)}
+    const ej=await wd("action=wbgetentities&props=claims&ids="+q).catch(()=>null),cl=(ej&&ej.entities&&ej.entities[q]&&ej.entities[q].claims)||{};
+    const g=(cl.P136||[]).map(wdVal).filter(v=>v&&v.id).map(v=>v.id);
+    const rows=((j&&j.results&&j.results.bindings)||[]).map(b=>{const k=((b.g&&b.g.value)||"").split("/").pop(),n=cut(b.gLabel&&b.gLabel.value,200);
+      if(!/^Q\d{1,12}$/.test(k)||!n||/^Q\d+$/.test(n))return null;const links=+((b.links&&b.links.value)||0),st=String((b.steam&&b.steam.value)||"");
+      return {k,n,y:String((b.date&&b.date.value)||"").slice(0,4),img:/^\d{1,9}$/.test(st)?"https://cdn.akamai.steamstatic.com/steam/apps/"+st+"/library_600x900.jpg":"",o:"",g:String((b.gens&&b.gens.value)||"").split(" ").filter(s=>/^Q\d+$/.test(s)),l:"",
+        q:clampQ(.4+(Math.log10(Math.max(1,links))-1)*.55),rank:3*(+((b.nd&&b.nd.value)||0))+(+((b.ng&&b.ng.value)||0))}}).filter(Boolean).sort((a,b)=>b.rank-a.rank);
+    return {g,lang:"",rec:rows.slice(0,30),sim:[]}}};
+async function buildRecs(t){
+  if(recBusyT.has(t))return;if((t==="show"||t==="film")&&!wKey)return;recBusyT.add(t);recErrT[t]="";drawRecs();
+  try{const seeds=recSeeds(t),pool=new Map(),gW=new Map(),langs=new Map(),used=[],data=[];
+    for(const [id,x] of seeds){const d=await recSrc[t](id,x).catch(e=>{if(e&&e.message==="badkey")throw e;return null});if(d){data.push([x,d]);used.push(x.t)}await sleep(150)}
+    if(!data.length&&!navigator.onLine)throw new Error("offline");
     /* what you like: genres and languages of your favourites, weighted by rating */
-    for(const [x,d] of data){const w=x.s-2;for(const g of d.g)gW.set(g,(gW.get(g)||0)+w);if(d.lang)langs.set(d.lang,(langs.get(d.lang)||0)+w)}
-    const gTot=[...gW.values()].reduce((a,b)=>a+b,0)||1,lTot=[...langs.values()].reduce((a,b)=>a+b,0)||1;
-    const add=(x,r,i,base,why)=>{if(!r||!r.id||!r.name)return;
-      const e=pool.get(r.id)||{id:r.id,n:String(r.name).slice(0,200),y:String(r.first_air_date||"").slice(0,10),p:/^\/[\w.-]{1,80}$/.test(r.poster_path||"")?r.poster_path:"",
-        o:String(r.overview||"").slice(0,400),v:+r.vote_average||0,vc:+r.vote_count||0,g:r.genre_ids||[],l:r.original_language||"",sc:0,hits:0,why:[]};
-      e.sc+=base*(1-i/30);if(why){e.hits++;if(e.why.length<3&&!e.why.some(t=>t[0]===x.t))e.why.push([x.t,x.s])}pool.set(r.id,e)};
-    for(const [x,d] of data){const w=Math.pow(x.s-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,0))}
-    /* shows you rated low pull their recommendations down */
-    for(const [id,x] of recNeg()){const d=await recSeedData(id,x).catch(()=>null);if(d)d.rec.forEach((r,i)=>{const e=pool.get(r.id);if(e)e.sc-=4*(1-i/30)});await sleep(120)}
+    for(const [x,d] of data){const w=r5(x)-2;for(const g of d.g)gW.set(g,(gW.get(g)||0)+w);if(d.lang)langs.set(d.lang,(langs.get(d.lang)||0)+w)}
+    const gTot=[...gW.values()].reduce((a,b)=>a+b,0)||1;
+    const add=(x,r,i,base,why)=>{if(!r||!r.k||!r.n)return;const e=pool.get(r.k)||{...r,sc:0,hits:0,why:[]};
+      e.sc+=base*(1-i/30);if(why){e.hits++;if(e.why.length<3&&!e.why.some(w=>w[0]===x.t))e.why.push([x.t,x.s,rMax(x)])}pool.set(r.k,e)};
+    for(const [x,d] of data){const w=Math.pow(r5(x)-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,t==="book"?1:0))}
+    /* things you rated low pull their recommendations down */
+    for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d)d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});await sleep(150)}
+    const NI=RNICHE[t];
     for(const e of pool.values()){
-      const gm=e.g.length?e.g.reduce((a,g)=>a+(gW.get(g)||0),0)/gTot:0;   /* how much it matches the genres you like */
-      const niche=e.g.some(g=>RG_NICHE.has(g)&&!gW.has(g));
-      const lang=e.l&&!langs.has(e.l)?.55:1;
-      const qual=e.vc<25?.35:Math.min(1.15,Math.max(.5,(e.v-5)/3));          /* well rated by viewers */
-      const agree=1+.35*(e.hits-1);                                           /* suggested by several favourites */
-      e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*qual*agree*(niche?.15:1)}
-    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60)
-      .map(({id,n,y,p,o,v,why})=>({id,n,y,p,o,v,why,sc:0}));
-    recs={ver:2,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
-    await metaSet("recs:show",recs).catch(()=>{})}
-  catch(e){recErr=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
-  finally{recBusy=false;drawRecs()}}
-function drawRecs(){
-  const el=$("xlist");
-  if(!wKey){$("xnote").innerHTML='Recommendations come from TMDB. Add your free TMDB key in <button class="lnk" type="button" data-x="set">Settings → Where to watch</button>.';el.innerHTML="";return}
-  const seeds=recSeeds();
-  if(!seeds.length){$("xnote").textContent="Rate a few TV shows (4 or 5 out of 5 works best) and recommendations based on them will appear here.";el.innerHTML="";return}
-  const err=recErr==="badkey"?"TMDB didn't accept your key.":recErr==="offline"?"You're offline.":recErr?"Couldn't reach TMDB.":"";
-  if(!recs){$("xnote").textContent=recBusy?"Finding shows like the ones you rated highest…":err||"";el.innerHTML=recBusy||err?"":"";if(!recBusy&&err)$("xnote").innerHTML=esc(err)+' <button class="lnk" type="button" data-x="refresh">Try again</button>';return}
-  /* in progress, finished or dropped shows are left out; ones already on Up next stay, marked */
-  const rows=recs.l.filter(r=>!recHide.has(r.id)).map(r=>{const id=recMatch(r),x=id&&items.get(id);return {r,id,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
-  $("xnote").innerHTML=`Based on the ${recs.seeds} TV show${recs.seeds===1?"":"s"} you rated highest${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from TMDB · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${recBusy?" · refreshing…":""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
+      const gm=e.g&&e.g.length?e.g.reduce((a,g)=>a+(gW.get(g)||0),0)/gTot:0;
+      const niche=NI&&e.g.some(g=>NI.has(g)&&!gW.has(g));
+      const lang=(t==="show"||t==="film"||t==="manga")&&e.l&&!langs.has(e.l)?.55:1;
+      e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.35*(e.hits-1))*(niche?.15:1)}
+    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,y,img,o,c,why})=>({k,n,y,img,o,c:c||"",why}));
+    recsBy[t]={ver:3,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
+    await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
+  catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
+  finally{recBusyT.delete(t);drawRecs()}}
+const cleanRecs=v=>v&&v.ver===3&&Array.isArray(v.l)&&+v.at>0?{ver:3,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
+  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10])}))}:null;
+function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RECT[t].toLowerCase(),src=RECSRC[t];
+  $("xtype").textContent=RECT[t];
+  if((t==="show"||t==="film")&&!wKey){$("xnote").innerHTML='Recommendations for '+word+' come from TMDB. Add your free TMDB key in <button class="lnk" type="button" data-x="set">Settings → Where to watch</button>.';el.innerHTML="";return}
+  if(!recSeeds(t).length){$("xnote").textContent="Rate a few "+word+" (the higher the better) and recommendations based on them will appear here.";el.innerHTML="";return}
+  const busy=recBusyT.has(t),rerr=recErrT[t],err=rerr==="badkey"?"TMDB didn't accept your key.":rerr==="offline"?"You're offline.":rerr?"Couldn't reach "+src+".":"",recs=recsBy[t];
+  if(!recs){$("xnote").textContent=busy?"Finding "+word+" like the ones you rated highest…":"";el.innerHTML="";if(!busy&&err)$("xnote").innerHTML=esc(err)+' <button class="lnk" type="button" data-x="refresh">Try again</button>';return}
+  /* in progress, finished or dropped ones are left out; ones already on Up next stay, marked */
+  const rows=recs.l.filter(r=>!recHide.has(recKey(t,r.k))).map(r=>{const id=recMatch(t,r),x=id&&items.get(id);return {r,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
+  $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you rated highest${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
   el.innerHTML=rows.length?rows.map(({r,x})=>`<div class="rec${x?" onlist":""}">
-    ${r.p?`<img class="fp" src="https://image.tmdb.org/t/p/w185${esc(r.p)}" alt="" loading="lazy">`:'<div class="fp tag">TV</div>'}
+    ${r.img?`<img class="fp" src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="fp tag">${RTAG[t]}</div>`}
     <div class="recb"><h3>${esc(r.n)}${r.y?` <small>${esc(r.y.slice(0,4))}</small>`:""}</h3>
     ${x?'<p class="onl">✓ On your Up next</p>':""}
-    <p class="src">Because you rated ${r.why.map(w=>`${esc(w[0])} ${score(w[1])}/5`).join(", ")}</p>
+    <p class="src">Because you rated ${r.why.map(w=>`${esc(w[0])} ${score(w[1])}/${w[2]}`).join(", ")}</p>
     ${r.o?`<p class="note">${esc(r.o)}</p>`:""}
-    <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-id="${r.id}">+ Up next</button>`}<button class="lnk xhide" type="button" data-x="hide" data-id="${r.id}">Not interested</button></div></div></div>`).join(""):'<p class="src">No new recommendations right now. Rate more shows, or tap Refresh later.</p>'
-  for(const im of el.querySelectorAll("img.fp"))im.onerror=()=>{const d=document.createElement("div");d.className="fp tag";d.textContent="TV";im.replaceWith(d)}}
-function openRecs(){recErr="";drawRecs();$("xdlg").showModal();if(wKey&&recSeeds().length&&(!recs||Date.now()-recs.at>3*864e5))buildRecs()}
+    <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-k="${esc(r.k)}">+ Up next</button>`}<button class="lnk xhide" type="button" data-x="hide" data-k="${esc(r.k)}">Not interested</button></div></div></div>`).join(""):`<p class="src">No new recommendations right now. Rate more ${word}, or tap Refresh later.</p>`;
+  for(const im of el.querySelectorAll("img.fp"))im.onerror=()=>{const d=document.createElement("div");d.className="fp tag";d.textContent=RTAG[t];im.replaceWith(d)}}
+function openRecs(){recT=RECT[ftype]?ftype:"show";recErrT[recT]="";$("xdlg").showModal();drawRecs();const r=recsBy[recT];
+  if(((recT!=="show"&&recT!=="film")||wKey)&&recSeeds(recT).length&&(!r||Date.now()-r.at>3*864e5))buildRecs(recT)}
 $("recs").onclick=openRecs;
 $("xdone").onclick=()=>$("xdlg").close();
 $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").close();return}
-  const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;
+  const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x,t=recT;
   if(k==="set"){$("xdlg").close();$("set").click();return}
-  if(k==="refresh"){buildRecs();return}
+  if(k==="refresh"){buildRecs(t);return}
   if(k==="seeds"){$("xseeds").classList.toggle("hide");return}
-  const r=recs&&recs.l.find(r=>r.id===+b.dataset.id);if(!r)return;
-  if(k==="hide"){recHide.add(r.id);metaSet("recHide",[...recHide]).catch(()=>{});drawRecs();
-    toast("Hidden “"+r.n.slice(0,30)+"”",()=>{recHide.delete(r.id);metaSet("recHide",[...recHide]).catch(()=>{});drawRecs()});return}
-  if(k==="add"){if(recMatch(r))return;const id=newId(),x=clean({t:r.n,type:"show",st:"want",rd:r.y,up:Date.now(),at:Date.now(),wp:{id:r.id,c:wCC||"US",at:1}});
-    items.set(id,x);render();await put(id,x);showBackup();queueTv([id],true);drawRecs();
+  const recs=recsBy[t],r=recs&&recs.l.find(r=>r.k===b.dataset.k);if(!r)return;
+  if(k==="hide"){recHide.add(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});drawRecs();
+    toast("Hidden “"+r.n.slice(0,30)+"”",()=>{recHide.delete(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});drawRecs()});return}
+  if(k==="add"){if(recMatch(t,r))return;const id=newId();
+    const link=t==="show"||t==="film"?{wp:{id:+r.k,c:wCC||"US",at:1}}:t==="manga"?{ml:{id:+r.k,at:1}}:t==="book"?{bk:{key:r.k,at:1}}:t==="game"?{gm:{id:r.k,at:1}}:{};
+    const x=clean({t:r.n,type:t,st:"want",rd:r.y,c:r.c||"",up:Date.now(),at:Date.now(),...link});
+    items.set(id,x);render();await put(id,x);showBackup();if(t==="show")queueTv([id],true);else queuePosters([id]);drawRecs();
     toast("Added “"+r.n.slice(0,30)+"” to Up next",()=>{items.delete(id);render();dbDel(id).catch(()=>{});drawRecs()})}});
 
 /* ---- series: which series a movie (TMDB collection), book or game (Wikidata) belongs to, and its other entries ---- */
@@ -533,7 +593,7 @@ $("rfall").onclick=async()=>{
     if(y.tv&&y.tv.none)y.tv={...y.tv,at:1};
     const z=clean(y);items.set(id,z);ch.push({id,...z})}
   await dbPutMany(ch).catch(()=>{});
-  recs=null;metaSet("recs:show",null).catch(()=>{});
+  recsBy={};for(const t of Object.keys(RECT))metaSet("recs:"+t,null).catch(()=>{});
   rfOn=true;
   queueTv([...items].filter(([,x])=>x.type==="show").sort((a,b)=>b[1].up-a[1].up).map(([id])=>id));
   queueAllPosters();showPosterStats();render();rfStat();
@@ -2044,8 +2104,8 @@ function drawGm(id){
     ready=true;$("add").disabled=false;render();showBackup();setTimeout(checkNews,1200);setTimeout(queueMangaTotals,4000);
     finishCaughtUp();queueStale();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()}});window.addEventListener("online",()=>{if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()});
     loadPosters().then(()=>{render();queueAllPosters()});
-    metaGet("recs:show").then(v=>{if(v&&v.ver===2&&Array.isArray(v.l)&&+v.at>0)recs={at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),l:v.l.filter(r=>r&&+r.id>0&&r.n).map(r=>({id:+r.id,n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",p:/^\/[\w.-]{1,80}$/.test(r.p||"")?r.p:"",o:String(r.o||"").slice(0,400),v:+r.v||0,sc:+r.sc||0,why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0])}))}}).catch(()=>{});
-    metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(Number).filter(n=>n>0))}).catch(()=>{});
+    for(const t of Object.keys(RECT))metaGet("recs:"+t).then(v=>{const r=cleanRecs(v);if(r)recsBy[t]=r}).catch(()=>{});
+    metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(k=>typeof k==="number"&&k>0?"show:"+k:typeof k==="string"&&/^(show|film|book|game|manga):/.test(k)?k:"").filter(Boolean))}).catch(()=>{});
     Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;metaGet("hapOn").then(v=>{hapOn=v!==false;$("hapon").checked=hapOn}).catch(()=>{});
       const ok=o=>{const r={};if(o&&typeof o==="object")for(const [k,v] of Object.entries(o))if(isDay(v))r[k]=v;return r};newsSince=ok(si);newsSeen=ok(se);newsLoaded=true;
       if(newsOn){setTimeout(checkNews,1500);queueMr();queueRl()}});
