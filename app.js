@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="114";
+const VERSION="115";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -302,9 +302,13 @@ const RTAG={show:"TV",film:"MOV",book:"BK",game:"GM",manga:"MG"};
 let recsBy={},recBusyT=new Set(),recErrT={},recT="show",recHide=new Set();
 const r5=x=>x.s5?x.s:x.s/2;            /* every rating on a 1–5 scale */
 const rMax=x=>x.s5?5:10;
+const seedR=x=>x.s>0?r5(x):3.5;   /* finished but not rated: a mild favourite */
+const TMT=t=>t==="show"||t==="film";
 const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0).sort((a,b)=>r5(b[1])-r5(a[1])||b[1].up-a[1].up);
-  const top=r.filter(([,x])=>r5(x)>=4);return (top.length>=3?top:r.filter(([,x])=>r5(x)>=3)).slice(0,t==="show"||t==="film"?20:12)};
-const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&x.s>0&&r5(x)<=2).slice(0,6);
+  const top=r.filter(([,x])=>r5(x)>=4);let out=(top.length>=3?top:r.filter(([,x])=>r5(x)>=3)).slice(0,TMT(t)?20:12);
+  if(TMT(t)&&out.length<20)out=out.concat([...items.entries()].filter(([,x])=>x.type===t&&!x.s&&x.st==="done").sort((a,b)=>b[1].up-a[1].up).slice(0,20-out.length));
+  return out};
+const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&((x.s>0&&r5(x)<=2)||(TMT(t)&&x.st==="drop"))).slice(0,8);
 const recKey=(t,k)=>t+":"+k;
 /* the log entry a recommendation already is, matched by id or title */
 function recMatch(t,r){const nk=nameKey(r.n);for(const [id,x] of items){if(x.type!==t)continue;
@@ -320,13 +324,15 @@ const clampQ=v=>Math.min(1.15,Math.max(.5,v));
 /* what each source says about one of your favourites: its genres, and titles like it */
 const recSrc={
   async show(id,x){let tid=x.wp&&x.wp.id;if(!tid){tid=await tmdbId({...x,type:"show"});if(tid){const cur=items.get(id);if(cur&&!cur.wp){const y=clean({...cur,wp:{id:tid,c:wCC||"US",at:1}});items.set(id,y);put(id,y)}}}
-    if(!tid)return null;const j=await tmdb("/tv/"+tid+"?append_to_response=recommendations,similar");if(!j)return null;
+    if(!tid)return null;const j=await tmdb("/tv/"+tid+"?append_to_response=recommendations,similar,keywords");if(!j)return null;
     const c=r=>r&&r.id&&r.name?{k:String(r.id),n:String(r.name).slice(0,200),y:String(r.first_air_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<25?.35:clampQ(((+r.vote_average||0)-5)/3)}:null;
-    return {g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).slice(0,20).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
+    const rp=await tmdb("/tv/"+tid+"/recommendations?page=2").catch(()=>null);
+    return {...tmFeat("show",j),g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).concat((rp&&rp.results)||[]).slice(0,40).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
   async film(id,x){const tid=await tmdbId({...x,type:"film"});if(!tid)return null;
-    const j=await tmdb("/movie/"+tid+"?append_to_response=recommendations,similar");if(!j)return null;
+    const j=await tmdb("/movie/"+tid+"?append_to_response=recommendations,similar,keywords,credits");if(!j)return null;
     const c=r=>r&&r.id&&r.title?{k:String(r.id),n:String(r.title).slice(0,200),y:String(r.release_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<50?.35:clampQ(((+r.vote_average||0)-5)/2.6)}:null;
-    return {g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).slice(0,20).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
+    const rp=await tmdb("/movie/"+tid+"/recommendations?page=2").catch(()=>null);
+    return {...tmFeat("film",j),g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).concat((rp&&rp.results)||[]).slice(0,40).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
   async manga(id,x){
     const q="query($id:Int,$s:String){Media(id:$id,search:$s,type:MANGA){id genres countryOfOrigin recommendations(perPage:20,sort:RATING_DESC){nodes{rating mediaRecommendation{id type isAdult title{english romaji} startDate{year} coverImage{medium} description(asHtml:false) averageScore popularity genres countryOfOrigin}}}}}";
     const r=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({query:q,variables:x.ml&&x.ml.id?{id:x.ml.id}:{s:x.t}}),credentials:"omit",referrerPolicy:"no-referrer"});
@@ -371,32 +377,58 @@ const recSrc={
       return {k,n,y:String((b.date&&b.date.value)||"").slice(0,4),img:/^\d{1,9}$/.test(st)?"https://cdn.akamai.steamstatic.com/steam/apps/"+st+"/library_600x900.jpg":"",o:"",g:String((b.gens&&b.gens.value)||"").split(" ").filter(s=>/^Q\d+$/.test(s)),l:"",
         q:clampQ(.4+(Math.log10(Math.max(1,links))-1)*.55),rank:3*(+((b.nd&&b.nd.value)||0))+(+((b.ng&&b.ng.value)||0))}}).filter(Boolean).sort((a,b)=>b.rank-a.rank);
     return {g,lang:"",rec:rows.slice(0,30),sim:[]}}};
+/* the finer details TMDB knows: keywords ("time loop", "heist"), who made it (creators, or a movie's director)
+   and where (networks, or studios) */
+function tmFeat(t,j){const ids=a=>(a||[]).map(v=>+v.id).filter(n=>n>0);
+  const kw=ids(t==="show"?j.keywords&&j.keywords.results:j.keywords&&j.keywords.keywords).slice(0,25);
+  const cr=t==="show"?ids(j.created_by).slice(0,4):ids(((j.credits&&j.credits.crew)||[]).filter(c=>c.job==="Director"||c.job==="Screenplay"||c.job==="Writer")).slice(0,4);
+  const nw=t==="show"?ids(j.networks).slice(0,3):ids(j.production_companies).slice(0,3);
+  const yr=+String(j.first_air_date||j.release_date||"").slice(0,4)||0;
+  return {kw,cr,nw,yr}}
+async function tmDetail(t,k){const j=await tmdb(t==="show"?"/tv/"+k+"?append_to_response=keywords":"/movie/"+k+"?append_to_response=keywords,credits");return j?tmFeat(t,j):null}
+let recNo={};   /* what you said "Not interested" to: their genres, keywords, creators and networks */
 async function buildRecs(t){
   if(recBusyT.has(t))return;if((t==="show"||t==="film")&&!wKey)return;recBusyT.add(t);recErrT[t]="";drawRecs();
   try{const seeds=recSeeds(t),pool=new Map(),gW=new Map(),langs=new Map(),used=[],data=[];
     for(const [id,x] of seeds){const d=await recSrc[t](id,x).catch(e=>{if(e&&e.message==="badkey")throw e;return null});if(d){data.push([x,d]);used.push(x.t)}await sleep(150)}
     if(!data.length&&!navigator.onLine)throw new Error("offline");
     /* what you like: genres and languages of your favourites, weighted by rating */
-    for(const [x,d] of data){const w=r5(x)-2;for(const g of d.g)gW.set(g,(gW.get(g)||0)+w);if(d.lang)langs.set(d.lang,(langs.get(d.lang)||0)+w)}
+    for(const [x,d] of data){const w=seedR(x)-2;for(const g of d.g)gW.set(g,(gW.get(g)||0)+w);if(d.lang)langs.set(d.lang,(langs.get(d.lang)||0)+w)}
+    const kwW=new Map(),crW=new Map(),nwW=new Map(),bump=(m,a,w)=>{for(const v of a||[])m.set(v,(m.get(v)||0)+w)};
+    for(const [x,d] of data){const w=seedR(x)-2;bump(kwW,d.kw,w);bump(crW,d.cr,w);bump(nwW,d.nw,w)}
     const gTot=[...gW.values()].reduce((a,b)=>a+b,0)||1;
     const add=(x,r,i,base,why)=>{if(!r||!r.k||!r.n)return;const e=pool.get(r.k)||{...r,sc:0,hits:0,why:[]};
-      e.sc+=base*(1-i/30);if(why){e.hits++;if(e.why.length<3&&!e.why.some(w=>w[0]===x.t))e.why.push([x.t,x.s,rMax(x)])}pool.set(r.k,e)};
-    for(const [x,d] of data){const w=Math.pow(r5(x)-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,t==="book"?1:0))}
+      e.sc+=base*(1-i/(TMT(t)?45:30));if(why){e.hits++;if(e.why.length<3&&!e.why.some(w=>w[0]===x.t))e.why.push([x.t,x.s||0,rMax(x)])}pool.set(r.k,e)};
+    for(const [x,d] of data){const w=Math.pow(seedR(x)-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,t==="book"?1:0))}
     /* things you rated low pull their recommendations down */
-    for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d)d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});await sleep(150)}
+    const negF=[];
+    for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d){d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});if(TMT(t))negF.push(d)}await sleep(150)}
     const NI=RNICHE[t];
     for(const e of pool.values()){
       const gm=e.g&&e.g.length?e.g.reduce((a,g)=>a+(gW.get(g)||0),0)/gTot:0;
       const niche=NI&&e.g.some(g=>NI.has(g)&&!gW.has(g));
       const lang=(t==="show"||t==="film"||t==="manga")&&e.l&&!langs.has(e.l)?.55:1;
       e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.35*(e.hits-1))*(niche?.15:1)}
-    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,y,img,o,c,why})=>({k,n,y,img,o,c:c||"",why}));
+    if(TMT(t)){
+      /* look closer at the best 30: keywords, creators and networks they share with your favourites, and with what you turned down */
+      const top=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,30),topK=new Set(top.map(e=>e.k));
+      const kwTot=[...kwW.values()].filter(v=>v>0).reduce((a,b)=>a+b,0)||1,crMax=Math.max(1,...crW.values()),nwMax=Math.max(1,...nwW.values());
+      const no=(recNo[t]||[]).concat(negF.map(d=>({g:d.g,kw:d.kw,cr:d.cr,nw:d.nw})));
+      for(const e of top){const f=await tmDetail(t,e.k).catch(()=>null);await sleep(110);if(!f)continue;Object.assign(e,{kw:f.kw,cr:f.cr,nw:f.nw});
+        const km=f.kw.reduce((a,k)=>a+Math.max(0,kwW.get(k)||0),0)/kwTot;          /* share of your favourites' keywords it has */
+        const cm=f.cr.reduce((a,k)=>Math.max(a,(crW.get(k)||0)/crMax),0),nm=f.nw.reduce((a,k)=>Math.max(a,(nwW.get(k)||0)/nwMax),0);
+        let neg=1;for(const n of no){const sk=f.kw.filter(k=>(n.kw||[]).includes(k)).length,sc=f.cr.some(k=>(n.cr||[]).includes(k));
+          if(sc)neg*=.45;else if(sk>=4)neg*=.6;else if(sk>=2)neg*=.85}
+        e.score*=(.65+Math.min(1,km*6)*.9)*(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg)}
+      for(const e of pool.values())if(!topK.has(e.k))e.score*=.6}
+    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,y,img,o,c,why,g,kw,cr,nw})=>({k,n,y,img,o,c:c||"",why,f:TMT(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
     recsBy[t]={ver:3,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
 const cleanRecs=v=>v&&v.ver===3&&Array.isArray(v.l)&&+v.at>0?{ver:3,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
-  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10])}))}:null;
+  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f)}))}:null;
+const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
 function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RECT[t].toLowerCase(),src=RECSRC[t];
   $("xtype").textContent=RECT[t];
   if((t==="show"||t==="film")&&!wKey){$("xnote").innerHTML='Recommendations for '+word+' come from TMDB. Add your free TMDB key in <button class="lnk" type="button" data-x="set">Settings → Where to watch</button>.';el.innerHTML="";return}
@@ -405,12 +437,12 @@ function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RE
   if(!recs){$("xnote").textContent=busy?"Finding "+word+" like the ones you rated highest…":"";el.innerHTML="";if(!busy&&err)$("xnote").innerHTML=esc(err)+' <button class="lnk" type="button" data-x="refresh">Try again</button>';return}
   /* in progress, finished or dropped ones are left out; ones already on Up next stay, marked */
   const rows=recs.l.filter(r=>!recHide.has(recKey(t,r.k))).map(r=>{const id=recMatch(t,r),x=id&&items.get(id);return {r,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
-  $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you rated highest${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
+  $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you ${TMT(t)?"rated or watched":"rated highest"}${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
   el.innerHTML=rows.length?rows.map(({r,x})=>`<div class="rec${x?" onlist":""}">
     ${r.img?`<img class="fp" src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="fp tag">${RTAG[t]}</div>`}
     <div class="recb"><h3>${esc(r.n)}${r.y?` <small>${esc(r.y.slice(0,4))}</small>`:""}</h3>
     ${x?'<p class="onl">✓ On your Up next</p>':""}
-    <p class="src">Because you rated ${r.why.map(w=>`${esc(w[0])} ${score(w[1])}/${w[2]}`).join(", ")}</p>
+    <p class="src">Because you ${(()=>{const a=r.why.filter(w=>w[1]>0),b=r.why.filter(w=>!(w[1]>0));return [a.length?"rated "+a.map(w=>`${esc(w[0])} ${score(w[1])}/${w[2]}`).join(", "):"",b.length?"watched "+b.map(w=>esc(w[0])).join(", "):""].filter(Boolean).join(" and ")})()}</p>
     ${r.o?`<p class="note">${esc(r.o)}</p>`:""}
     <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-k="${esc(r.k)}">+ Up next</button>`}<button class="lnk xhide" type="button" data-x="hide" data-k="${esc(r.k)}">Not interested</button></div></div></div>`).join(""):`<p class="src">No new recommendations right now. Rate more ${word}, or tap Refresh later.</p>`;
   for(const im of el.querySelectorAll("img.fp"))im.onerror=()=>{const d=document.createElement("div");d.className="fp tag";d.textContent=RTAG[t];im.replaceWith(d)}}
@@ -424,8 +456,10 @@ $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").
   if(k==="refresh"){buildRecs(t);return}
   if(k==="seeds"){$("xseeds").classList.toggle("hide");return}
   const recs=recsBy[t],r=recs&&recs.l.find(r=>r.k===b.dataset.k);if(!r)return;
-  if(k==="hide"){recHide.add(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});drawRecs();
-    toast("Hidden “"+r.n.slice(0,30)+"”",()=>{recHide.delete(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});drawRecs()});return}
+  if(k==="hide"){recHide.add(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});
+    const learn=TMT(t)&&r.f&&(r.f.kw.length||r.f.cr.length);if(learn){recNo[t]=(recNo[t]||[]).concat([{k:r.k,...r.f}]).slice(-40);metaSet("recNo",recNo).catch(()=>{})}drawRecs();
+    toast("Hidden “"+r.n.slice(0,30)+"”"+(learn?". Similar ones will rank lower next refresh":""),()=>{recHide.delete(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});
+      if(learn){recNo[t]=(recNo[t]||[]).filter(n=>n.k!==r.k);metaSet("recNo",recNo).catch(()=>{})}drawRecs()});return}
   if(k==="add"){if(recMatch(t,r))return;const id=newId();
     const link=t==="show"||t==="film"?{wp:{id:+r.k,c:wCC||"US",at:1}}:t==="manga"?{ml:{id:+r.k,at:1}}:t==="book"?{bk:{key:r.k,at:1}}:t==="game"?{gm:{id:r.k,at:1}}:{};
     const x=clean({t:r.n,type:t,st:"want",rd:r.y,c:r.c||"",up:Date.now(),at:Date.now(),...link});
@@ -2104,6 +2138,7 @@ function drawGm(id){
     ready=true;$("add").disabled=false;render();showBackup();setTimeout(checkNews,1200);setTimeout(queueMangaTotals,4000);
     finishCaughtUp();queueStale();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()}});window.addEventListener("online",()=>{if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()});
     loadPosters().then(()=>{render();queueAllPosters()});
+    metaGet("recNo").then(v=>{if(v&&typeof v==="object")for(const t of ["show","film"])if(Array.isArray(v[t]))recNo[t]=v[t].slice(-40).map(n=>({k:String(n&&n.k||"").slice(0,40),...(cleanRF(n)||{g:[],kw:[],cr:[],nw:[]})}))}).catch(()=>{});
     for(const t of Object.keys(RECT))metaGet("recs:"+t).then(v=>{const r=cleanRecs(v);if(r)recsBy[t]=r}).catch(()=>{});
     metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(k=>typeof k==="number"&&k>0?"show:"+k:typeof k==="string"&&/^(show|film|book|game|manga):/.test(k)?k:"").filter(Boolean))}).catch(()=>{});
     Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;metaGet("hapOn").then(v=>{hapOn=v!==false;$("hapon").checked=hapOn}).catch(()=>{});
