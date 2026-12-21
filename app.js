@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="131";
+const VERSION="132";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -133,7 +133,7 @@ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform===
 /* two lists: "Up next" (in progress, want to) and "Finished" (finished, dropped) */
 /* three lists: Up next (want to), In progress, Finished (finished and dropped) */
 const TABS={now:["want"],doing:["doing"],done:["done","drop"]},TABN={now:"Up next",doing:"In progress",done:"Finished"},TORDER=["now","doing","done"];
-let tab="now",sorts={now:"upd",doing:"upd",done:"date"};try{const t=localStorage.getItem("tab");if(TABS[t])tab=t;Object.assign(sorts,JSON.parse(localStorage.getItem("sorts")||"{}"))}catch(e){}
+let tab="now",sorts={now:"upd",doing:"upd",done:"date"};try{const t=localStorage.getItem("tab");if(TABS[t])tab=t;{const v=JSON.parse(localStorage.getItem("sorts")||"{}");for(const k of Object.keys(sorts))if(typeof v[k]==="string"&&/^[a-z]{2,10}$/.test(v[k]))sorts[k]=v[k]}}catch(e){}
 const tabOf=x=>TORDER.find(t=>TABS[t].includes(x.st))||"now";
 let items=new Map(),ftype="show",edit=null,rating=0,undo=null,ready=false;
 
@@ -359,7 +359,7 @@ const recSrc={
   async game(id,x){
     let q=x.gm&&/^Q\d{1,12}$/.test(x.gm.id||"")?x.gm.id:"";
     if(!q){const sr=await wd("action=wbsearchentities&type=item&language=en&uselang=en&limit=8&search="+encodeURIComponent(x.t));
-      const h=((sr&&sr.search)||[]).find(r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise/i.test(r.description||"")&&nameKey(r.label)===nameKey(x.t));q=h&&h.id}
+      const h=((sr&&sr.search)||[]).find(r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise/i.test(r.description||"")&&nameKey(r.label)===nameKey(x.t));q=h&&/^Q\d{1,12}$/.test(h.id||"")?h.id:""}
     if(!q)return null;
     const sparql=`SELECT ?g ?gLabel (MIN(?d) AS ?date) (MAX(?sl) AS ?links) (SAMPLE(?st) AS ?steam) (COUNT(DISTINCT ?gen) AS ?ng) (COUNT(DISTINCT ?dev) AS ?nd) (GROUP_CONCAT(DISTINCT STRAFTER(STR(?gen),"entity/")) AS ?gens) WHERE {
  { wd:${q} wdt:P136 ?gen . ?g wdt:P136 ?gen } UNION { wd:${q} wdt:P178 ?dev . ?g wdt:P178 ?dev }
@@ -583,7 +583,7 @@ async function srWiki(x){
   let q=x.type==="game"&&x.gm&&x.gm.id;
   if(!q){const sr=await wd("action=wbsearchentities&type=item&language=en&uselang=en&limit=8&search="+encodeURIComponent(x.t));
     const ok=r=>{const d=r.description||"";return x.type==="game"?/video game|computer game|mobile game/i.test(d)&&!/series|franchise/i.test(d):/\b(novel|novella|book|literary work)\b/i.test(d)&&!/series|trilogy|saga|franchise|film|game/i.test(d)};
-    const hits=((sr&&sr.search)||[]).filter(ok),want=nameKey(x.t);const h=hits.find(r=>nameKey(r.label)===want)||hits[0];q=h&&h.id}
+    const hits=((sr&&sr.search)||[]).filter(ok),want=nameKey(x.t);const h=hits.find(r=>nameKey(r.label)===want)||hits[0];q=h&&/^Q\d{1,12}$/.test(h.id||"")?h.id:""}
   if(!q)return {none:1};
   const ej=await wd("action=wbgetentities&props=claims&ids="+q),cl=(ej&&ej.entities&&ej.entities[q]&&ej.entities[q].claims)||{};
   const sc=(cl.P179||[]).find(c=>{const v=wdVal(c);return v&&v.id});if(!sc)return {none:1};
@@ -1015,7 +1015,7 @@ async function gameDay(x){
   let q=x.gm&&/^Q\d{1,12}$/.test(x.gm.id||"")?x.gm.id:"";
   if(!q){const sr=await wd("action=wbsearchentities&type=item&language=en&uselang=en&limit=8&search="+encodeURIComponent(x.t));
     const hits=((sr&&sr.search)||[]).filter(r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise/i.test(r.description||"")),want=nameKey(x.t);
-    const h=hits.find(r=>nameKey(r.label)===want)||null;q=h&&h.id}
+    const h=hits.find(r=>nameKey(r.label)===want)||null;q=h&&/^Q\d{1,12}$/.test(h.id||"")?h.id:""}
   if(!q)return "";
   const ej=await wd("action=wbgetentities&props=claims&ids="+q),cl=(ej&&ej.entities&&ej.entities[q]&&ej.entities[q].claims)||{};
   /* one date per platform or region: the first full date is when it came out */
@@ -1803,8 +1803,10 @@ async function unzip(buf){
     if(method===0)files[name]=new TextDecoder().decode(data);
     else if(method===8){
       if(typeof DecompressionStream==="undefined")throw new Error("This browser can't open .xlsx files. Update your phone, or use CSV.");
-      const out=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
-      if(out.byteLength>usize+1024)throw new Error("That .xlsx file is damaged.");
+      /* read it piece by piece and stop as soon as it's bigger than the file says (a "zip bomb" can't fill the phone's memory) */
+      const rd=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),parts=[];let got=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;got+=value.byteLength;if(got>usize+1024||got>60e6){rd.cancel().catch(()=>{});throw new Error("That .xlsx file is damaged.")}parts.push(value)}
+      const out=new Uint8Array(got);let o=0;for(const v of parts){out.set(v,o);o+=v.byteLength}
       files[name]=new TextDecoder().decode(out);
     }else throw new Error("That .xlsx file uses an unsupported format.");
   }
