@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="130";
+const VERSION="131";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1646,16 +1646,31 @@ $("dlg").addEventListener("close",()=>{clearTimeout(sugTimer);if(sugCtl)sugCtl.a
 
 /* ---- backup: a file you keep, made and read entirely on the device ---- */
 async function showBackup(){const t=await metaGet("lastBackup").catch(()=>null);const n=await tx("items","readonly",s=>s.count()).catch(()=>"?");$("bk").textContent=(t?"Last backup: "+new Date(t).toLocaleDateString():"No backup yet.")+" · "+n+(n===1?" entry":" entries")+" saved on this device · "+(isApp?"Home Screen app":"browser")+" · v"+VERSION}
-$("exp").onclick=async()=>{
+/* scheduled backup reminder: iOS won't let a web app save files by itself, so when one is due it asks, and you tap */
+let bkFreq=7;
+async function bkDue(){if(!bkFreq||!ready||!items.size)return null;const now=Date.now();
+  const [last,snz,cnt]=await Promise.all(["lastBackup","bkSnooze","bkCount"].map(k=>metaGet(k).catch(()=>null)));
+  if(+snz>now)return null;if(last&&now-last<bkFreq*864e5-36e5)return null;
+  const changed=[...items.values()].filter(x=>!last||(+x.up||0)>last).length+(last&&+cnt>items.size?+cnt-items.size:0);
+  return changed?{last:+last||0,changed}:null}
+async function bkCheck(){if(document.querySelector("dialog[open]"))return;const d=await bkDue();if(!d||document.querySelector("dialog[open]"))return;
+  $("bdtxt").textContent=(d.last?"Your last backup was "+nice(new Date(d.last).toISOString().slice(0,10))+". "+d.changed+(d.changed===1?" entry has":" entries have")+" changed since.":"You haven't backed up yet.")+" Export now, then choose Save to Files.";
+  $("bdlg").showModal()}
+$("ndlg").addEventListener("close",()=>setTimeout(bkCheck,800));
+$("bdlater").onclick=async()=>{await metaSet("bkSnooze",Date.now()+864e5).catch(()=>{});$("bdlg").close()};
+$("bdgo").onclick=async()=>{if(await doExport())$("bdlg").close()};
+$("bkfreq").onchange=async()=>{bkFreq=+$("bkfreq").value||0;await metaSet("bkFreq",bkFreq).catch(()=>{})};
+$("exp").onclick=()=>doExport();
+async function doExport(){
   const data=JSON.stringify({app:"media-log",v:2,exported:new Date().toISOString(),items:[...items.entries()].map(([id,x])=>({id,...x}))},null,1);
   const name="supertrack-"+today()+".json";
   const file=new File([data],name,{type:"application/json"});
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name})}
     else{const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-    await metaSet("lastBackup",Date.now());showBackup();
-  }catch(e){if(e&&e.name!=="AbortError")toast("Export failed")}
-};
+    await metaSet("lastBackup",Date.now());await metaSet("bkCount",items.size).catch(()=>{});await metaSet("bkSnooze",0).catch(()=>{});showBackup();return true
+  }catch(e){if(e&&e.name!=="AbortError")toast("Export failed");return false}
+}
 /* ---- import: CSV / pasted lists / backups, parsed entirely on the device ---- */
 const MAXROWS=10000;
 function parseDelimited(text){
@@ -2285,7 +2300,9 @@ function drawGm(id){
     const old=[];
     for(const r of await dbAll()){const{id,...x}=r;const c=clean(x);items.set(id,c);if(!("s" in r)||"r" in r||(c.s5&&!r.s5)||c.s!==r.s)old.push({id,...c})}
     if(old.length)dbPutMany(old).catch(()=>{}); /* save star ratings converted to 1–10 */
-    ready=true;$("add").disabled=false;render();showBackup();setTimeout(checkNews,1200);setTimeout(queueMangaTotals,4000);
+    ready=true;$("add").disabled=false;render();showBackup();setTimeout(checkNews,1200);
+    metaGet("bkFreq").then(v=>{bkFreq=[0,1,7,30].includes(+v)&&v!=null?+v:7;$("bkfreq").value=String(bkFreq);setTimeout(bkCheck,3500)}).catch(()=>{});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(bkCheck,2500)});setTimeout(queueMangaTotals,4000);
     finishCaughtUp();queueStale();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()}});window.addEventListener("online",()=>{if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()});
     loadPosters().then(()=>{render();queueAllPosters()});
     metaGet("recNo").then(v=>{if(v&&typeof v==="object")for(const t of ["show","film","manga","book","game"])if(Array.isArray(v[t]))recNo[t]=v[t].slice(-40).map(n=>({k:String(n&&n.k||"").slice(0,40),...(cleanRF(n)||{g:[],kw:[],cr:[],nw:[]})}))}).catch(()=>{});

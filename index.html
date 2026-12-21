@@ -77,6 +77,8 @@
     <p class="src">Your log lives only on this device. If the app's data is cleared or the phone is lost, a backup file is the only copy, so export one now and then and keep it somewhere safe.</p>
     <div class="btns"><button class="btn pri" id="exp" type="button">Export backup</button></div>
     <p id="bk" class="src"></p>
+    <label>Remind me to back up<select id="bkfreq"><option value="0">Never</option><option value="1">Every day</option><option value="7">Every week</option><option value="30">Every month</option></select></label>
+    <p class="src">When a backup is due and something has changed, SuperTrack asks when you open it. Tap Export now, then Save to Files, and pick the same folder each time. Your iPhone doesn't let web apps save files on their own.</p>
   </section>
   <section class="grid">
     <h3>Import</h3>
@@ -169,6 +171,11 @@
   <div class="top"><h2>For you <small class="src" id="xtype">TV shows</small></h2><button class="btn" id="xdone" type="button">Done</button></div>
   <p class="src" id="xnote"></p>
   <div id="xlist"></div>
+</form></dialog>
+<dialog id="bdlg"><form method="dialog" class="grid">
+  <h2>Time for a backup</h2>
+  <p class="src" id="bdtxt"></p>
+  <div class="btns"><button class="btn" id="bdlater" type="button">Remind me tomorrow</button><button class="btn pri" id="bdgo" type="button">Export now</button></div>
 </form></dialog>
 <dialog id="ndlg"><form method="dialog" class="grid">
   <div class="top"><h2>New for you</h2><button class="btn pri" id="nok" type="button">Got it</button></div>
