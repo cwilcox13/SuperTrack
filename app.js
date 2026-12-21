@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="126";
+const VERSION="127";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -313,7 +313,7 @@ const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0
 const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&((x.s>0&&r5(x)<=2)||(DEEP(t)&&x.st==="drop"))).slice(0,8);
 const recKey=(t,k)=>t+":"+k;
 /* the log entry a recommendation already is, matched by id or title */
-const looseKey=s=>nameKey(s).replace(/^(the|a|an) /,"").replace(/ (and|the|of) /g," ").replace(/\s+/g,"");
+const looseKey=s=>nameKey(String(s||"").replace(/\s*\((?:us|uk|au|ca|nz|jp|kr|\d{4})\)\s*$/i,"")).replace(/^(the|a|an) /,"").replace(/ (and|the|of) /g," ").replace(/\s+/g,"");
 function recMatch(t,r){const nk=nameKey(r.n),ks=new Set([looseKey(r.n),r.on?looseKey(r.on):""].filter(Boolean));for(const [id,x] of items){if(x.type!==t)continue;
   if(nameKey(x.t)===nk||(x.tv&&nameKey(x.tv.name)===nk))return id;
   if(TMT(t)&&((x.wp&&String(x.wp.id)===r.k)||(x.tm>0&&String(x.tm)===r.k)))return id;
