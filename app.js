@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="118";
+const VERSION="119";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -728,9 +728,11 @@ function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14
   if(!ios&&navigator.vibrate){try{navigator.vibrate(pat)}catch(e){}return}
   if(!ios)return;
   /* a fresh hidden switch each time, put inside any open pop-up (everything outside a pop-up is switched off while it's open) */
-  const tick=()=>{try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";
-    const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);
-    const host=[...document.querySelectorAll("dialog[open]")].pop()||document.head;host.appendChild(l);l.click();l.remove()}catch(e){}};
+  /* some iOS versions only buzz for a switch that is actually on the page, so it is drawn (1px, almost transparent) rather than hidden */
+  const tick=()=>{try{const l=document.createElement("label");l.setAttribute("aria-hidden","true");
+    l.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1";
+    const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;l.appendChild(i);
+    const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;host.appendChild(l);l.click();setTimeout(()=>l.remove(),400)}catch(e){}};
   tick();if(pat.length>1)setTimeout(tick,120)}
 async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);
   {const n0=Object.keys(x.w||{}).length,n1=Object.keys(y.w||{}).length;
@@ -967,6 +969,7 @@ $("ndlg").addEventListener("close",newsDone);
 $("nok").onclick=()=>$("ndlg").close();
 $("nlist").onclick=e=>{const b=e.target.closest(".nrow");if(!b)return;$("ndlg").close();const id=b.dataset.id;if(items.has(id))setTimeout(()=>openItem(id),50)};
 for(const d of document.querySelectorAll("dialog"))if(d.id!=="ndlg")d.addEventListener("close",()=>setTimeout(showNews,400));
+$("haptest").onclick=()=>{const was=hapOn;hapOn=true;haptic("finish");hapOn=was};
 $("hapon").onchange=async()=>{hapOn=$("hapon").checked;await metaSet("hapOn",hapOn).catch(()=>{});if(hapOn)haptic("tick")};
 $("newson").onchange=async()=>{newsOn=$("newson").checked;await metaSet("newsOn",newsOn).catch(()=>{});if(newsOn){queueMr();queueRl();checkNews()}};
 
