@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="116";
+const VERSION="117";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1162,12 +1162,13 @@ function drawEps(){
   if(eSearch)$("einfo").innerHTML+=`<div class="tvs"><div class="row"><input id="eq" value="${esc(eSearch.q)}" aria-label="Show name" autocomplete="off"><button class="btn" type="button" data-tv="go">Search</button></div>${eSearch.busy?'<p class="src">Searching…</p>':eSearch.err?`<p class="src">${esc(eSearch.err)}</p>`:eSearch.res?eSearch.res.length?eSearch.res.map(s=>`<button class="pick" type="button" data-pick="${+s.id}"><b>${esc(s.name)}</b><small>${esc([s.premiered?s.premiered.slice(0,4):"",(s.network&&s.network.name)||(s.webChannel&&s.webChannel.name)||"",s.status].filter(Boolean).join(" · "))}</small></button>`).join(""):'<p class="src">No shows found.</p>':""}</div>`;
   $("eprog").textContent=(p.tot?p.seen+" of "+p.tot+" episodes watched":tv?"No episodes have aired yet.":"No episodes yet.")+" · "+ST[x.st]+(p.up&&p.up[2]?" · "+epName(p.up[0],p.up[1])+" airs "+nice(p.up[2]):"");
   $("epb").max=p.tot||1;$("epb").value=p.seen;drawTm();drawWp(x,tv);
-  $("enext").innerHTML=p.next?`<button class="btn pri" type="button" data-mk="${epKey(...p.next)}">✓ Watched ${epName(...p.next)}${epInfo(x,epKey(...p.next))&&epInfo(x,epKey(...p.next))[0]?" · "+esc(epInfo(x,epKey(...p.next))[0]):""}</button>`
+  $("enext").innerHTML=p.next?`<button class="btn pri" type="button" data-mk="${epKey(...p.next)}">✓ Watched ${epName(...p.next)}${epInfo(x,epKey(...p.next))&&epInfo(x,epKey(...p.next))[0]?" · "+esc(epInfo(x,epKey(...p.next))[0]):""}</button>${tv?`<button class="epi" type="button" data-epi="${epKey(...p.next)}" aria-label="About ${epName(...p.next)}">ⓘ</button>`:""}`
     :last&&!tv&&!busy?`<span class="src">All listed episodes watched. If more are out:</span><button class="btn" type="button" data-mk="${epKey(last[0],last[1]+1)}">✓ ${epName(last[0],last[1]+1)}</button><button class="btn" type="button" data-mk="${epKey(last[0]+1,1)}">✓ ${epName(last[0]+1,1)}</button>`:"";
   $("eseas").innerHTML=seasonsOf(x).map(([a,n])=>{let c=0,av=0;const eps=[];
     for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w,inf=epInfo(x,k),ok=aired(x,k);if(on)c++;if(on||ok)av++;
       const when=on?(x.w[k]?"Watched "+nice(x.w[k]):"Watched"):inf&&inf[1]?(ok?"Aired ":"Airs ")+nice(inf[1]):inf?"Date not announced":"";
-      eps.push(`<label class="chk${ok||on?"":" soon"}"><input type="checkbox" data-ep="${k}"${on?" checked":""}><span>E${e}${inf&&inf[0]?" · "+esc(inf[0]):""}${when?`<small>${esc(when)}</small>`:""}</span></label>`)}
+      const row=`<label class="chk${ok||on?"":" soon"}"><input type="checkbox" data-ep="${k}"${on?" checked":""}><span>E${e}${inf&&inf[0]?" · "+esc(inf[0]):""}${when?`<small>${esc(when)}</small>`:""}</span></label>`;
+      eps.push(tv?`<div class="epr">${row}<button class="epi" type="button" data-epi="${k}" aria-label="About ${epName(a,e)}">ⓘ</button></div>`:row)}
     return `<details data-s="${a}"${openS.has(a)?" open":""}><summary>${a?"Season "+a:"Specials"}<small>${c}/${av} watched${n>av?" · "+(n-av)+" upcoming":""}</small></summary><div class="eps${tv?" named":""}">${eps.join("")}</div>
       <div class="srow">${tv?"":`<label>Episodes<input type="number" inputmode="numeric" min="0" max="9999" data-sl="${a}" value="${n}"></label>`}${av?`<button class="btn" type="button" data-all="${a}">${c>=av?"Unmark all":"Mark all watched"}</button>`:""}${tv?"":`<button class="btn" type="button" data-addep="${a}">+ Add episode</button>`}</div></details>`}).join("");
   $("eadds").classList.toggle("hide",!!tv);
@@ -1180,7 +1181,8 @@ async function tvSearch(q){eSearch={q,busy:true};drawEps();
 }
 $("eseas").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details");if(d&&d.dataset.s!=null){const a=+d.dataset.s;d.open?openS.add(a):openS.delete(a)}},true);
 $("edlg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!eid)return;const d=b.dataset,id=eid;
-  if(d.mk){openS.add(splitKey(d.mk)[0]);changeShow(id,watch(d.mk,today()))}
+  if(d.epi)openEp(id,d.epi);
+  else if(d.mk){openS.add(splitKey(d.mk)[0]);changeShow(id,watch(d.mk,today()))}
   else if(d.all){const a=+d.all,x=items.get(id),n=countOf(x,a);const ks=[];for(let i=1;i<=n;i++){const k=epKey(a,i);if(k in x.w||aired(x,k))ks.push(k)}const all=ks.every(k=>k in x.w);
     /* marking a whole season at once: the date is left unknown rather than claiming today */
     changeShow(id,y=>{for(const k of ks){if(all)delete y.w[k];else if(!(k in y.w))y.w[k]=""}if(!all){if(y.st==="want")y.st="doing";autoFinish(y)}});
@@ -1205,6 +1207,31 @@ $("eseas").addEventListener("change",e=>{const t=e.target,d=t.dataset;
 $("eadds").onclick=()=>{const x=items.get(eid);if(!x)return;const a=seasonsOf(x).filter(z=>z[0]>0).reduce((m,z)=>Math.max(m,z[0]),0)+1;openS.add(a);
   changeShow(eid,y=>{y.sl[a]=0}).then(()=>{const i=$("eseas").querySelector(`[data-sl="${a}"]`);if(i){i.focus();i.select()}})};
 $("ex").onclick=()=>$("edlg").close();
+
+/* ---- one episode: its summary, picture and details, fetched from TVmaze when you open it (not stored) ---- */
+const epCache=new Map();let epId=null,epK="";
+async function epLoad(tid,k){const ck=tid+":"+k;if(epCache.has(ck))return epCache.get(ck);const [a,e]=splitKey(k);
+  const j=await tvGet("/shows/"+(+tid)+"/episodebynumber?season="+a+"&number="+e);
+  const v=j?{n:String(j.name||"").slice(0,200),d:/^\d{4}-\d{2}-\d{2}$/.test(j.airdate||"")?j.airdate:"",rt:+j.runtime>0?Math.min(999,+j.runtime):0,r:j.rating&&+j.rating.average>0?+j.rating.average:0,
+    sum:plain(j.summary).slice(0,4000),img:(j.image&&IMGHOST.test(j.image.medium||"")&&j.image.medium)||""}:{none:1};
+  if(epCache.size>300)epCache.clear();epCache.set(ck,v);return v}
+const epList=x=>seasonsOf(x).filter(z=>z[0]>0).concat(seasonsOf(x).filter(z=>z[0]===0)).flatMap(([a,n])=>Array.from({length:n},(_,i)=>epKey(a,i+1)));
+function openEp(id,k){epId=id;epK=k;if(!$("vdlg").open)$("vdlg").showModal();drawEp()}
+async function drawEp(){const x=items.get(epId);if(!x||!x.tv||!x.tv.id){$("vdlg").close();return}const k=epK,[a,e]=splitKey(k),inf=epInfo(x,k)||[],on=k in x.w,list=epList(x),i=list.indexOf(k);
+  $("vt").textContent=(a?"Season "+a:"Special")+" · Episode "+e;$("vprev").disabled=i<=0;$("vnext").disabled=i<0||i>=list.length-1;
+  $("vmk").textContent=on?"✓ Watched":"Mark watched";$("vmk").classList.toggle("pri",!on);
+  const head=(v)=>{const d=(v&&v.d)||inf[1]||"";return `<h3>${esc((v&&v.n)||inf[0]||epName(a,e))}</h3><p class="src">${esc([x.t,d?(d<=today()?"Aired ":"Airs ")+nice(d):"",v&&v.rt?v.rt+" min":"",v&&v.r?"★ "+v.r+"/10 on TVmaze":"",on?(x.w[k]?"You watched it "+nice(x.w[k]):"Watched"):""].filter(Boolean).join(" · "))}</p>`};
+  const ck=x.tv.id+":"+k;let v=epCache.get(ck);
+  $("vbody").innerHTML=v?(v.img?`<img class="pimg" src="${esc(v.img)}" alt="">`:"")+head(v)+(v.sum?`<p class="psum">${esc(v.sum)}</p>`:`<p class="src">${v.none?"TVmaze doesn't have this episode.":"No summary yet."}</p>`)
+    :head(null)+'<p class="src">Loading the summary…</p>';
+  const im=$("vbody").querySelector(".pimg");if(im)im.onerror=()=>im.remove();
+  if(!v){try{v=await epLoad(x.tv.id,k)}catch(err){if(epK===k&&$("vdlg").open)$("vbody").innerHTML=head(null)+`<p class="src">${navigator.onLine?"Couldn't reach TVmaze.":"You're offline."} <button class="lnk" type="button" id="vretry">Try again</button></p>`;return}
+    if(epK===k&&$("vdlg").open)drawEp()}}
+$("vdlg").addEventListener("click",e=>{if(e.target.id==="vretry")drawEp()});
+$("vprev").onclick=()=>{const l=epList(items.get(epId)),i=l.indexOf(epK);if(i>0){epK=l[i-1];drawEp()}};
+$("vnext").onclick=()=>{const l=epList(items.get(epId)),i=l.indexOf(epK);if(i>=0&&i<l.length-1){epK=l[i+1];drawEp()}};
+$("vmk").onclick=async()=>{const k=epK,x=items.get(epId);if(!x)return;openS.add(splitKey(k)[0]);await changeShow(epId,k in x.w?y=>{delete y.w[k]}:watch(k,today()));drawEp()};
+$("vx").onclick=()=>$("vdlg").close();
 
 /* ---- "Rate it": asked when something you just finished has no rating ---- */
 let rId=null,rVal=0;
