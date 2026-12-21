@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="129";
+const VERSION="130";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -226,12 +226,12 @@ function setTab(t){tab=t;try{localStorage.setItem("tab",t)}catch(e){}
   $("fs").classList.toggle("hide",TABS[t].length<2);
   for(const b of $("tnow").parentNode.children){const on=b.dataset.tab===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1}
   $("fs").innerHTML='<option value="">'+"Any status"+"</option>"+TABS[t].map(s=>`<option value="${s}">${ST[s]}</option>`).join("");
-  window.scrollTo({top:0});resetRender()}
+  window.scrollTo({top:0,behavior:"instant"});resetRender()}
 $("tnow").parentNode.onclick=e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab!==tab)setTab(b.dataset.tab)};
 $("tnow").parentNode.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();const i=TORDER.indexOf(tab)+(e.key==="ArrowRight"?1:-1);setTab(TORDER[(i+3)%3]);$({now:"tnow",doing:"tdoing",done:"tdone"}[tab]).focus()}};
 $("msg").onclick=e=>{const b=e.target.closest("[data-go]");if(b)setTab(b.dataset.go)};
 setTab(tab);
-$("types").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;ftype=b.dataset.t;setTimeout(()=>{lookNote();if(typeof pQ!=="undefined"&&pQ.length)queueAllPosters()},0);try{localStorage.setItem("type",ftype)}catch(e){}if($("q").value){$("q").value=""}shown=PAGE;render()};
+$("types").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;ftype=b.dataset.t;setTimeout(()=>{lookNote();if(typeof pQ!=="undefined"&&pQ.length)queueAllPosters()},0);try{localStorage.setItem("type",ftype)}catch(e){}if($("q").value){$("q").value=""}shown=PAGE;window.scrollTo({top:0,behavior:"instant"});render()};
 
 function openForm(id){$("fmc").dataset.for="-";
   edit=id;
