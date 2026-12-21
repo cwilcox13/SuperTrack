@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="125";
+const VERSION="126";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -434,10 +434,16 @@ const tmCand=(t,r)=>{const n=t==="show"?r&&r.name:r&&r.title,on=t==="show"?r&&r.
     q:(+r.vote_count||0)<mv?.35:clampQ(((+r.vote_average||0)-5)/(t==="show"?3:2.6))}:null};
 /* find the TMDB id of everything you've started, finished or dropped, once each, so suggestions can
    leave out what you've already seen even when TMDB spells the title differently */
-async function linkTmdb(t){let n=0;
-  for(const [id,x] of [...items.entries()]){if(n>=150)break;if(x.type!==t||x.st==="want"||x.tm||(x.wp&&x.wp.id))continue;
+const linkBusy=new Set(),linkLeft={};
+async function linkTmdb(t,max=150){let n=0;
+  const todo=()=>[...items.entries()].filter(([,x])=>x.type===t&&x.st!=="want"&&!x.tm&&!(x.wp&&x.wp.id));
+  for(const [id,x] of todo()){if(n>=max)break;
     let k;try{k=await tmdbId(x)}catch(e){if(e&&e.message==="badkey")throw e;continue}n++;
-    const cur=items.get(id);if(cur&&cur.t===x.t&&!cur.tm){const y={...cur,tm:k>0?k:-1};items.set(id,y);await put(id,y)}await sleep(110)}}   /* what you said "Not interested" to: their genres, keywords, creators and networks */
+    const cur=items.get(id);if(cur&&cur.t===x.t&&!cur.tm){const y={...cur,tm:k>0?k:-1};items.set(id,y);await put(id,y)}await sleep(110)}
+  linkLeft[t]=todo().length}
+/* the rest of a big list is matched in the background while the suggestions are open, hiding ones you've seen as it goes */
+async function linkTmdbBg(t){if(linkBusy.has(t)||!wKey)return;linkBusy.add(t);
+  try{while($("xdlg").open&&recT===t){await linkTmdb(t,20);drawRecs();if(!linkLeft[t])break}}catch(e){}finally{linkBusy.delete(t);drawRecs()}}   /* what you said "Not interested" to: their genres, keywords, creators and networks */
 async function buildRecs(t){
   if(recBusyT.has(t))return;if((t==="show"||t==="film")&&!wKey)return;recBusyT.add(t);recErrT[t]="";drawRecs();
   try{if(TMT(t))await linkTmdb(t);
@@ -523,7 +529,7 @@ function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RE
   if(!recs){$("xnote").textContent=busy?"Finding "+word+" like the ones you rated highest…":"";el.innerHTML="";if(!busy&&err)$("xnote").innerHTML=esc(err)+' <button class="lnk" type="button" data-x="refresh">Try again</button>';return}
   /* in progress, finished or dropped ones are left out; ones already on Up next stay, marked */
   const rows=recs.l.filter(r=>!recHide.has(recKey(t,r.k))).map(r=>{const id=recMatch(t,r),x=id&&items.get(id);return {r,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
-  $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you ${TMT(t)?"rated or watched":t==="manga"||t==="book"?"rated or read":t==="game"?"rated or played":"rated highest"}${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
+  $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you ${TMT(t)?"rated or watched":t==="manga"||t==="book"?"rated or read":t==="game"?"rated or played":"rated highest"}${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""}${!busy&&linkBusy.has(t)&&linkLeft[t]?` · checking ${linkLeft[t]} more of your ${word} against TMDB`:""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
   el.innerHTML=rows.length?rows.map(({r,x})=>`<div class="rec${x?" onlist":""}">
     ${r.img?`<img class="fp" src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="fp tag">${RTAG[t]}</div>`}
     <div class="recb"><h3>${esc(r.n)}${r.y?` <small>${esc(r.y.slice(0,4))}</small>`:""}</h3>
@@ -531,10 +537,11 @@ function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RE
     <p class="src">Because you ${(()=>{const a=r.why.filter(w=>w[1]>0),b=r.why.filter(w=>!(w[1]>0));return [a.length?"rated "+a.map(w=>`${esc(w[0])} ${score(w[1])}/${w[2]}`).join(", "):"",b.length?(t==="manga"||t==="book"?"read ":t==="game"?"played ":"watched ")+b.map(w=>esc(w[0])).join(", "):""].filter(Boolean).join(" and ")})()}</p>
     ${r.by&&r.by.length?`<p class="src">By ${esc(r.by.join(" and "))}, who ${t==="book"?"wrote":"made"} ones you liked</p>`:""}${r.th&&r.th.length?`<p class="src">Themes you like: ${esc(r.th.join(", "))}</p>`:""}
     ${r.o?`<p class="note">${esc(r.o)}</p>`:""}
-    <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-k="${esc(r.k)}">+ Up next</button>`}<button class="lnk xhide" type="button" data-x="hide" data-k="${esc(r.k)}">Not interested</button></div></div></div>`).join(""):`<p class="src">No new recommendations right now. Rate more ${word}, or tap Refresh later.</p>`;
+    <div class="btns">${x?"":`<button class="btn pri" type="button" data-x="add" data-k="${esc(r.k)}">+ Up next</button>`}${x?"":`<button class="btn" type="button" data-x="seen" data-k="${esc(r.k)}">✓ ${t==="manga"||t==="book"?"Read":t==="game"?"Played":"Seen"} it</button>`}<button class="lnk xhide" type="button" data-x="hide" data-k="${esc(r.k)}">Not interested</button></div></div></div>`).join(""):`<p class="src">No new recommendations right now. Rate more ${word}, or tap Refresh later.</p>`;
   for(const im of el.querySelectorAll("img.fp"))im.onerror=()=>{const d=document.createElement("div");d.className="fp tag";d.textContent=RTAG[t];im.replaceWith(d)}}
 function openRecs(){recT=RECT[ftype]?ftype:"show";recErrT[recT]="";$("xdlg").showModal();drawRecs();const r=recsBy[recT];
-  if(((recT!=="show"&&recT!=="film")||wKey)&&recSeeds(recT).length&&(!r||Date.now()-r.at>3*864e5))buildRecs(recT)}
+  const go=((recT!=="show"&&recT!=="film")||wKey)&&recSeeds(recT).length&&(!r||Date.now()-r.at>3*864e5);
+  if(go)buildRecs(recT).then(()=>{if(TMT(recT))linkTmdbBg(recT)});else if(TMT(recT))linkTmdbBg(recT)}
 $("recs").onclick=openRecs;
 $("xdone").onclick=()=>$("xdlg").close();
 $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").close();return}
@@ -547,6 +554,12 @@ $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").
     const learn=DEEP(t)&&r.f&&(r.f.kw.length||r.f.cr.length);if(learn){recNo[t]=(recNo[t]||[]).concat([{k:r.k,...r.f}]).slice(-40);metaSet("recNo",recNo).catch(()=>{})}drawRecs();
     toast("Hidden “"+r.n.slice(0,30)+"”"+(learn?". Similar ones will rank lower next refresh":""),()=>{recHide.delete(recKey(t,r.k));metaSet("recHide",[...recHide]).catch(()=>{});
       if(learn){recNo[t]=(recNo[t]||[]).filter(n=>n.k!==r.k);metaSet("recNo",recNo).catch(()=>{})}drawRecs()});return}
+  if(k==="seen"){if(recMatch(t,r))return;const id=newId();
+    const link=t==="show"||t==="film"?{wp:{id:+r.k,c:wCC||"US",at:1},tm:+r.k}:t==="manga"?{ml:{id:+r.k,at:1}}:t==="book"?{bk:{key:r.k,at:1}}:t==="game"?{gm:{id:r.k,at:1}}:{};
+    /* already seen: logged as Finished (date unknown), then you're asked for a rating */
+    const x=clean({t:r.n,type:t,st:"done",rd:r.y,c:r.c||"",up:Date.now(),at:Date.now(),...link});
+    items.set(id,x);render();await put(id,x);showBackup();if(t==="show")queueTv([id],true);else queuePosters([id]);drawRecs();
+    toast("Logged “"+r.n.slice(0,30)+"” as finished",()=>{items.delete(id);render();dbDel(id).catch(()=>{});drawRecs()});openRate(id);return}
   if(k==="add"){if(recMatch(t,r))return;const id=newId();
     const link=t==="show"||t==="film"?{wp:{id:+r.k,c:wCC||"US",at:1}}:t==="manga"?{ml:{id:+r.k,at:1}}:t==="book"?{bk:{key:r.k,at:1}}:t==="game"?{gm:{id:r.k,at:1}}:{};
     const x=clean({t:r.n,type:t,st:"want",rd:r.y,c:r.c||"",up:Date.now(),at:Date.now(),...link});
