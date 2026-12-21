@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="115";
+const VERSION="116";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -81,6 +81,7 @@ const clean=o=>({
   rd:/^\d{4}(-\d{2}-\d{2})?$/.test(o.rd||"")?o.rd:"",ry:+o.ry>0?+o.ry:0, /* release date or year; when it was last looked for */
   im:/^tt\d{5,10}$/.test(o.im||"")?o.im:"",
   wp:cleanWp(o.wp),
+  tm:(o.type==="show"||o.type==="film")&&Number.isInteger(o.tm)&&o.tm>=-1&&o.tm<1e9?o.tm:0, /* TMDB id, found once; -1 means TMDB doesn't have it */
   ml:cleanMl(o.ml),
   bk:cleanBk(o.bk),
   gm:cleanGm(o.gm),
@@ -311,9 +312,11 @@ const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0
 const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&((x.s>0&&r5(x)<=2)||(TMT(t)&&x.st==="drop"))).slice(0,8);
 const recKey=(t,k)=>t+":"+k;
 /* the log entry a recommendation already is, matched by id or title */
-function recMatch(t,r){const nk=nameKey(r.n);for(const [id,x] of items){if(x.type!==t)continue;
+const looseKey=s=>nameKey(s).replace(/^(the|a|an) /,"").replace(/ (and|the|of) /g," ").replace(/\s+/g,"");
+function recMatch(t,r){const nk=nameKey(r.n),ks=new Set([looseKey(r.n),r.on?looseKey(r.on):""].filter(Boolean));for(const [id,x] of items){if(x.type!==t)continue;
   if(nameKey(x.t)===nk||(x.tv&&nameKey(x.tv.name)===nk))return id;
-  if((t==="show"||t==="film")&&x.wp&&String(x.wp.id)===r.k)return id;
+  if(TMT(t)&&((x.wp&&String(x.wp.id)===r.k)||(x.tm>0&&String(x.tm)===r.k)))return id;
+  if(ks.has(looseKey(x.t))||(x.tv&&ks.has(looseKey(x.tv.name))))return id;
   if(t==="manga"&&x.ml&&String(x.ml.id)===r.k)return id;
   if(t==="book"&&x.bk&&x.bk.key===r.k)return id;
   if(t==="game"&&x.gm&&x.gm.id===r.k)return id}return null}
@@ -325,12 +328,12 @@ const clampQ=v=>Math.min(1.15,Math.max(.5,v));
 const recSrc={
   async show(id,x){let tid=x.wp&&x.wp.id;if(!tid){tid=await tmdbId({...x,type:"show"});if(tid){const cur=items.get(id);if(cur&&!cur.wp){const y=clean({...cur,wp:{id:tid,c:wCC||"US",at:1}});items.set(id,y);put(id,y)}}}
     if(!tid)return null;const j=await tmdb("/tv/"+tid+"?append_to_response=recommendations,similar,keywords");if(!j)return null;
-    const c=r=>r&&r.id&&r.name?{k:String(r.id),n:String(r.name).slice(0,200),y:String(r.first_air_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<25?.35:clampQ(((+r.vote_average||0)-5)/3)}:null;
+    const c=r=>r&&r.id&&r.name?{k:String(r.id),n:String(r.name).slice(0,200),on:r.original_name&&r.original_name!==r.name?String(r.original_name).slice(0,200):"",y:String(r.first_air_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<25?.35:clampQ(((+r.vote_average||0)-5)/3)}:null;
     const rp=await tmdb("/tv/"+tid+"/recommendations?page=2").catch(()=>null);
     return {...tmFeat("show",j),g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).concat((rp&&rp.results)||[]).slice(0,40).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
   async film(id,x){const tid=await tmdbId({...x,type:"film"});if(!tid)return null;
     const j=await tmdb("/movie/"+tid+"?append_to_response=recommendations,similar,keywords,credits");if(!j)return null;
-    const c=r=>r&&r.id&&r.title?{k:String(r.id),n:String(r.title).slice(0,200),y:String(r.release_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<50?.35:clampQ(((+r.vote_average||0)-5)/2.6)}:null;
+    const c=r=>r&&r.id&&r.title?{k:String(r.id),n:String(r.title).slice(0,200),on:r.original_title&&r.original_title!==r.title?String(r.original_title).slice(0,200):"",y:String(r.release_date||"").slice(0,10),img:tmdbImg(r.poster_path),o:String(r.overview||"").slice(0,400),g:r.genre_ids||[],l:r.original_language||"",q:(+r.vote_count||0)<50?.35:clampQ(((+r.vote_average||0)-5)/2.6)}:null;
     const rp=await tmdb("/movie/"+tid+"/recommendations?page=2").catch(()=>null);
     return {...tmFeat("film",j),g:(j.genres||[]).map(g=>g.id),lang:j.original_language||"",rec:((j.recommendations&&j.recommendations.results)||[]).concat((rp&&rp.results)||[]).slice(0,40).map(c),sim:((j.similar&&j.similar.results)||[]).slice(0,10).map(c)}},
   async manga(id,x){
@@ -386,10 +389,17 @@ function tmFeat(t,j){const ids=a=>(a||[]).map(v=>+v.id).filter(n=>n>0);
   const yr=+String(j.first_air_date||j.release_date||"").slice(0,4)||0;
   return {kw,cr,nw,yr}}
 async function tmDetail(t,k){const j=await tmdb(t==="show"?"/tv/"+k+"?append_to_response=keywords":"/movie/"+k+"?append_to_response=keywords,credits");return j?tmFeat(t,j):null}
-let recNo={};   /* what you said "Not interested" to: their genres, keywords, creators and networks */
+let recNo={};
+/* find the TMDB id of everything you've started, finished or dropped, once each, so suggestions can
+   leave out what you've already seen even when TMDB spells the title differently */
+async function linkTmdb(t){let n=0;
+  for(const [id,x] of [...items.entries()]){if(n>=150)break;if(x.type!==t||x.st==="want"||x.tm||(x.wp&&x.wp.id))continue;
+    let k;try{k=await tmdbId(x)}catch(e){if(e&&e.message==="badkey")throw e;continue}n++;
+    const cur=items.get(id);if(cur&&cur.t===x.t&&!cur.tm){const y={...cur,tm:k>0?k:-1};items.set(id,y);await put(id,y)}await sleep(110)}}   /* what you said "Not interested" to: their genres, keywords, creators and networks */
 async function buildRecs(t){
   if(recBusyT.has(t))return;if((t==="show"||t==="film")&&!wKey)return;recBusyT.add(t);recErrT[t]="";drawRecs();
-  try{const seeds=recSeeds(t),pool=new Map(),gW=new Map(),langs=new Map(),used=[],data=[];
+  try{if(TMT(t))await linkTmdb(t);
+    const seeds=recSeeds(t),pool=new Map(),gW=new Map(),langs=new Map(),used=[],data=[];
     for(const [id,x] of seeds){const d=await recSrc[t](id,x).catch(e=>{if(e&&e.message==="badkey")throw e;return null});if(d){data.push([x,d]);used.push(x.t)}await sleep(150)}
     if(!data.length&&!navigator.onLine)throw new Error("offline");
     /* what you like: genres and languages of your favourites, weighted by rating */
@@ -421,13 +431,13 @@ async function buildRecs(t){
           if(sc)neg*=.45;else if(sk>=4)neg*=.6;else if(sk>=2)neg*=.85}
         e.score*=(.65+Math.min(1,km*6)*.9)*(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg)}
       for(const e of pool.values())if(!topK.has(e.k))e.score*=.6}
-    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,y,img,o,c,why,g,kw,cr,nw})=>({k,n,y,img,o,c:c||"",why,f:TMT(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
+    const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,on,y,img,o,c,why,g,kw,cr,nw})=>({k,n,on:on||"",y,img,o,c:c||"",why,f:TMT(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
     recsBy[t]={ver:3,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
 const cleanRecs=v=>v&&v.ver===3&&Array.isArray(v.l)&&+v.at>0?{ver:3,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
-  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f)}))}:null;
+  l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f)}))}:null;
 const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
 function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RECT[t].toLowerCase(),src=RECSRC[t];
   $("xtype").textContent=RECT[t];
@@ -1239,7 +1249,7 @@ $("f").onsubmit=async e=>{
   e.preventDefault();
   const old=edit?items.get(edit):null;
   const x=clean({...(old||{}),t:$("ft").value,type:$("fy").value,st:$("fst").value,s:rating,s5:five($("fy").value)?1:0,c:$("fc").value,pf:$("fpf").value,mc:$("fy").value==="manga"?{c:$("fmc").value,v:$("fmv").value}:null,se:SERIES[$("fy").value]?$("fse").value:"",sn:SERIES[$("fy").value]?$("fsn").value:"",d:$("fd").value,rd:$("frd").value.trim(),n:$("fn").value,at:old?old.at:Date.now(),up:Date.now()});
-  if(old&&(old.t!==x.t||old.type!==x.type||old.c!==x.c)){x.wp=null;x.ml=null;x.bk=null;x.gm=null;x.sm=null;if(old.t!==x.t||old.type!==x.type)x.sr=null;if((old.t!==x.t||old.type!==x.type))x.bn=null} /* a different title or type: look up where to watch again */
+  if(old&&(old.t!==x.t||old.type!==x.type||old.c!==x.c)){x.wp=null;x.tm=0;x.ml=null;x.bk=null;x.gm=null;x.sm=null;if(old.t!==x.t||old.type!==x.type)x.sr=null;if((old.t!==x.t||old.type!==x.type))x.bn=null} /* a different title or type: look up where to watch again */
   if(!x.t)return;
   const id=edit||newId();
   const look=x.type==="show"&&(!old||old.type!=="show"||!x.tv||(old.t!==x.t&&!x.im));
@@ -1941,7 +1951,7 @@ async function tmdb(path,key=wKey){
   finally{clearTimeout(tm)}}
 const WPT={show:"tv",film:"movie"}; /* types that get where-to-watch, and TMDB's name for them */
 async function tmdbId(x){
-  if(x.wp&&x.wp.id)return x.wp.id;
+  if(x.wp&&x.wp.id)return x.wp.id;if(x.tm>0)return x.tm;
   const k=WPT[x.type],im=x.im||(x.tv&&x.tv.imdb)||"";
   if(im){const j=await tmdb("/find/"+im+"?external_source=imdb_id");const r=j&&j[k+"_results"]&&j[k+"_results"][0];if(r&&r.id)return r.id}
   const yr=((x.tv&&x.tv.pr)||x.rd||"").slice(0,4),name=(x.tv&&x.tv.name)||x.t;
