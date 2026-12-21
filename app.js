@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="120";
+const VERSION="121";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -723,8 +723,21 @@ const nice=d=>{if(!d)return "";const t=new Date(d+"T12:00:00");return isNaN(t)?d
    Android vibrates; iPhone has no vibration API for web apps, so a hidden iOS switch is flipped, which gives the
    system's own tick (iOS 18 and later) */
 let hapOn=true;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let hzTap=false;
+/* on iPhone, the buttons that start, finish or tick something off get an invisible switch inside them: your tap lands on
+   the switch, which buzzes, and is passed on to the button (or the episode's checkbox) as usual */
+const HZSEL='.nx,[data-mk],#vmk,#popts .chip,#pgo,#haptest,.eps label.chk';
+function hzWrap(root){if(!IOS)return;const els=root.matches&&root.matches(HZSEL)?[root]:[];if(root.querySelectorAll)els.push(...root.querySelectorAll(HZSEL));
+  for(const el of els){if(el.querySelector(":scope > .hzs"))continue;const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");
+    i.className="hzs";i.tabIndex=-1;i.setAttribute("aria-hidden","true");el.classList.add("hzb");el.appendChild(i)}}
+if(IOS){new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&!n.classList.contains("hzs"))hzWrap(n)}).observe(document.documentElement,{childList:true,subtree:true});
+  hzWrap(document.body);
+  document.addEventListener("click",e=>{const t=e.target;if(!(t&&t.classList&&t.classList.contains("hzs")))return;hzTap=true;setTimeout(()=>{hzTap=false},0);
+    /* inside an episode row the switch would stop the label ticking its checkbox, so tick it here */
+    const l=t.parentElement;if(l&&l.tagName==="LABEL"){e.stopPropagation();const cb=l.querySelector("input:not(.hzs)");if(cb)cb.click()}},true)}
 function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14,70,24]}[kind]||[10];
-  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const ios=IOS;if(ios&&hzTap)return;   /* the switch you tapped already buzzed */
   if(!ios&&navigator.vibrate){try{navigator.vibrate(pat)}catch(e){}return}
   if(!ios)return;
   /* a fresh hidden switch each time, put inside any open pop-up (everything outside a pop-up is switched off while it's open) */
@@ -970,7 +983,7 @@ $("nok").onclick=()=>$("ndlg").close();
 $("nlist").onclick=e=>{const b=e.target.closest(".nrow");if(!b)return;$("ndlg").close();const id=b.dataset.id;if(items.has(id))setTimeout(()=>openItem(id),50)};
 for(const d of document.querySelectorAll("dialog"))if(d.id!=="ndlg")d.addEventListener("close",()=>setTimeout(showNews,400));
 $("haptest").onclick=()=>{const was=hapOn;hapOn=true;haptic("finish");hapOn=was};
-$("hapon").onchange=async()=>{hapOn=$("hapon").checked;await metaSet("hapOn",hapOn).catch(()=>{});if(hapOn)haptic("tick")};
+$("hapon").onchange=async()=>{hapOn=$("hapon").checked;document.documentElement.classList.toggle("nohz",!hapOn);await metaSet("hapOn",hapOn).catch(()=>{});if(hapOn)haptic("tick")};
 $("newson").onchange=async()=>{newsOn=$("newson").checked;await metaSet("newsOn",newsOn).catch(()=>{});if(newsOn){queueMr();queueRl();checkNews()}};
 
 /* ---- posters: found on Wikipedia (TVmaze for shows), downloaded once and kept on this device ---- */
@@ -2181,7 +2194,7 @@ function drawGm(id){
     metaGet("recNo").then(v=>{if(v&&typeof v==="object")for(const t of ["show","film"])if(Array.isArray(v[t]))recNo[t]=v[t].slice(-40).map(n=>({k:String(n&&n.k||"").slice(0,40),...(cleanRF(n)||{g:[],kw:[],cr:[],nw:[]})}))}).catch(()=>{});
     for(const t of Object.keys(RECT))metaGet("recs:"+t).then(v=>{const r=cleanRecs(v);if(r)recsBy[t]=r}).catch(()=>{});
     metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(k=>typeof k==="number"&&k>0?"show:"+k:typeof k==="string"&&/^(show|film|book|game|manga):/.test(k)?k:"").filter(Boolean))}).catch(()=>{});
-    Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;metaGet("hapOn").then(v=>{hapOn=v!==false;$("hapon").checked=hapOn}).catch(()=>{});
+    Promise.all([metaGet("newsOn"),metaGet("newsSince"),metaGet("newsSeen")].map(p=>p.catch(()=>null))).then(([on,si,se])=>{newsOn=on!==false;$("newson").checked=newsOn;metaGet("hapOn").then(v=>{hapOn=v!==false;$("hapon").checked=hapOn;document.documentElement.classList.toggle("nohz",!hapOn)}).catch(()=>{});
       const ok=o=>{const r={};if(o&&typeof o==="object")for(const [k,v] of Object.entries(o))if(isDay(v))r[k]=v;return r};newsSince=ok(si);newsSeen=ok(se);newsLoaded=true;
       if(newsOn){setTimeout(checkNews,1500);queueMr();queueRl()}});
     metaGet("dupIgnore").then(v=>{if(Array.isArray(v))dupIgnore=new Set(v.filter(x=>typeof x==="string"))}).catch(()=>{});
