@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="139";
+const VERSION="140";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -2319,7 +2319,7 @@ function drawGm(id){
 let splashReady=false;
 function splashOut(){const s=$("splash");if(!s||s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>s.remove(),450)}
 /* waits for the swoop to finish (unless motion is reduced); a tap skips it once the list is ready */
-function hideSplash(){splashReady=true;const min=matchMedia("(prefers-reduced-motion: reduce)").matches?500:1700;setTimeout(splashOut,Math.max(0,min-performance.now()))}
+function hideSplash(){splashReady=true;const min=matchMedia("(prefers-reduced-motion: reduce)").matches?500:2050;setTimeout(splashOut,Math.max(0,min-performance.now()))}
 $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut()});
 (async()=>{
   try{
