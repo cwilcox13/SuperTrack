@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="136";
+const VERSION="137";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -820,6 +820,14 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="Mac
 let hzTap=false;
 /* on iPhone, the buttons that start, finish or tick something off get an invisible switch inside them: your tap lands on
    the switch, which buzzes, and is passed on to the button (or the episode's checkbox) as usual */
+/* a finger that moved (a scroll or drag) is not a tap. iOS can still send a click when the touch began on a
+   control, above all the haptic switches inside buttons, which can be slid. Swallow those clicks before anything sees them */
+let tMoved=false,tX=0,tY=0,tScroll=0,tEnd=0;
+addEventListener("touchstart",e=>{if(e.touches.length>1){tMoved=true;return}tMoved=false;tX=e.touches[0].clientX;tY=e.touches[0].clientY;tScroll=scrollY},{passive:true,capture:true});
+addEventListener("touchmove",e=>{if(tMoved)return;const t=e.touches[0];if(t&&(Math.abs(t.clientX-tX)>10||Math.abs(t.clientY-tY)>10))tMoved=true},{passive:true,capture:true});
+addEventListener("scroll",()=>{if(Math.abs(scrollY-tScroll)>4)tMoved=true},{passive:true,capture:true});
+addEventListener("touchend",()=>{tEnd=Date.now()},{passive:true,capture:true});
+addEventListener("click",e=>{if(tMoved&&Date.now()-tEnd<700&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);
 const HZSEL='.nx,[data-mk],#vmk,#popts .chip,#pgo,#haptest,.eps label.chk';
 function hzWrap(root){if(!IOS)return;const els=root.matches&&root.matches(HZSEL)?[root]:[];if(root.querySelectorAll)els.push(...root.querySelectorAll(HZSEL));
   for(const el of els){if(el.querySelector(":scope > .hzs"))continue;const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");
