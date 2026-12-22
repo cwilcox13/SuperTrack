@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="133";
+const VERSION="134";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -66,12 +66,12 @@ const cleanPi=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date
 const clean=o=>({
   t:String(o.t||"").trim().slice(0,200),
   type:TYPES.some(x=>x[0]===o.type)?o.type:"other",
-  st:ST[o.st]?o.st:"want",
+  st:Object.hasOwn(ST,String(o.st))?o.st:"want",
   ...(()=>{const t=TYPES.some(x=>x[0]===o.type)?o.type:"other",v=o.s!=null&&o.s!==""?+o.s:(+o.r||0)*2;
     if(five(t))return {s:o.s5?to5(v):to5(v/2),s5:1};
     return {s:fit(o.s5?v*2:v,t)}})(),
   c:String(o.c||"").slice(0,120),
-  pf:PLAT[o.type]?(v=>o.type==="game"&&/^PC( \(Steam\))?$/i.test(v)?"Steam":v)(String(o.pf||"").trim().slice(0,60)):"",
+  pf:Object.hasOwn(PLAT,String(o.type))?(v=>o.type==="game"&&/^PC( \(Steam\))?$/i.test(v)?"Steam":v)(String(o.pf||"").trim().slice(0,60)):"",
   se:String(o.se||"").trim().slice(0,150),
   sn:String(o.sn??"").trim().slice(0,12),
   ib:/^[\w-]{1,64}$/.test(o.ib||"")?o.ib:"", /* which import created it, if any */
@@ -133,7 +133,7 @@ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform===
 /* two lists: "Up next" (in progress, want to) and "Finished" (finished, dropped) */
 /* three lists: Up next (want to), In progress, Finished (finished and dropped) */
 const TABS={now:["want"],doing:["doing"],done:["done","drop"]},TABN={now:"Up next",doing:"In progress",done:"Finished"},TORDER=["now","doing","done"];
-let tab="now",sorts={now:"upd",doing:"upd",done:"date"};try{const t=localStorage.getItem("tab");if(TABS[t])tab=t;{const v=JSON.parse(localStorage.getItem("sorts")||"{}");for(const k of Object.keys(sorts))if(typeof v[k]==="string"&&/^[a-z]{2,10}$/.test(v[k]))sorts[k]=v[k]}}catch(e){}
+let tab="now",sorts={now:"upd",doing:"upd",done:"date"};try{const t=localStorage.getItem("tab");if(t&&Object.hasOwn(TABS,t))tab=t;{const v=JSON.parse(localStorage.getItem("sorts")||"{}");for(const k of Object.keys(sorts))if(typeof v[k]==="string"&&/^[a-z]{2,10}$/.test(v[k]))sorts[k]=v[k]}}catch(e){}
 const tabOf=x=>TORDER.find(t=>TABS[t].includes(x.st))||"now";
 let items=new Map(),ftype="show",edit=null,rating=0,undo=null,ready=false;
 
@@ -449,7 +449,7 @@ async function buildRecs(t){
   try{if(TMT(t))await linkTmdb(t);
     const seeds=recSeeds(t),pool=new Map(),gW=new Map(),langs=new Map(),used=[],data=[];
     for(const [id,x] of seeds){const d=await recSrc[t](id,x).catch(e=>{if(e&&e.message==="badkey")throw e;return null});if(d){data.push([x,d]);used.push(x.t)}await sleep(t==="manga"?700:150)}
-    if(!data.length&&!navigator.onLine)throw new Error("offline");
+    if(!data.length)throw new Error(navigator.onLine?"failed":"offline");
     /* what you like: genres and languages of your favourites, weighted by rating */
     for(const [x,d] of data){const w=seedR(x)-2;for(const g of d.g)gW.set(g,(gW.get(g)||0)+w);if(d.lang)langs.set(d.lang,(langs.get(d.lang)||0)+w)}
     const kwW=new Map(),crW=new Map(),nwW=new Map(),bump=(m,a,w)=>{for(const v of a||[])m.set(v,(m.get(v)||0)+w)};
@@ -517,7 +517,7 @@ async function buildRecs(t){
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
-const cleanRecs=(v,t)=>v&&(v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:5,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
+const cleanRecs=(v,t)=>v&&+v.seeds>0&&(v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:5,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
   l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f),
     th:(Array.isArray(r.th)?r.th:[]).slice(0,3).map(v=>String(v).slice(0,60)),by:(Array.isArray(r.by)?r.by:[]).slice(0,2).map(v=>String(v).slice(0,60))}))}:null;
 const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
@@ -1678,7 +1678,7 @@ function parseDelimited(text){
   const first=text.split(/\r?\n/,1)[0];
   const count=ch=>first.split(ch).length-1;
   const del=["\t",",",";"].sort((a,b)=>count(b)-count(a))[0];
-  if(!count(del))return text.split(/\r?\n/).map(l=>[l]);
+  if(!count(del))return text.split(/\r?\n/,MAXROWS+1).map(l=>[l]);
   const rows=[];let row=[],f="",q=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
@@ -1736,6 +1736,8 @@ function sofaTable(lists,name){
 function toTable(text,name){
   text=String(text||"");if(!text.trim())throw new Error("There's nothing to import.");
   const tt=text.trim();
+  /* a .json file that isn't a list or a set of lists: don't treat its contents as a title */
+  if(/\.json$/i.test(name||"")&&tt[0]!=="{"&&tt[0]!=="["){let ok=true;try{JSON.parse(tt)}catch(e){ok=false}throw new Error(ok?"Couldn't find a list of entries in that file.":"That file isn't valid JSON.")}
   if(tt[0]==="{"||tt[0]==="["){
     let j;try{j=JSON.parse(tt)}catch(e){throw new Error("That file isn't valid JSON.")}
     if(j&&j.app==="media-log"&&Array.isArray(j.items))return {backup:j.items};
@@ -1753,7 +1755,7 @@ function tableFromRows(rows,name){
   if(!rows.length)throw new Error("There's nothing to import.");
   const known=rows[0].some(h=>FIELDS.some(f=>[].concat(f[2],f[3]).some(re=>re.test(norm(h)))));
   if(rows[0].length===1&&!known){ /* a plain list of titles */
-    return {name,head:["Title"],rows:rows.map(r=>[String(r[0]).replace(/^\s*(?:[-*•·▪◦☐☑✓✔]|\d+[.)])\s+/,"").trim()]).filter(r=>r[0])};
+    return {name,head:["Title"],rows:rows.map(r=>[String(r[0]).replace(/^\s*(?:[-*•·▪◦☐☑✓✔]|\d+[.)])\s+/,"").trim()]).filter(r=>r[0]).slice(0,MAXROWS)};
   }
   if(!known&&rows[0].length>1)return {name,head:rows[0].map((h,i)=>"Column "+(i+1)+(String(h).trim()?" (e.g. "+String(h).trim().slice(0,24)+")":"")),rows,guess:true};
   return {name,head:rows[0].map((h,i)=>String(h).trim()||"Column "+(i+1)),rows:rows.slice(1)};
@@ -1930,19 +1932,21 @@ function useSheets(sheets,name){
   pickSheet(0);
   $("isheet").onchange=()=>{try{pickSheet(+$("isheet").value)}catch(e){toast(e.message)}};
 }
-function readImport(text,name){
+async function readImport(text,name){
   sheetList=null;$("isheetw").classList.add("hide");
   $("ierr").classList.add("hide");
   try{
     const t=toTable(text,name);
-    if(t.backup){restoreBackup(t.backup);return}
+    if(t.backup){await restoreBackup(t.backup);return}
     if(!t.rows.length)throw new Error("No rows found under the header.");
     imp=t;showMapping();
   }catch(e){$("ierr").textContent=e.message||"Couldn't read that.";$("ierr").classList.remove("hide")}
 }
 async function restoreBackup(arr){
   const rows=[];
-  for(const r of arr.slice(0,MAXROWS)){const id=/^[\w-]{8,64}$/.test(r.id||"")?r.id:newId();const x=clean(r);if(x.t)rows.push({id,...x})}
+  for(const r of arr.slice(0,MAXROWS)){if(!r||typeof r!=="object"||Array.isArray(r))continue;   /* blank or broken entries are skipped */
+    const id=typeof r.id==="string"&&/^[\w-]{8,64}$/.test(r.id)?r.id:newId();const x=clean(r);if(x.t)rows.push({id,...x})}
+  if(!rows.length)throw new Error("That backup has no entries in it.");
   try{await dbPutMany(rows)}catch(e){toast(saveErr(e),null,8000);return}
   for(const r of rows){const{id,...x}=r;items.set(id,x)}
   $("idlg").close();render();showBackup();toast("Restored "+rows.length+(rows.length===1?" entry":" entries")+" from backup");
@@ -2006,7 +2010,11 @@ $("ifile").onchange=async e=>{
   }
   if(head[0]===0xd0&&head[1]===0xcf){$("ierr").textContent="That's an old-style .xls file. Save it as .xlsx or CSV and try again.";$("ierr").classList.remove("hide");return}
   if(/\.(numbers|ods)$/i.test(f.name)){$("ierr").textContent="Export it as .xlsx or CSV first.";$("ierr").classList.remove("hide");return}
-  readImport(new TextDecoder().decode(buf),f.name);
+  if(/\.xlsx$/i.test(f.name)){$("ierr").textContent="That doesn't look like an .xlsx file. It may be damaged; try saving it again, or as CSV.";$("ierr").classList.remove("hide");return}
+  /* a picture, a zip or other binary file renamed to .csv: refuse it rather than import gibberish as titles */
+  const txt=new TextDecoder().decode(buf),bad=(txt.slice(0,200000).match(/[\u0000-\u0008\u000e-\u001f\ufffd]/g)||[]).length;
+  if(bad>Math.max(3,Math.min(txt.length,200000)*.01)){$("ierr").textContent="That doesn't look like a text, CSV or JSON file.";$("ierr").classList.remove("hide");return}
+  readImport(txt,f.name);
 };
 $("inext").onclick=()=>readImport($("ipaste").value,"");
 $("is2").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.t){const set=imp&&imp.sofa?sofaExcl:excl;e.target.checked?set.delete(e.target.dataset.t):set.add(e.target.dataset.t);if(set===excl)metaSet("importExclude",[...excl]).catch(()=>{})}if(e.target.id&&e.target.id.startsWith("im_"))showTypeStatusOptions();drawImport()});
