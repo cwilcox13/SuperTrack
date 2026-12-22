@@ -297,43 +297,46 @@ header.mini .tools{margin-top:8px}
 @keyframes hdIn{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){header.mini{animation:none}}
 
-/* launch screen. A big cape drops over the whole screen with its hem rippling, swings, then gathers into
-   the small cape and the name rises. Only transform and opacity move, so phones can draw it smoothly.
-   If the app never starts it still clears itself after 6 s */
+/* launch screen. One big cape sweeps in from the left over the whole screen, ripples and flutters,
+   then shrinks smoothly into the logo; the emblem and name follow. Only transform and opacity animate,
+   so phones can draw it smoothly. If the app never starts it still clears itself after 6 s */
 #splash{position:fixed;inset:0;height:100vh;height:100lvh;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:#121216 radial-gradient(90% 70% at 50% 42%,#2a2a31,#0f0f13 72%);color:var(--ink);transition:opacity .45s ease,visibility .45s;animation:spgone .4s 6s forwards;-webkit-user-select:none;user-select:none}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 /* nothing of the app shows until the launch screen starts to fade (or after 6.4 s if it never does) */
 #splash:not(.out)~*{animation:sphideapp 6.4s}
 @keyframes sphideapp{from,to{visibility:hidden}}
 .sp-stage{position:relative;width:190px;height:190px}
-.sp-fly{position:absolute;inset:0;animation:spfadein .2s 2.72s both}
+/* the crisp small cape takes over from the big one once it has landed */
+.sp-fly{position:absolute;inset:0;animation:spfadein .3s 3.2s ease both}
 .sp-cape{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 14px #0009)}
-.sp-emblem{animation:spglow .7s 2.85s ease-out both}
-.sp-shadow{position:absolute;left:12%;right:12%;bottom:-2px;height:14px;border-radius:50%;background:#000;filter:blur(6px);opacity:.5;animation:spshadow .35s 2.6s both}
-#splash b{font:600 34px/1 Oswald,Inter,sans-serif;letter-spacing:.02em;animation:spin .55s 2.95s cubic-bezier(.2,.8,.2,1) both}
-/* 900 px square, the size the small cape is drawn from; scaled, it covers any phone screen */
-.sp-big{position:absolute;z-index:3;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;opacity:0;will-change:transform,opacity;animation:spshrink 1.15s 1.75s cubic-bezier(.55,0,.25,1) both}
+.sp-emblem{animation:spglow .7s 3.35s ease-out both}
+.sp-shadow{position:absolute;left:12%;right:12%;bottom:-2px;height:14px;border-radius:50%;background:#000;filter:blur(6px);opacity:.5;animation:spshadow .45s 2.95s ease-out both}
+#splash b{font:600 34px/1 Oswald,Inter,sans-serif;letter-spacing:.02em;animation:spin .6s 3.4s cubic-bezier(.2,.8,.2,1) both}
+/* the big cape: drawn once at 900 px (the logo's shape), then only moved and scaled */
+.sp-big{position:absolute;z-index:3;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;will-change:transform,opacity;
+  animation:spsweep 3.5s both}
+.sp-flut{position:absolute;inset:0;transform-origin:50% 8%;animation:spflutter 2.1s .75s both}
 .sp-bigcape{width:100%;height:100%;display:block;overflow:visible}
-/* the big cape */
-.sp-cloth{position:absolute;z-index:2;left:-35vmax;right:-35vmax;top:-12vh;height:128vh;transform-origin:50% 48%;will-change:transform,opacity;
-  animation:spdrop 1.25s cubic-bezier(.3,.75,.3,1) both,spfadeout .35s 1.78s ease-in forwards}
-.sp-sway{position:absolute;inset:0;transform-origin:50% 0;animation:spsway 2s ease-in-out both}
-/* folds fan out from the neck, above the screen */
-.sp-sheet{position:absolute;inset:0 0 9vh;background:repeating-conic-gradient(from 150deg at 50% -45%,#0000 0deg 2deg,#0000002e 3deg,#0000 4deg,#ffffff14 4.8deg,#0000 5.6deg),linear-gradient(#cfcfd8,#9a9aa5 55%,#72727d)}
-.sp-shine{position:absolute;inset:0 0 9vh;background:linear-gradient(100deg,#0000 38%,#ffffff26 50%,#0000 62%);transform:translateX(-100%);animation:spshine 1.3s .55s ease-in-out both}
-/* the hem: a wave drawn once, slid sideways in a loop so the edge ripples */
-.sp-hem{position:absolute;left:-30vh;right:-30vh;bottom:0;height:10vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath fill='%2370707b' d='M0 0H100V20C80 38 70 38 50 20S20 2 0 20Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.18' stroke-width='3' d='M0 20C20 2 30 2 50 20S80 38 100 20'/%3E%3C/svg%3E") repeat-x 0 0/30vh 100%;animation:spripple .7s linear infinite}
-@keyframes spdrop{0%{transform:translateY(-112%)}55%{transform:translateY(2.5%)}78%{transform:translateY(-1%)}100%{transform:none}}
-@keyframes spsway{0%{transform:rotate(-8deg) skewX(5deg)}38%{transform:rotate(3.5deg) skewX(-3deg)}62%{transform:rotate(-1.6deg) skewX(1.5deg)}82%{transform:rotate(.6deg)}100%{transform:none}}
-@keyframes spripple{to{transform:translateX(30vh)}}
-@keyframes spshine{to{transform:translateX(100%)}}
-@keyframes spfadeout{to{opacity:0}}
+/* ripples: soft light and shade bands rolling across the cloth, cut to the cape's shape */
+.sp-ripple{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 440 440'%3E%3Cpath d='M222 74 C192 128 128 168 96 236 C72 288 68 352 78 412 C114 434 152 422 190 438 C228 454 262 436 298 448 C336 460 374 440 410 448 C424 451 434 448 440 442 C420 372 396 292 376 222 C358 160 330 110 304 74 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 440 440'%3E%3Cpath d='M222 74 C192 128 128 168 96 236 C72 288 68 352 78 412 C114 434 152 422 190 438 C228 454 262 436 298 448 C336 460 374 440 410 448 C424 451 434 448 440 442 C420 372 396 292 376 222 C358 160 330 110 304 74 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:spfadeout .5s 2.05s ease-in forwards}
+.sp-bands{position:absolute;top:-10%;bottom:-10%;left:-160px;right:-160px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,#fff0 0,#ffffff24 40px,#fff0 80px,#00000026 120px,#fff0 160px);animation:spbands .9s linear infinite}
+@keyframes spbands{from{transform:skewX(-14deg) translateX(0)}to{transform:skewX(-14deg) translateX(160px)}}
+/* the path: in from the left side, a sweeping overshoot, covering, then down into the logo */
+@keyframes spsweep{
+  0%{transform:translate(-260vw,-8vh) rotate(-24deg) scale(1.7) skewX(18deg);animation-timing-function:cubic-bezier(.3,.2,.6,.8)}
+  16%{transform:translate(-120vw,-3vh) rotate(-12deg) scale(2) skewX(10deg);animation-timing-function:cubic-bezier(.2,.4,.3,1)}
+  30%{transform:translate(9vw,2vh) rotate(7deg) scale(2.3) skewX(-6deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
+  42%{transform:translate(-3vw,0) rotate(-2.5deg) scale(2.3) skewX(2deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
+  55%{transform:translate(0,0) rotate(0) scale(2.3);animation-timing-function:cubic-bezier(.6,0,.25,1)}
+  84%{transform:scale(.2) rotate(2deg);animation-timing-function:cubic-bezier(.35,0,.3,1)}
+  92%{opacity:1;transform:scale(.2165) rotate(-.6deg)}
+  100%{opacity:0;transform:scale(.2111)}}
+/* the cloth flutters as it lands, the motion dying away */
+@keyframes spflutter{0%{transform:none}14%{transform:skewY(2.2deg) scaleX(1.015)}28%{transform:skewY(-1.8deg) scaleX(.99)}44%{transform:skewY(1.2deg) scaleX(1.008)}60%{transform:skewY(-.7deg)}78%{transform:skewY(.3deg)}100%{transform:none}}
 @keyframes spfadein{from{opacity:0}}
-/* the same cape drawn large: takes over from the cloth while both cover the screen, then shrinks into the logo */
-@keyframes spshrink{0%{opacity:0;transform:scale(2.3)}10%{opacity:1;transform:scale(2.3)}20%{transform:scale(2.3) rotate(0)}
-  70%{transform:scale(.27) rotate(-3deg)}84%{transform:scale(.2) rotate(1.5deg)}92%,96%{opacity:1;transform:scale(.215)}100%{opacity:0;transform:scale(.2111)}}
+@keyframes spfadeout{to{opacity:0}}
 @keyframes spshadow{from{opacity:0;transform:scaleX(.3)}}
 @keyframes spglow{0%{opacity:0}55%{opacity:1;fill:#55555f}100%{opacity:.78}}
 @keyframes spin{from{opacity:0;transform:translateY(12px)}}
 @keyframes spgone{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media (prefers-reduced-motion:reduce){.sp-cloth,.sp-big{display:none}.sp-fly,.sp-emblem,.sp-shadow,#splash b{animation:none}#splash{transition:none}}
+@media (prefers-reduced-motion:reduce){.sp-big{display:none}.sp-fly,.sp-emblem,.sp-shadow,#splash b{animation:none}#splash{transition:none}}
