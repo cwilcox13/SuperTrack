@@ -1,6 +1,9 @@
 "use strict";
+/* GitHub Pages can't send a header that forbids framing, so refuse to run inside another site's frame:
+   blank the page and stop, so it can't be shown invisibly to trick taps */
+if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="135";
+const VERSION="136";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
