@@ -1,6 +1,6 @@
 "use strict";
 {
-const VERSION="134";
+const VERSION="135";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -260,7 +260,7 @@ const bnWant=(id,x)=>{const b=x.bn;if(!b||b.r)return true;if(b.c||b.off)return f
   return b.b===1&&!banners.has(id)};
 async function bnFind(x){
   if(WPT[x.type]&&wKey){const tid=await tmdbId(x);
-    if(tid){const j=await tmdb("/"+WPT[x.type]+"/"+tid);if(j&&j.backdrop_path)return "https://image.tmdb.org/t/p/w780"+j.backdrop_path}}
+    if(tid){const j=await tmdb("/"+WPT[x.type]+"/"+tid);if(j&&/^\/[\w.-]{1,80}$/.test(j.backdrop_path||""))return "https://image.tmdb.org/t/p/w780"+j.backdrop_path}}
   if(x.type==="show"&&x.tv&&x.tv.id){const r=await fetch("https://api.tvmaze.com/shows/"+encodeURIComponent(x.tv.id)+"/images",{credentials:"omit",referrerPolicy:"no-referrer"});
     if(r.ok){const a=(await r.json().catch(()=>[]))||[],bg=a.filter(i=>i&&i.type==="background").sort((p,q)=>(q.main?1:0)-(p.main?1:0))[0],rz=bg&&bg.resolutions||{};
       const u=(rz.medium&&rz.medium.url)||(rz.original&&rz.original.url)||"";if(BNHOST.test(u))return u}}
@@ -587,7 +587,7 @@ async function srWiki(x){
   if(!q)return {none:1};
   const ej=await wd("action=wbgetentities&props=claims&ids="+q),cl=(ej&&ej.entities&&ej.entities[q]&&ej.entities[q].claims)||{};
   const sc=(cl.P179||[]).find(c=>{const v=wdVal(c);return v&&v.id});if(!sc)return {none:1};
-  const sid=wdVal(sc).id,num=wdOrd(sc);
+  const sid=wdVal(sc).id,num=wdOrd(sc);if(!/^Q\d{1,12}$/.test(sid||""))return {none:1};
   const {n,l}=await wdParts(sid,q);
   return {src:"Wikidata",n,i:num,u:"https://www.wikidata.org/wiki/"+sid,l}}
 async function ensureSr(id,force){
@@ -655,11 +655,11 @@ $("fsr").addEventListener("click",async e=>{const id=edit,x=id&&items.get(id);if
   toast("Added “"+p[0].slice(0,30)+"” to Up next",()=>{items.delete(nid);render();dbDel(nid).catch(()=>{});drawSr(id)})});
 
 /* ---- adding a whole series: a series picked from the title suggestions opens its entries ---- */
-async function wdParts(sid,me){
+async function wdParts(sid,me){if(!/^Q\d{1,12}$/.test(sid||""))return {n:"",l:[]};
   const sj=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+sid),se=sj&&sj.entities&&sj.entities[sid];
   const parts=((se&&se.claims&&se.claims.P527)||[]).filter(c=>{const v=wdVal(c);return v&&v.id}).slice(0,50);
   let l=[];
-  if(parts.length){const ids=parts.map(c=>wdVal(c).id);const pj=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+ids.join("|")),pe=(pj&&pj.entities)||{};
+  if(parts.length){const ids=parts.map(c=>wdVal(c).id).filter(v=>WDID.test(v||""));const pj=ids.length?await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+wdIds(ids)):null,pe=(pj&&pj.entities)||{};
     l=parts.map((c,k)=>{const pid=wdVal(c).id,e=pe[pid];return {t:wdl(e),y:wdYear(e&&e.claims),os:wdOrd(c),o:parseFloat(wdOrd(c))||(1000+k),me:pid===me}}).filter(p=>p.t)
       .sort((a,b)=>a.o-b.o||a.y.localeCompare(b.y)).map(p=>[p.t,p.y,p.me?1:0,p.os])}
   /* many series only show up the other way round: each game or book says which series it's part of */
@@ -2260,6 +2260,8 @@ async function wd(params){
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
   try{const r=await fetch("https://www.wikidata.org/w/api.php?format=json&origin=*&"+params,{signal:ctl.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("http");return await r.json()}
   finally{clearTimeout(tm)}}
+/* only well-formed Wikidata ids (Q123 items, P123 properties) go into a request */
+const WDID=/^[PQ]\d{1,12}$/,wdIds=a=>[...new Set(a)].filter(v=>WDID.test(v||"")).slice(0,50).join("|");
 const wdl=e=>(e&&e.labels&&e.labels.en&&e.labels.en.value)||"";
 const gmStale=x=>!x.gm||Date.now()-x.gm.at>30*864e5;
 async function ensureGm(id,force){
@@ -2272,12 +2274,12 @@ async function ensureGm(id,force){
     const isGame=r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise|character|genre|company|developer|engine|soundtrack|film|novel/i.test(r.description||"");
     const want=nameKey(x.t),hits=((sr&&sr.search)||[]).filter(isGame);
     const hit=hits.find(r=>nameKey(r.label)===want)||hits[0];
-    if(hit){const ej=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+hit.id),e=ej&&ej.entities&&ej.entities[hit.id];
+    if(hit&&WDID.test(hit.id||"")){const ej=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+hit.id),e=ej&&ej.entities&&ej.entities[hit.id];
       const cl=(e&&e.claims)||{},val=c=>c&&c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value;
       const plats=(cl.P400||[]).map(val).filter(v=>v&&v.id).map(v=>v.id);
       const ext=Object.keys(cl).filter(k=>cl[k].some(c=>c.mainsnak&&c.mainsnak.datatype==="external-id")).slice(0,45);
       const ids=[...new Set(plats.concat(ext))].slice(0,50);
-      const pj=ids.length?await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+ids.join("|")):{entities:{}},pe=(pj&&pj.entities)||{};
+      const pj=wdIds(ids)?await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+wdIds(ids)):{entities:{}},pe=(pj&&pj.entities)||{};
       const st=[];
       for(const [name,re] of GSTORE){const pid=ext.find(k=>pe[k]&&re.test(wdl(pe[k])));if(!pid)continue;
         const fmt=val(((pe[pid].claims||{}).P1630||[])[0]),v=val(cl[pid][0]);
