@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="140";
+const VERSION="142";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -2317,9 +2317,12 @@ function drawGm(id){
 
 /* the launch screen: shown for at least a moment so it doesn't flash, then fades once the list is ready */
 let splashReady=false;
-function splashOut(){const s=$("splash");if(!s||s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>s.remove(),450)}
+const afterSplashQ=[];
+/* pop-ups (backup reminder, new releases) wait until the launch screen has gone */
+function afterSplash(f){if($("splash"))afterSplashQ.push(f);else f()}
+function splashOut(){const s=$("splash");if(!s||s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>{s.remove();for(const f of afterSplashQ.splice(0))try{f()}catch(e){}},450)}
 /* waits for the swoop to finish (unless motion is reduced); a tap skips it once the list is ready */
-function hideSplash(){splashReady=true;const min=matchMedia("(prefers-reduced-motion: reduce)").matches?500:2050;setTimeout(splashOut,Math.max(0,min-performance.now()))}
+function hideSplash(){splashReady=true;const min=matchMedia("(prefers-reduced-motion: reduce)").matches?500:3900;setTimeout(splashOut,Math.max(0,min-performance.now()))}
 $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut()});
 (async()=>{
   try{
@@ -2329,8 +2332,8 @@ $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut(
     const old=[];
     for(const r of await dbAll()){const{id,...x}=r;const c=clean(x);items.set(id,c);if(!("s" in r)||"r" in r||(c.s5&&!r.s5)||c.s!==r.s)old.push({id,...c})}
     if(old.length)dbPutMany(old).catch(()=>{}); /* save star ratings converted to 1–10 */
-    ready=true;$("add").disabled=false;render();hideSplash();showBackup();setTimeout(checkNews,1200);
-    metaGet("bkFreq").then(v=>{bkFreq=[0,1,7,30].includes(+v)&&v!=null?+v:7;$("bkfreq").value=String(bkFreq);setTimeout(bkCheck,3500)}).catch(()=>{});
+    ready=true;$("add").disabled=false;render();hideSplash();showBackup();afterSplash(()=>setTimeout(checkNews,600));
+    metaGet("bkFreq").then(v=>{bkFreq=[0,1,7,30].includes(+v)&&v!=null?+v:7;$("bkfreq").value=String(bkFreq);afterSplash(()=>setTimeout(bkCheck,1500))}).catch(()=>{});
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(bkCheck,2500)});setTimeout(queueMangaTotals,4000);
     finishCaughtUp();queueStale();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()}});window.addEventListener("online",()=>{if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()});
     loadPosters().then(()=>{render();queueAllPosters()});
