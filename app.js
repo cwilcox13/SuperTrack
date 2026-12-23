@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="144";
+const VERSION="145";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -944,6 +944,10 @@ async function fetchTv(id,pick){
   const y=clean({...cur,tv:tv||{none:1,at:Date.now()}});
   if(tv)autoFinish(y);
   items.set(id,y);render();if(eid===id&&$("edlg").open)drawEps();await put(id,y);
+  /* the show has just ended and you were already caught up: it's Finished, so ask for a rating */
+  if(tv&&!pick&&cur.tv&&cur.tv.st&&cur.tv.st!=="Ended"&&tv.st==="Ended"&&cur.st!=="done"&&y.st==="done"){
+    toast("“"+y.t.slice(0,30)+"” has ended. You're caught up, so it's now Finished",()=>{const z=items.get(id);if(!z)return;const u=clean({...z,st:cur.st,d:cur.d});items.set(id,u);render();put(id,u)},8000);
+    if(!y.s)queueRate(id)}
   if(wantInfo(id,y))queuePosters([id],eid===id);
 }
 const tvQ=[];let tvBusy=false,tvErr="";
@@ -1353,7 +1357,7 @@ $("vx").onclick=()=>$("vdlg").close();
 /* ---- "Rate it": asked when something you just finished has no rating ---- */
 let rId=null,rVal=0;
 function openRate(id,justNow){const x=items.get(id);if(!x||$("rdlg").open)return;rId=id;rVal=x.s||0;
-  $("qt").textContent=justNow?"Finished! Rate it?":x.s?"Change rating":"Rate it";$("qskip").textContent=x.s?"Cancel":"Not now";$("qsave").textContent=x.s?"Save":"Save rating";$("qsub").textContent=x.t+" · "+label(x.type);
+  $("qt").textContent=justNow==="ended"?"It's ended. Rate it?":justNow?"Finished! Rate it?":x.s?"Change rating":"Rate it";$("qskip").textContent=x.s?"Cancel":"Not now";$("qsave").textContent=x.s?"Save":"Save rating";$("qsub").textContent=x.t+" · "+label(x.type);
   const ps=posterOf(id,x);$("qimg").classList.toggle("hide",!ps);if(ps)$("qimg").src=ps;
   drawQ();$("rdlg").showModal()}
 function drawQ(){const t=(items.get(rId)||{}).type;RSET($("qrr"),t);$("qro").textContent=rVal?score(rVal)+outOf(t):"Not rated";$("qrr").value=rVal||(five(t)?3:5.5);$("qrr").classList.toggle("unset",!rVal);$("qsave").disabled=!rVal}
@@ -1364,7 +1368,12 @@ $("qrminus").onclick=()=>{const t=(items.get(rId)||{}).type;rVal=rVal?fit(rVal-s
 $("qrplus").onclick=()=>{const t=(items.get(rId)||{}).type;rVal=rVal?fit(rVal+stepOf(t),t):five(t)?3:5;drawQ()};
 $("qskip").onclick=()=>$("rdlg").close();
 $("qsave").onclick=async()=>{const id=rId;$("rdlg").close();if(!rVal||!items.get(id))return;const y=clean({...items.get(id),s:rVal,up:Date.now()});items.set(id,y);render();if(eid===id&&$("edlg").open)drawEps();await put(id,y);toast("Rated “"+y.t.slice(0,30)+"” "+score(rVal))};
-$("rdlg").addEventListener("close",()=>{rId=null;setTimeout(maybeReload,0)});
+$("rdlg").addEventListener("close",()=>{rId=null;setTimeout(maybeReload,0);setTimeout(pumpRate,500)});
+/* shows that ended while you were caught up: asked one at a time, when nothing else is open */
+const rateQ=[];
+function queueRate(id){if(!rateQ.includes(id))rateQ.push(id);pumpRate()}
+function pumpRate(){if(!rateQ.length)return;if($("splash")||document.querySelector("dialog[open]")){clearTimeout(pumpRate.t);pumpRate.t=setTimeout(pumpRate,1500);return}
+  const id=rateQ.shift(),x=items.get(id);if(x&&x.st==="done"&&!x.s)openRate(id,"ended");else pumpRate()}
 /* tapping outside Settings or Episodes closes them (not the entry form, so nothing typed is lost) */
 for(const d of ["sdlg","edlg"])$(d).addEventListener("click",e=>{if(e.target===$(d)){const r=$(d).getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$(d).close()}});
 $("eedit").onclick=()=>openForm(eid);
