@@ -315,24 +315,25 @@ header.mini .tools{margin-top:8px}
 /* the big cape: drawn once at 900 px (the logo's shape), then only moved and scaled */
 .sp-big{position:absolute;z-index:3;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;will-change:transform,opacity;
   animation:spsweep 3.5s both}
-.sp-flut{position:absolute;inset:0;transform-origin:50% 8%;animation:spflutter 2.1s .75s both}
+.sp-flut{position:absolute;inset:0}
 .sp-bigcape{width:100%;height:100%;display:block;overflow:visible}
 /* ripples: soft light and shade bands rolling across the cloth, cut to the cape's shape */
 .sp-ripple{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 440 440'%3E%3Cpath d='M222 74 C192 128 128 168 96 236 C72 288 68 352 78 412 C114 434 152 422 190 438 C228 454 262 436 298 448 C336 460 374 440 410 448 C424 451 434 448 440 442 C420 372 396 292 376 222 C358 160 330 110 304 74 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 440 440'%3E%3Cpath d='M222 74 C192 128 128 168 96 236 C72 288 68 352 78 412 C114 434 152 422 190 438 C228 454 262 436 298 448 C336 460 374 440 410 448 C424 451 434 448 440 442 C420 372 396 292 376 222 C358 160 330 110 304 74 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:spfadeout .5s 2.05s ease-in forwards}
-.sp-bands{position:absolute;top:-10%;bottom:-10%;left:-160px;right:-160px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,#fff0 0,#ffffff24 40px,#fff0 80px,#00000026 120px,#fff0 160px);animation:spbands .9s linear infinite}
-@keyframes spbands{from{transform:skewX(-14deg) translateX(0)}to{transform:skewX(-14deg) translateX(160px)}}
+/* two layers of waves at different angles and speeds, so the cloth looks like it's rolling */
+.sp-bands{position:absolute;top:-10%;bottom:-10%;left:-200px;right:-200px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,#fff0 0,#ffffff4d 34px,#ffffff14 62px,#00000047 104px,#0000001a 140px,#fff0 180px);animation:spbands .85s linear infinite}
+.sp-bands2{position:absolute;top:-10%;bottom:-10%;left:-300px;right:-300px;transform:skewX(10deg);background:repeating-linear-gradient(90deg,#fff0 0,#ffffff2b 70px,#fff0 140px,#00000033 210px,#fff0 280px);animation:spbands2 1.4s linear infinite}
+@keyframes spbands{from{transform:skewX(-14deg) translateX(0)}to{transform:skewX(-14deg) translateX(180px)}}
+@keyframes spbands2{from{transform:skewX(10deg) translateX(0)}to{transform:skewX(10deg) translateX(280px)}}
 /* the path: in from the left side, a sweeping overshoot, covering, then down into the logo */
 @keyframes spsweep{
-  0%{transform:translate(-260vw,-8vh) rotate(-24deg) scale(1.7) skewX(18deg);animation-timing-function:cubic-bezier(.3,.2,.6,.8)}
-  16%{transform:translate(-120vw,-3vh) rotate(-12deg) scale(2) skewX(10deg);animation-timing-function:cubic-bezier(.2,.4,.3,1)}
-  30%{transform:translate(9vw,2vh) rotate(7deg) scale(2.3) skewX(-6deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
-  42%{transform:translate(-3vw,0) rotate(-2.5deg) scale(2.3) skewX(2deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
+  0%{transform:translate(-260vw,-8vh) rotate(-14deg) scale(1.7) skewX(9deg);animation-timing-function:cubic-bezier(.3,.2,.6,.8)}
+  16%{transform:translate(-120vw,-3vh) rotate(-6deg) scale(2) skewX(4deg);animation-timing-function:cubic-bezier(.2,.4,.3,1)}
+  30%{transform:translate(4vw,1vh) rotate(1.5deg) scale(2.3) skewX(-1deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
+  42%{transform:translate(-1vw,0) rotate(-.4deg) scale(2.3) skewX(.3deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}
   55%{transform:translate(0,0) rotate(0) scale(2.3);animation-timing-function:cubic-bezier(.6,0,.25,1)}
-  84%{transform:scale(.2) rotate(2deg);animation-timing-function:cubic-bezier(.35,0,.3,1)}
-  92%{opacity:1;transform:scale(.2165) rotate(-.6deg)}
+  84%{transform:scale(.205) rotate(.4deg);animation-timing-function:cubic-bezier(.35,0,.3,1)}
+  92%{opacity:1;transform:scale(.2125)}
   100%{opacity:0;transform:scale(.2111)}}
-/* the cloth flutters as it lands, the motion dying away */
-@keyframes spflutter{0%{transform:none}14%{transform:skewY(2.2deg) scaleX(1.015)}28%{transform:skewY(-1.8deg) scaleX(.99)}44%{transform:skewY(1.2deg) scaleX(1.008)}60%{transform:skewY(-.7deg)}78%{transform:skewY(.3deg)}100%{transform:none}}
 @keyframes spfadein{from{opacity:0}}
 @keyframes spfadeout{to{opacity:0}}
 @keyframes spshadow{from{opacity:0;transform:scaleX(.3)}}
