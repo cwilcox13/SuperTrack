@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="145";
+const VERSION="146";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -239,7 +239,7 @@ $("types").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;ftype=b.da
 function openForm(id){$("fmc").dataset.for="-";
   edit=id;
   const last=[...items.values()].filter(v=>OFFER.some(o=>o[0]===v.type)).sort((a,b)=>b.up-a.up)[0];
-  const x=id?items.get(id):clean({type:OFFER.some(o=>o[0]===ftype)?ftype:last?last.type:"film",st:TABS[tab][0],d:tab==="done"?today():""});
+  const x=id?items.get(id):clean({type:OFFER.some(o=>o[0]===ftype)?ftype:last?last.type:"film",st:"want",d:""}); /* new entries always start on Up next */
   $("dt").textContent=id?x.t:"Add entry";typeSetByHand=false;
   $("ft").value=x.t;$("fy").innerHTML=typeOpts(x.type);$("fy").value=x.type;$("fst").value=x.st;$("fc").value=x.c;$("fse").value=x.se;$("fpf").value=x.pf||"";$("fsn").value=x.sn;$("fd").value=x.d;$("frd").value=x.rd||(x.type==="show"&&x.tv&&x.tv.pr?x.tv.pr.slice(0,4):"");$("fn").value=x.n;rating=x.s;rType=x.type;drawRate();
   $("fdel").classList.toggle("hide",!id);syncSeries();formPoster=null;pickedPoster=null;pickedSm=null;pickedSr=null;drawFormPoster();drawBn(id,$("fbn"));if(id)$("dt").tabIndex=-1;else $("dt").removeAttribute("tabindex");$("dt").toggleAttribute("autofocus",!!id);$("ft").toggleAttribute("autofocus",!id);$("dlg").showModal();drawSm(id);if(id){$("dt").focus({preventScroll:true})}if(id){ensureBn(id);ensureSm(id);drawSr(id);ensureSr(id)}else $("fsr").innerHTML="";if(id&&items.get(id).type==="manga"){drawMl(id);ensureMl(id)}else if(id&&items.get(id).type==="book"){drawBk(id);ensureBk(id)}else if(id&&items.get(id).type==="game"){drawGm(id);ensureGm(id)}else if(id){drawTm(id,$("ftm"));ensureWp(id)}else $("ftm").innerHTML="";
