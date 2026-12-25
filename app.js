@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="147";
+const VERSION="148";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -828,7 +828,7 @@ addEventListener("touchmove",e=>{if(tMoved)return;const t=e.touches[0];if(t&&(Ma
 addEventListener("scroll",()=>{if(Math.abs(scrollY-tScroll)>4)tMoved=true},{passive:true,capture:true});
 addEventListener("touchend",()=>{tEnd=Date.now()},{passive:true,capture:true});
 addEventListener("click",e=>{if(tMoved&&Date.now()-tEnd<700&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);
-const HZSEL='.nx,[data-mk],#vmk,#popts .chip,#pgo,#haptest,.eps label.chk';
+const HZSEL='.nx,[data-mk],#vmk,#popts .chip,#pgo,.eps label.chk';
 function hzWrap(root){if(!IOS)return;const els=root.matches&&root.matches(HZSEL)?[root]:[];if(root.querySelectorAll)els.push(...root.querySelectorAll(HZSEL));
   for(const el of els){if(el.querySelector(":scope > .hzs"))continue;const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");
     i.className="hzs";i.tabIndex=-1;i.setAttribute("aria-hidden","true");el.classList.add("hzb");el.appendChild(i)}}
@@ -1087,7 +1087,6 @@ $("ndlg").addEventListener("close",newsDone);
 $("nok").onclick=()=>$("ndlg").close();
 $("nlist").onclick=e=>{const b=e.target.closest(".nrow");if(!b)return;$("ndlg").close();const id=b.dataset.id;if(items.has(id))setTimeout(()=>openItem(id),50)};
 for(const d of document.querySelectorAll("dialog"))if(d.id!=="ndlg")d.addEventListener("close",()=>setTimeout(showNews,400));
-$("haptest").onclick=()=>{const was=hapOn;hapOn=true;haptic("finish");hapOn=was};
 $("hapon").onchange=async()=>{hapOn=$("hapon").checked;document.documentElement.classList.toggle("nohz",!hapOn);await metaSet("hapOn",hapOn).catch(()=>{});if(hapOn)haptic("tick")};
 $("newson").onchange=async()=>{newsOn=$("newson").checked;await metaSet("newsOn",newsOn).catch(()=>{});if(newsOn){queueMr();queueRl();checkNews()}};
 
