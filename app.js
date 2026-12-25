@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="148";
+const VERSION="149";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -837,8 +837,11 @@ if(IOS){new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)
   document.addEventListener("click",e=>{const t=e.target;if(!(t&&t.classList&&t.classList.contains("hzs")))return;hzTap=true;setTimeout(()=>{hzTap=false},0);
     /* inside an episode row the switch would stop the label ticking its checkbox, so tick it here */
     const l=t.parentElement;if(l&&l.tagName==="LABEL"){e.stopPropagation();const cb=l.querySelector("input:not(.hzs)");if(cb)cb.click()}},true)}
-function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14,70,24]}[kind]||[10];
-  const ios=IOS;if(ios&&hzTap)return;   /* the switch you tapped already buzzed */
+function haptic(kind){if(!hapOn)return;
+  /* Android: vibration lengths in ms. iPhone: each buzz is one fixed system tap, so a longer buzz is
+     a quick run of taps close together (the first one comes from the switch you tapped) */
+  const pat={tick:[30],start:[45],finish:[45,60,70]}[kind]||[30],taps={tick:2,start:3,finish:4}[kind]||2;
+  const ios=IOS;
   if(!ios&&navigator.vibrate){try{navigator.vibrate(pat)}catch(e){}return}
   if(!ios)return;
   /* a fresh hidden switch each time, put inside any open pop-up (everything outside a pop-up is switched off while it's open) */
@@ -847,7 +850,8 @@ function haptic(kind){if(!hapOn)return;const pat={tick:[8],start:[14],finish:[14
     l.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1";
     const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;l.appendChild(i);
     const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;host.appendChild(l);l.click();setTimeout(()=>l.remove(),400)}catch(e){}};
-  tick();if(pat.length>1)setTimeout(tick,120)}
+  const first=hzTap?1:0;if(!first)tick();
+  for(let k=1;k<taps;k++)setTimeout(tick,k*55)}
 async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);
   {const n0=Object.keys(x.w||{}).length,n1=Object.keys(y.w||{}).length;
     haptic(y.st==="done"&&x.st!=="done"?"finish":x.st==="want"&&y.st==="doing"?"start":n1>n0?"tick":"")}items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
