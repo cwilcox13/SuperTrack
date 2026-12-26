@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="149";
+const VERSION="150";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -915,7 +915,9 @@ function tvBits(id,x){
   const nx=x.st==="drop"||x.st==="done"&&!p.next?"":p.next?`<button class="nx" type="button" data-nx="${esc(id)}" aria-label="Mark ${epName(...p.next)} watched">✓ ${epName(...p.next)}</button>`:`<span class="caught">Caught up${upTxt?" · "+esc(upTxt):""}</span>`;
   const lf=/^left/.test($("so").value)&&p.tot>p.seen?` · ${p.tot-p.seen} left`:"";
   const btn=/^<button/.test(nx);
-  return [` · ${p.seen}/${p.tot} episodes${lf}${btn?"":nx}`,`<progress max="${p.tot}" value="${p.seen}" aria-label="${p.seen} of ${p.tot} episodes watched"></progress>`,btn?nx:""];
+  /* the next episode's title, under the show's name */
+  const nn=btn&&(epInfo(x,epKey(...p.next))||[])[0],epn=nn?`<div class="epn">Next: ${esc(nn)}</div>`:"";
+  return [` · ${p.seen}/${p.tot} episodes${lf}${btn?"":nx}`,epn+`<progress max="${p.tot}" value="${p.seen}" aria-label="${p.seen} of ${p.tot} episodes watched"></progress>`,btn?nx:""];
 }
 
 /* -- TVmaze -- */
