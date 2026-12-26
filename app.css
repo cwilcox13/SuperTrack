@@ -109,6 +109,8 @@ progress{width:100%;height:6px;accent-color:var(--acc)}
 /* iPhone haptics: an invisible switch laid over a button takes the tap, since iOS 26.5 only buzzes for a switch you tap yourself */
 .hzb{position:relative}.hzs{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;margin:0;padding:0;opacity:0;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nohz .hzb>.hzs{display:none}
+/* in the episode list the buzz switch covers only the tick box: iPhone switches grab drags, so a swipe on a whole-row switch could stop the list scrolling */
+.hzs{touch-action:pan-y}.eps label.chk>.hzs{right:auto;width:46px!important}
 .epi{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #3a3a44;background:none;color:var(--mut);font-size:17px;padding:0}
 #vdlg form{padding:20px}
 #vdlg .pimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#111}
