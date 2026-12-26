@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="150";
+const VERSION="151";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1272,6 +1272,12 @@ async function applyFormPoster(id,x,old){
 let eid=null,openS=new Set(),eSearch=null;
 function openEps(id){eid=id;eSearch=null;const x=items.get(id),p=progress(x);openS=new Set([p.next?p.next[0]:p.up?p.up[0]:p.ss.length?p.ss[p.ss.length-1][0]:1]);drawEps();$("edlg").showModal();
   if(stale(x))queueTv([id],true);ensureWp(id);ensureBn(id)}
+function epRows(x,a,n,tv){const eps=[];
+  for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w,inf=epInfo(x,k),ok=aired(x,k);
+    const when=on?(x.w[k]?"Watched "+nice(x.w[k]):"Watched"):inf&&inf[1]?(ok?"Aired ":"Airs ")+nice(inf[1]):inf?"Date not announced":"";
+    const row=`<label class="chk${ok||on?"":" soon"}"><input type="checkbox" data-ep="${k}"${on?" checked":""}><span>E${e}${inf&&inf[0]?" · "+esc(inf[0]):""}${when?`<small>${esc(when)}</small>`:""}</span></label>`;
+    eps.push(tv?`<div class="epr">${row}<button class="epi" type="button" data-epi="${k}" aria-label="About ${epName(a,e)}">ⓘ</button></div>`:row)}
+  return eps.join("")}
 function drawEps(){
   /* let a half-edited box finish its own change before it is redrawn */
   const fa=document.activeElement;if(fa&&$("eseas").contains(fa))fa.blur();
@@ -1290,12 +1296,10 @@ function drawEps(){
   $("epb").max=p.tot||1;$("epb").value=p.seen;drawTm();drawWp(x,tv);
   $("enext").innerHTML=p.next?`<button class="btn pri" type="button" data-mk="${epKey(...p.next)}">✓ Watched ${epName(...p.next)}${epInfo(x,epKey(...p.next))&&epInfo(x,epKey(...p.next))[0]?" · "+esc(epInfo(x,epKey(...p.next))[0]):""}</button>${tv?`<button class="epi" type="button" data-epi="${epKey(...p.next)}" aria-label="About ${epName(...p.next)}">ⓘ</button>`:""}`
     :last&&!tv&&!busy?`<span class="src">All listed episodes watched. If more are out:</span><button class="btn" type="button" data-mk="${epKey(last[0],last[1]+1)}">✓ ${epName(last[0],last[1]+1)}</button><button class="btn" type="button" data-mk="${epKey(last[0]+1,1)}">✓ ${epName(last[0]+1,1)}</button>`:"";
-  $("eseas").innerHTML=seasonsOf(x).map(([a,n])=>{let c=0,av=0;const eps=[];
-    for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w,inf=epInfo(x,k),ok=aired(x,k);if(on)c++;if(on||ok)av++;
-      const when=on?(x.w[k]?"Watched "+nice(x.w[k]):"Watched"):inf&&inf[1]?(ok?"Aired ":"Airs ")+nice(inf[1]):inf?"Date not announced":"";
-      const row=`<label class="chk${ok||on?"":" soon"}"><input type="checkbox" data-ep="${k}"${on?" checked":""}><span>E${e}${inf&&inf[0]?" · "+esc(inf[0]):""}${when?`<small>${esc(when)}</small>`:""}</span></label>`;
-      eps.push(tv?`<div class="epr">${row}<button class="epi" type="button" data-epi="${k}" aria-label="About ${epName(a,e)}">ⓘ</button></div>`:row)}
-    return `<details data-s="${a}"${openS.has(a)?" open":""}><summary>${a?"Season "+a:"Specials"}<small>${c}/${av} watched${n>av?" · "+(n-av)+" upcoming":""}</small></summary><div class="eps${tv?" named":""}">${eps.join("")}</div>
+  /* only open seasons get their episode rows; a closed one is filled in when you open it, so long shows stay quick */
+  $("eseas").innerHTML=seasonsOf(x).map(([a,n])=>{let c=0,av=0;
+    for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w;if(on)c++;if(on||aired(x,k))av++}
+    return `<details data-s="${a}" data-n="${n}"${openS.has(a)?" open":""}><summary>${a?"Season "+a:"Specials"}<small>${c}/${av} watched${n>av?" · "+(n-av)+" upcoming":""}</small></summary><div class="eps${tv?" named":""}">${openS.has(a)?epRows(x,a,n,tv):""}</div>
       <div class="srow">${tv?"":`<label>Episodes<input type="number" inputmode="numeric" min="0" max="9999" data-sl="${a}" value="${n}"></label>`}${av?`<button class="btn" type="button" data-all="${a}">${c>=av?"Unmark all":"Mark all watched"}</button>`:""}${tv?"":`<button class="btn" type="button" data-addep="${a}">+ Add episode</button>`}</div></details>`}).join("");
   $("eadds").classList.toggle("hide",!!tv);
 }
@@ -1305,7 +1309,8 @@ async function tvSearch(q){eSearch={q,busy:true};drawEps();
   catch(e){eSearch={q,err:navigator.onLine?"Couldn't reach TVmaze.":"You're offline."}}
   if($("edlg").open)drawEps();
 }
-$("eseas").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details");if(d&&d.dataset.s!=null){const a=+d.dataset.s;d.open?openS.add(a):openS.delete(a)}},true);
+$("eseas").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details");if(d&&d.dataset.s!=null){const a=+d.dataset.s;d.open?openS.add(a):openS.delete(a);
+  const box=d.querySelector(".eps");if(d.open&&box&&!box.firstChild){const x=items.get(eid);if(x)box.innerHTML=epRows(x,a,+d.dataset.n,x.tv&&!x.tv.none?x.tv:null)}}},true);
 $("edlg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!eid)return;const d=b.dataset,id=eid;
   if(d.epi)openEp(id,d.epi);
   else if(d.mk){openS.add(splitKey(d.mk)[0]);changeShow(id,watch(d.mk,today()))}
