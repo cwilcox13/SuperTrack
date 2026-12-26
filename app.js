@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="152";
+const VERSION="153";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -200,7 +200,7 @@ function renderNow(){$("recs").classList.toggle("hide",!RECT[ftype]);
   let lastSt="";const head=x=>{if(!grouped||x.st===lastSt)return "";lastSt=x.st;const c=a.filter(([,y])=>y.st===x.st).length;return `<h3 class="grp">${ST[x.st]} · ${c}</h3>`};
   const keep=new Map();for(const im of $("list").querySelectorAll(".tag img"))keep.set(im.getAttribute("src"),im);
   $("list").innerHTML=a.slice(0,shown).map(([id,x])=>{const T=TYPES.find(t=>t[0]===x.type),tv=tvBits(id,x);return `${head(x)}<div class="item" data-id="${esc(id)}" tabindex="0" role="button"><div class="sw">
-    ${posterOf(id,x)?`<div class="tag poster" aria-hidden="true"><img src="${esc(posterOf(id,x))}" alt=""></div>`:`<div class="tag" aria-hidden="true">${T[2]}</div>`}<h2>${esc(x.t)}</h2>
+    ${posterOf(id,x)?`<div class="tag poster" aria-hidden="true"><img src="${esc(posterOf(id,x))}" alt=""></div>`:`<div class="tag" aria-hidden="true">${T[2]}</div>`}<h2>${x.t?esc(x.t):"<i>Untitled</i>"}</h2>
     <div class="meta">${(""+(rel(x)?" · "+esc(rel(x).slice(0,4)):"")+(x.se?" · "+esc(x.se)+(x.sn?" #"+esc(x.sn):""):"")+" · "+ST[x.st]+(x.pf&&!(x.st==="doing"&&PLAT[x.type])?" · "+esc(x.pf):"")).replace(/^ · /,"")}${x.c?" · "+esc(x.c):""}${x.d&&x.st==="done"?" · "+esc(x.d):""}${tv[0]}</div>
     ${x.st==="doing"&&PLAT[x.type]?`<div class="pfline">${pfSelect(id,x.type,x.pf||"","pfsel",`data-pfid="${esc(id)}" aria-label="${esc(PLAT[x.type].q)} for ${esc(x.t)}"`)}</div>`:""}
     ${(r=>r?`<div class="side">${r}</div>`:"")((tv[2]||"")+`${x.st==="want"&&!tv[2]?`<button class="nx" type="button" data-start="${esc(id)}" aria-label="Start ${esc(x.t)}">▶ Start</button>`:x.st==="doing"&&x.type!=="show"?`<button class="nx" type="button" data-fin="${esc(id)}" aria-label="Mark ${esc(x.t)} finished">✓ Finished</button>`:""}${x.s?`<button class="nx score" type="button" data-rate="${esc(id)}" aria-label="Rated ${score(x.s)}${outOf(x.type)}. Change rating">${score(x.s)}</button>`:x.st==="done"?`<button class="nx" type="button" data-rate="${esc(id)}">Rate</button>`:""}`)}${tv[1]}${x.n?`<div class="note">${esc(x.n)}</div>`:""}</div><button class="sdel" type="button" data-del="${esc(id)}" tabindex="-1">Delete</button></div>`}).join("")+(a.length>shown?`<button class="btn more" id="more" type="button">Show more · ${a.length-shown} more</button>`:"");
