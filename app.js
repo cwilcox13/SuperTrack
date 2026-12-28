@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="153";
+const VERSION="154";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -853,6 +853,8 @@ function haptic(kind){if(!hapOn)return;
   const first=hzTap?1:0;if(!first)tick();
   for(let k=1;k<taps;k++)setTimeout(tick,k*55)}
 async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y=clean({...x,w:{...x.w},sl:{...x.sl},up:Date.now()});fn(y);
+  /* unmarking episodes moves a show back: nothing watched → Up next, some still watched → In progress (Dropped stays Dropped) */
+  if(Object.keys(y.w).length<Object.keys(x.w||{}).length&&y.st!=="drop"){if(!Object.keys(y.w).length)y.st="want";else if(y.st==="done")y.st="doing";if(y.st!=="done")y.d=""}
   {const n0=Object.keys(x.w||{}).length,n1=Object.keys(y.w||{}).length;
     haptic(y.st==="done"&&x.st!=="done"?"finish":x.st==="want"&&y.st==="doing"?"start":n1>n0?"tick":"")}items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
 /* watching the last episode of a show that has ended marks it Finished */
@@ -1301,7 +1303,7 @@ function drawEps(){
     for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w;if(on)c++;if(on||aired(x,k))av++}
     return `<details data-s="${a}" data-n="${n}"${openS.has(a)?" open":""}><summary>${a?"Season "+a:"Specials"}<small>${c}/${av} watched${n>av?" · "+(n-av)+" upcoming":""}</small></summary><div class="eps${tv?" named":""}">${openS.has(a)?epRows(x,a,n,tv):""}</div>
       <div class="srow">${tv?"":`<label>Episodes<input type="number" inputmode="numeric" min="0" max="9999" data-sl="${a}" value="${n}"></label>`}${av?`<button class="btn" type="button" data-all="${a}">${c>=av?"Unmark all":"Mark all watched"}</button>`:""}${tv?"":`<button class="btn" type="button" data-addep="${a}">+ Add episode</button>`}</div></details>`}).join("");
-  $("eadds").classList.toggle("hide",!!tv);
+  $("eadds").classList.toggle("hide",!!tv);$("eunall").classList.toggle("hide",!Object.keys(x.w).length);
 }
 const countOf=(x,a)=>(seasonsOf(x).find(z=>z[0]===a)||[0,0])[1];
 async function tvSearch(q){eSearch={q,busy:true};drawEps();
@@ -1311,6 +1313,8 @@ async function tvSearch(q){eSearch={q,busy:true};drawEps();
 }
 $("eseas").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details");if(d&&d.dataset.s!=null){const a=+d.dataset.s;d.open?openS.add(a):openS.delete(a);
   const box=d.querySelector(".eps");if(d.open&&box&&!box.firstChild){const x=items.get(eid);if(x)box.innerHTML=epRows(x,a,+d.dataset.n,x.tv&&!x.tv.none?x.tv:null)}}},true);
+$("eunall").onclick=()=>{const id=eid,x=items.get(id);if(!x)return;const n=Object.keys(x.w).length;if(!n)return;
+  changeShow(id,y=>{y.w={}});toast("Unmarked "+n+" episode"+(n===1?"":"s")+(x.st==="drop"?"":" · moved to Up next"),()=>{items.set(id,x);render();if($("edlg").open&&eid===id)drawEps();put(id,x)},8000)};
 $("edlg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!eid)return;const d=b.dataset,id=eid;
   if(d.epi)openEp(id,d.epi);
   else if(d.mk){openS.add(splitKey(d.mk)[0]);changeShow(id,watch(d.mk,today()))}
