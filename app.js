@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="154";
+const VERSION="155";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1002,8 +1002,13 @@ async function nextChapter(id){const x=items.get(id);if(!x||x.type!=="manga")ret
 function drawMc(){const on=$("fy").value==="manga";$("mcrow").classList.toggle("hide",!on);if(!on)return;
   const x=edit&&items.get(edit),t=x?mcTot(x):{ch:0,vo:0};
   $("fmcof").textContent=t.ch?"of "+t.ch:"";$("fmvof").textContent=t.vo?"of "+t.vo:"";
+  {const m=x&&x.mc;$("fmcun").classList.toggle("hide",!(m&&(m.c||m.v)))}
   if($("fmc").dataset.for!==String(edit)){$("fmc").dataset.for=String(edit);$("fmc").value=x&&x.mc&&x.mc.c?fmtN(x.mc.c):"";$("fmv").value=x&&x.mc&&x.mc.v?fmtN(x.mc.v):""}}
 for(const [inp,d] of [["fmc",1],["fmv",1]])for(const [b,s] of [[inp+"m",-1],[inp+"p",1]])$(b).onclick=()=>{const v=Math.max(0,(parseFloat($(inp).value)||0)+s*d);$(inp).value=v?fmtN(v):""};
+/* clear every chapter and volume read, straight away (with undo), and move it back to Up next */
+$("fmcun").onclick=async()=>{const id=edit,x=id&&items.get(id);if(!x||!x.mc||!(x.mc.c||x.mc.v))return;
+  const y=clean({...x,mc:{c:0,v:0},up:Date.now(),...(x.st==="drop"?{}:{st:"want",d:""})});items.set(id,y);render();await put(id,y);$("dlg").close();
+  toast("Unmarked everything read in “"+x.t.slice(0,30)+"”"+(x.st==="drop"?"":" · moved to Up next"),()=>{items.set(id,x);render();put(id,x)},8000)};
 /* totals for the manga you're reading, looked up quietly in the background */
 async function queueMangaTotals(){for(const [id,x] of [...items].filter(([,x])=>x.type==="manga"&&x.st==="doing"&&(!x.ml||(!x.ml.none&&!x.ml.ast)))){
   if(!navigator.onLine)break;const y=items.get(id);if(!y||(y.ml&&(y.ml.none||y.ml.ast)))continue;await ensureMl(id,true).catch(()=>{});await sleep(2500)}}
@@ -1418,6 +1423,9 @@ $("f").onsubmit=async e=>{
   const x=clean({...(old||{}),t:$("ft").value,type:$("fy").value,st:$("fst").value,s:rating,s5:five($("fy").value)?1:0,c:$("fc").value,pf:$("fpf").value,mc:$("fy").value==="manga"?{c:$("fmc").value,v:$("fmv").value}:null,se:SERIES[$("fy").value]?$("fse").value:"",sn:SERIES[$("fy").value]?$("fsn").value:"",d:$("fd").value,rd:$("frd").value.trim(),n:$("fn").value,at:old?old.at:Date.now(),up:Date.now()});
   if(old&&(old.t!==x.t||old.type!==x.type||old.c!==x.c)){x.wp=null;x.tm=0;x.ml=null;x.bk=null;x.gm=null;x.sm=null;if(old.t!==x.t||old.type!==x.type)x.sr=null;if((old.t!==x.t||old.type!==x.type))x.bn=null} /* a different title or type: look up where to watch again */
   if(!x.t)return;
+  /* reading less than before moves manga back, like unmarking episodes: none read → Up next, some → In progress */
+  if(old&&x.type==="manga"&&old.type==="manga"&&x.st===old.st&&x.st!=="drop"){const n=m=>((m&&m.c)||0)+((m&&m.v)||0),b=n(x.mc),less=((x.mc&&x.mc.c)||0)<((old.mc&&old.mc.c)||0)||((x.mc&&x.mc.v)||0)<((old.mc&&old.mc.v)||0);
+    if(less){if(!b)x.st="want";else if(x.st==="done")x.st="doing";if(x.st!=="done")x.d=""}}
   const id=edit||newId();
   const look=x.type==="show"&&(!old||old.type!=="show"||!x.tv||(old.t!==x.t&&!x.im));
   if(look&&old&&old.t!==x.t&&!x.im)x.tv=null;
