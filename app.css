@@ -357,3 +357,4 @@ header.mini .tools{margin-top:8px}
 /* sort, For you and Best share one line, even on the smallest phones */
 .row:has(>#best){flex-wrap:nowrap}.row:has(>#best)>select{min-width:0;flex:1 1 0}
 .row:has(>#best)>.btn{padding-left:12px;padding-right:12px}
+.grk.gyr{flex-basis:46px;font-size:19px;padding-top:2px}

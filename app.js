@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="157";
+const VERSION="158";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -579,8 +579,9 @@ function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$
   $("gsum").textContent=`You've ${verb} ${fin} of these ${L.length}`+(on?` · ${on} more on your lists`:"");
   $("glist").innerHTML=rows.filter(r=>!(hide&&r.x&&r.x.st==="done")).map(({row,i,id,x})=>{
     const st=x?(x.st==="done"?"✓ Finished"+(x.s?" · "+score(x.s)+"/"+(x.s5?5:10):""):x.st==="drop"?"Dropped":x.st==="doing"?"In progress":"On Up next"):"";
-    return `<div class="gb${x?" onlist":""}"><div class="grk">${i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]?` <small>${esc(row[1])}</small>`:""}</h3>
-      ${row[2]||row[3]?`<p class="src">${esc([row[2],row[3]].filter(Boolean).join(" · "))}</p>`:""}
+    const bd=typeof BEST_BYDATE==="object"&&BEST_BYDATE[t],meta=[bd&&row[4]?"Ranked #"+row[4]:"",row[2],row[3]].filter(Boolean).join(" · ");
+    return `<div class="gb${x?" onlist":""}"><div class="grk${bd?" gyr":""}">${bd?esc(row[1]):i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]&&!bd?` <small>${esc(row[1])}</small>`:""}</h3>
+      ${meta?`<p class="src">${esc(meta)}</p>`:""}
       ${x?`<p><button class="onl gopen" type="button" data-g="open" data-id="${esc(id)}">${esc(st)}</button></p>`:`<div class="btns"><span class="src">Not in your list</span><button class="btn pri" type="button" data-g="add" data-i="${i}">+ Up next</button></div>`}</div></div>`}).join("")||`<p class="src">You've ${verb} all of them.</p>`;
   $("gnote").textContent="Combined from "+BEST_FROM[t]+". Built in "+BEST_AT+"; nothing is looked up.";}
 $("best").onclick=()=>{bestT=BEST[ftype]?ftype:"film";$("gdlg").showModal();drawBest();$("glist").scrollTop=0};
