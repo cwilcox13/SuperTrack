@@ -52,6 +52,7 @@
       <select id="fs" aria-label="Status"></select>
       <select id="so" aria-label="Sort"></select>
       <button class="btn hide" id="recs" type="button">✦ For you</button>
+      <button class="btn hide" id="best" type="button">★ Best</button>
     </div>
   </div>
 </div></header><div id="hdsp"></div>
@@ -192,6 +193,13 @@
   <label>Something else<input id="pother" maxlength="60" autocomplete="off" placeholder="Type a platform"></label>
   <div class="btns"><button class="btn" id="pskip" type="button">Skip</button><button class="btn pri" id="pgo" type="button" disabled>Start</button></div>
 </form></dialog>
+<dialog id="gdlg"><form method="dialog" class="grid">
+  <div class="top"><h2>Best of all time <small class="src" id="gtype">Movies</small></h2><button class="btn" id="gdone" type="button">Done</button></div>
+  <p class="src" id="gsum"></p>
+  <label class="chk"><input type="checkbox" id="ghide"> Hide ones I've finished</label>
+  <div id="glist"></div>
+  <p class="src" id="gnote"></p>
+</form></dialog>
 <dialog id="xdlg"><form method="dialog" class="grid">
   <div class="top"><h2>For you <small class="src" id="xtype">TV shows</small></h2><button class="btn" id="xdone" type="button">Done</button></div>
   <p class="src" id="xnote"></p>
@@ -258,6 +266,7 @@
 
 <div id="toast" role="status"><span id="tm"></span><button id="tu" type="button">Undo</button></div>
 
+<script src="best.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="155";
+const VERSION="157";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -180,7 +180,7 @@ document.addEventListener("touchend",touchOff,{passive:true,capture:true});docum
 /* what a tap itself changes still shows at once */
 let userAct=false;for(const ev of ["click","change","input","submit","keydown"])document.addEventListener(ev,()=>{userAct=true;setTimeout(()=>{userAct=false},0)},true);
 function render(){if(!userAct&&(touching||touchT)){renderWait=true;return}renderWait=false;renderNow()}
-function renderNow(){$("recs").classList.toggle("hide",!RECT[ftype]);
+function renderNow(){$("recs").classList.toggle("hide",!RECT[ftype]);$("best").classList.toggle("hide",!(typeof BEST==="object"&&BEST[ftype]));
   sortOpts();
   const q=$("q").value.trim().toLowerCase(),fs=$("fs").value,so=$("so").value;
   drawChips(!!q);
@@ -568,6 +568,31 @@ $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").
     const x=clean({t:r.n,type:t,st:"want",rd:r.y,c:r.c||"",up:Date.now(),at:Date.now(),...link});
     items.set(id,x);render();await put(id,x);showBackup();if(t==="show")queueTv([id],true);else queuePosters([id]);drawRecs();
     toast("Added “"+r.n.slice(0,30)+"” to Up next",()=>{items.delete(id);render();dbDel(id).catch(()=>{});drawRecs()})}});
+
+/* ---- best of all time: rankings combined from published lists, built into best.js; your entries are matched here on the phone ---- */
+let bestT="film";
+function bestMatch(t,row){const ks=new Set([row[0],row[3]].filter(Boolean).map(looseKey)),nk=new Set([row[0],row[3]].filter(Boolean).map(nameKey));
+  for(const [id,x] of items){if(x.type!==t)continue;if(nk.has(nameKey(x.t))||ks.has(looseKey(x.t))||(x.tv&&(nk.has(nameKey(x.tv.name))||ks.has(looseKey(x.tv.name)))))return id}return null}
+function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$("ghide").checked;$("gtype").textContent=RECT[t];
+  let fin=0,on=0;const rows=L.map((row,i)=>{const id=bestMatch(t,row),x=id&&items.get(id);if(x){if(x.st==="done")fin++;else on++}return {row,i,id,x}});
+  const verb=t==="book"||t==="manga"?"read":t==="game"?"played":"watched";
+  $("gsum").textContent=`You've ${verb} ${fin} of these ${L.length}`+(on?` · ${on} more on your lists`:"");
+  $("glist").innerHTML=rows.filter(r=>!(hide&&r.x&&r.x.st==="done")).map(({row,i,id,x})=>{
+    const st=x?(x.st==="done"?"✓ Finished"+(x.s?" · "+score(x.s)+"/"+(x.s5?5:10):""):x.st==="drop"?"Dropped":x.st==="doing"?"In progress":"On Up next"):"";
+    return `<div class="gb${x?" onlist":""}"><div class="grk">${i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]?` <small>${esc(row[1])}</small>`:""}</h3>
+      ${row[2]||row[3]?`<p class="src">${esc([row[2],row[3]].filter(Boolean).join(" · "))}</p>`:""}
+      ${x?`<p><button class="onl gopen" type="button" data-g="open" data-id="${esc(id)}">${esc(st)}</button></p>`:`<div class="btns"><span class="src">Not in your list</span><button class="btn pri" type="button" data-g="add" data-i="${i}">+ Up next</button></div>`}</div></div>`}).join("")||`<p class="src">You've ${verb} all of them.</p>`;
+  $("gnote").textContent="Combined from "+BEST_FROM[t]+". Built in "+BEST_AT+"; nothing is looked up.";}
+$("best").onclick=()=>{bestT=BEST[ftype]?ftype:"film";$("gdlg").showModal();drawBest();$("glist").scrollTop=0};
+$("gdone").onclick=()=>$("gdlg").close();
+$("ghide").onchange=drawBest;
+$("gdlg").addEventListener("click",async e=>{if(e.target===$("gdlg")){$("gdlg").close();return}
+  const b=e.target.closest("[data-g]");if(!b)return;const t=bestT;
+  if(b.dataset.g==="open"){const id=b.dataset.id;if(!items.get(id))return;$("gdlg").close();openItem(id);return}
+  const row=(BEST[t]||[])[+b.dataset.i];if(!row||bestMatch(t,row))return;const id=newId();
+  const x=clean({t:row[0],type:t,st:"want",rd:row[1],c:row[2]||"",up:Date.now(),at:Date.now()});
+  items.set(id,x);render();await put(id,x);showBackup();if(t==="show")queueTv([id],true);else queuePosters([id]);drawBest();haptic("tick");
+  toast("Added “"+row[0].slice(0,30)+"” to Up next",()=>{items.delete(id);render();dbDel(id).catch(()=>{});drawBest()})});
 
 /* ---- series: which series a movie (TMDB collection), book or game (Wikidata) belongs to, and its other entries ---- */
 const SRT=["film","book","game"],srBusy=new Set();
