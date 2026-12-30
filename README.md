@@ -39,7 +39,7 @@ Keep these when you refresh.
 - No re-releases or remasters. A real remake is listed as "Title (remake)".
 
 **Books**
-- Published 1900 on.
+- Published 1927 on.
 - Genres: fantasy, sci-fi, mystery, thriller, suspense and horror.
 - Novels and novellas only, no short story collections.
 - At most 10 books per author.

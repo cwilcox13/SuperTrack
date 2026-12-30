@@ -31,7 +31,7 @@ for q,w in W.items():
     g=[n for n,p in GEN.items() if re.search(p,w['g'].lower())]
     if not g:why['genre']+=1;continue
     y=int(w['y']) if w['y'] else 0
-    if y<1900:why['year']+=1;continue
+    if y<1927:why["year"]+=1;continue
     a=AW.get(q,{});en=urllib.parse.unquote(a.get('en','').rsplit('/',1)[-1]).replace('_',' ') if a.get('en') else ''
     pts=0;seen=set()
     for lab,mult in [(x,3) for x in a.get('won','').split('|') if x]+[(x,1) for x in a.get('nom','').split('|') if x]:
