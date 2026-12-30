@@ -1,0 +1,18 @@
+cd ./best; python3 -I - <<'EOF'
+import json
+D='data/'
+rows=json.load(open(D+'malanime.json'));X=json.load(open(D+'malpar.json'));PAR,DET=X['PAR'],X['DET']
+G={}
+for r in rows:
+    if not r['wd'] or r['sc'] is None:continue
+    q=r['wd'][0]['q'];p=PAR.get(q,q)
+    # season items without parent: keep themselves
+    d=DET.get(p,{});g=G.setdefault(p,dict(t=d.get('lab') or r['t'],n=d.get('n',0),y=int(d['y']) if d.get('y') else r['y'],cr=d.get('cr',''),ty=d.get('ty',''),s=[]))
+    g['s'].append((r['sc'],r['mem'],r['t'],r['y']))
+for g in G.values():
+    w=sum(m for s,m,t,y in g['s']);g['sc']=round(sum(s*m for s,m,t,y in g['s'])/w,3);g['mem']=max(m for s,m,t,y in g['s']);g['y']=min([g['y']]+[y for *_,y in g['s'] if y])
+json.dump(G,open(D+'malgroups.json','w'),ensure_ascii=False)
+L=sorted(G.items(),key=lambda kv:-kv[1]['sc']*1)
+print(len(L))
+for q,g in L:print(q,round(g['sc'],2),g['mem'],g['y'],g['n'],g['t'][:45],'|',g['ty'][:30],'|',g['cr'][:40],'|',len(g['s']))
+EOF

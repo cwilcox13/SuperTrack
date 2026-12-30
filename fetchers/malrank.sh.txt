@@ -1,0 +1,17 @@
+cd ./best; python3 -I - <<'EOF'
+import re,html,json,glob,collections
+D='data/'
+M={}
+for f in glob.glob(D+'raw/malr/*.html'):
+    s=open(f,encoding='utf8').read()
+    for row in s.split('<tr class="ranking-list">')[1:]:
+        m=re.search(r'href="https://myanimelist.net/manga/(\d+)/[^"]*" id="#area\d+" rel="#info\d+">([^<]+)</a></h3>',row)
+        if not m:continue
+        info=re.sub(r'\s+',' ',re.search(r'class="information di-ib mt4">(.*?)</div>',row,re.S).group(1))
+        ty=re.match(r'\s*([A-Za-z\- ]+?) \(',info);mem=re.search(r'([\d,]+) members',info);sc=re.search(r'score-label score-\w+">([\d.]+|N/A)<',row)
+        yr=re.search(r'<br> ?\w{3} (\d{4})|<br> ?(\d{4})',info)
+        M[m.group(1)]=dict(t=html.unescape(m.group(2)),ty=ty.group(1) if ty else '',mem=int(mem.group(1).replace(',','')) if mem else 0,sc=float(sc.group(1)) if sc and sc.group(1)!='N/A' else None,y=int(yr.group(1) or yr.group(2)) if yr else None,info=info.strip())
+print(len(M),collections.Counter(v['ty'] for v in M.values()))
+print(list(M.items())[:3])
+json.dump(M,open(D+'malrank.json','w'),ensure_ascii=False)
+EOF

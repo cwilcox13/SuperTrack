@@ -1,0 +1,11 @@
+cd ./best; python3 -I - <<'EOF'
+import json,sys
+sys.path.insert(0,'./best')
+D='data/'
+exec(open(D+'wdtv.py').read().split("if __name__")[0])
+M=json.load(open(D+'mctv.json'));W=json.load(open(D+'wdtv.json'))
+sl=[x['slug'] for x in M['critic']+M['user'] if x['slug'] not in W];sl=list(dict.fromkeys(sl))
+W2=by_slugs(sl);W.update(W2);json.dump(W,open(D+'wdtv.json','w'),ensure_ascii=False)
+allm=set(x['slug'] for x in M['critic']+M['user'])
+print('Metacritic shows',len(allm),'found on Wikidata',sum(1 for s in allm if s in W),'total pool',len(set(W)|allm))
+EOF

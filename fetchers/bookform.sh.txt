@@ -1,0 +1,13 @@
+cd ./best; timeout 400 python3 -I - <<'EOF'
+import json,time,sys
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+W=json.load(open(D+'wdbook.json'));ids=list(W);F={}
+for i in range(0,len(ids),300):
+    vals=' '.join('wd:'+x for x in ids[i:i+300])
+    r=sparql(f'SELECT ?b (GROUP_CONCAT(DISTINCT ?fl;separator="|") AS ?f) WHERE {{ VALUES ?b {{ {vals} }} OPTIONAL {{ ?b wdt:P7937 ?f0 . ?f0 rdfs:label ?fl FILTER(LANG(?fl)="en") }} }} GROUP BY ?b')
+    for b in r or []:F[b['b']['value'].rsplit('/',1)[1]]=b.get('f',{}).get('value','')
+    time.sleep(1)
+json.dump(F,open(D+'bookform.json','w'))
+import collections;print(collections.Counter(F.values()).most_common(15))
+EOF

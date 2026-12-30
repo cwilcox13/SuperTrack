@@ -1,0 +1,29 @@
+cd ./best; timeout 300 python3 -I - <<'EOF'
+import re,json,glob,html,time
+D='data/'
+rows=[]
+for f in sorted(glob.glob(D+'raw/malanime/tv*.html'),key=lambda x:int(re.search(r'tv(\d+)',x).group(1))):
+    s=open(f,encoding='utf8').read()
+    for m in re.finditer(r'<tr class="ranking-list">(.*?)</tr>',s,re.S):
+        b=m.group(1)
+        i=re.search(r'anime_ranking_h3"><a href="https://myanimelist.net/anime/(\d+)/[^"]*"[^>]*>([^<]+)</a>',b)
+        inf=re.search(r'information di-ib mt4">\s*(.*?)</div>',b,re.S).group(1)
+        y=re.search(r'(\d{4})',inf);mem=re.search(r'([\d,]+) members',inf);sc=re.search(r'score-label score-\d+">([\d.]+)<',b)
+        rows.append(dict(id=i.group(1),t=html.unescape(i.group(2)),y=int(y.group(1)) if y else None,mem=int(mem.group(1).replace(',','')),sc=float(sc.group(1)) if sc else None))
+print(len(rows),rows[:3])
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+ids=' '.join(f'"{r["id"]}"' for r in rows)
+q=f'''SELECT ?mal ?b ?lab ?n (MIN(YEAR(?d)) AS ?y) (GROUP_CONCAT(DISTINCT ?tyl;separator="|") AS ?ty) (GROUP_CONCAT(DISTINCT ?cl;separator="|") AS ?cr) WHERE {{
+ VALUES ?mal {{ {ids} }} ?b wdt:P4086 ?mal ; wikibase:sitelinks ?n .
+ OPTIONAL {{ ?b rdfs:label ?lab FILTER(LANG(?lab)="en") }} OPTIONAL {{ ?b wdt:P580|wdt:P577 ?d }}
+ OPTIONAL {{ ?b wdt:P31 ?tyi . ?tyi rdfs:label ?tyl FILTER(LANG(?tyl)="en") }}
+ OPTIONAL {{ ?b wdt:P170|wdt:P57 ?c . ?c rdfs:label ?cl FILTER(LANG(?cl)="en") }} }} GROUP BY ?mal ?b ?lab ?n'''
+r=sparql(q);WD={}
+for x in r or []:
+    v=lambda k:x.get(k,{}).get('value','')
+    WD.setdefault(v('mal'),[]).append(dict(q=v('b').rsplit('/',1)[1],lab=v('lab'),n=int(v('n')),y=v('y'),ty=v('ty'),cr=v('cr')))
+for r_ in rows:r_['wd']=WD.get(r_['id'])
+json.dump(rows,open(D+'malanime.json','w'),ensure_ascii=False)
+print('with wd',sum(1 for r_ in rows if r_['wd']))
+for r_ in rows[:80]:print(r_['sc'],r_['y'],r_['t'][:40],'|',[(w['lab'],w['n'],w['y'],w['ty'][:40]) for w in r_['wd'] or []])
+EOF

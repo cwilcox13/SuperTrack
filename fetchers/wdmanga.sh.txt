@@ -1,0 +1,18 @@
+cd ./best; timeout 500 python3 -I - <<'EOF'
+import json,time,sys,collections
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+M=json.load(open(D+'malrank.json'));ids=[k for k,v in M.items() if v['ty']=='Manga'];WM={}
+for i in range(0,len(ids),200):
+    vals=' '.join('"'+x+'"' for x in ids[i:i+200])
+    q=f'''SELECT ?mal (SAMPLE(?lab) AS ?t) (MAX(?n) AS ?links) (GROUP_CONCAT(DISTINCT ?al;separator="|") AS ?au) (GROUP_CONCAT(DISTINCT ?wl;separator="|") AS ?won) (GROUP_CONCAT(DISTINCT ?nl;separator="|") AS ?nom) WHERE {{ VALUES ?mal {{ {vals} }} ?b wdt:P4087 ?mal ; wikibase:sitelinks ?n .
+ OPTIONAL {{ ?b rdfs:label ?lab FILTER(LANG(?lab)="en") }} OPTIONAL {{ ?b wdt:P50 ?a . ?a rdfs:label ?al FILTER(LANG(?al)="en") }}
+ OPTIONAL {{ ?b wdt:P166 ?w . ?w rdfs:label ?wl FILTER(LANG(?wl)="en") }} OPTIONAL {{ ?b wdt:P1411 ?nn . ?nn rdfs:label ?nl FILTER(LANG(?nl)="en") }} }} GROUP BY ?mal'''
+    r=sparql(q)
+    for b in r or []:
+        v=lambda k:b.get(k,{}).get('value','')
+        WM[v('mal')]=dict(t=v('t'),links=int(v('links') or 0),au=v('au'),won=v('won'),nom=v('nom'))
+    print(i,len(WM),flush=True);time.sleep(1)
+json.dump(WM,open(D+'wdmanga.json','w'),ensure_ascii=False)
+c=collections.Counter(a for v in WM.values() for a in (v['won']+'|'+v['nom']).split('|') if a);print(c.most_common(30))
+EOF

@@ -1,0 +1,27 @@
+cd ./best; timeout 400 python3 -I - <<'EOF'
+import json,time,re,subprocess,html
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+W=json.load(open(D+'wd.json'));NEW=json.load(open(D+'newfilms.json'));known={v.get('imdb') for v in W.values()}|{v['wd']['imdb'] for v in NEW.values()}
+add={}
+for ty in ['Q20650540','Q104840802','Q29168811','Q118189123','Q115768274','Q678345']:
+    r=sparql(f'''SELECT ?b (SAMPLE(?lab) AS ?t) (MIN(YEAR(?d)) AS ?y) (MAX(?n) AS ?links) (SAMPLE(?mc0) AS ?mc) (SAMPLE(?im) AS ?imdb) (GROUP_CONCAT(DISTINCT ?dl;separator="|") AS ?dir) WHERE {{
+ ?b wdt:P31 wd:{ty} ; wikibase:sitelinks ?n ; wdt:P577 ?d . FILTER(?n >= 35)
+ OPTIONAL {{ ?b rdfs:label ?lab FILTER(LANG(?lab)="en") }} OPTIONAL {{ ?b wdt:P1712 ?mc0 }} OPTIONAL {{ ?b wdt:P345 ?im }}
+ OPTIONAL {{ ?b wdt:P57 ?d0 . ?d0 rdfs:label ?dl FILTER(LANG(?dl)="en") }} }} GROUP BY ?b''')
+    for b in r or []:
+        v=lambda k:b.get(k,{}).get('value','')
+        if v('y') and int(v('y'))>=1940 and v('imdb') not in known:add[v('b').rsplit('/',1)[1]]=dict(t=v('t'),y=int(v('y')),links=int(v('links') or 0),mc=v('mc'),imdb=v('imdb'),dir=v('dir'),g='')
+    time.sleep(2)
+print('extra candidates',len(add),[ (v['t'],v['y'],v['mc']) for v in add.values()])
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+for q,v in add.items():
+    if not v['mc'].startswith('movie/'):continue
+    s=v['mc'][6:]
+    h=subprocess.run(['curl','-sL','-A',UA,'--max-time','30',f'https://www.metacritic.com/movie/{s}/'],capture_output=True).stdout.decode('utf8','ignore')
+    g=lambda p:(re.search(p,h) or [None,None])[1]
+    d=dict(ms=g(r'aria-label="Metascore (\d+) out of 100"'),us=g(r'aria-label="User score ([\d.]+) out of 10"'),nc=g(r'Based on ([\d,]+) Critic Review'),nu=g(r'Based on ([\d,]+) User Rating'),date=g(r'Release Date:</span><span[^>]*>([^<]+)<'),t=v['t'])
+    if d['ms'] or d['us']:NEW[s]=dict(d,q=q,wd=v);print(s,d)
+    time.sleep(0.4)
+json.dump(NEW,open(D+'newfilms.json','w'),ensure_ascii=False);print('total new',len(NEW))
+EOF

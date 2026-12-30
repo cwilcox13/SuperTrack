@@ -1,0 +1,7 @@
+D=./best; rm -f $D/detail[0-9].json; sed -i "s/slugs=\[x for x in slugs if x not in base\]/slugs=[x for x in slugs if x not in base or not base[x].get('nu')]/" $D/detail.py; cd $D; for w in 0 1 2 3; do nohup python3 -I $D/detail.py $w 4 > $D/detail$w.log 2>&1 & done; sleep 5; while pgrep -f "detail.py" >/dev/null; do sleep 30; done; tail -qn1 $D/detail?.log; python3 -I - <<'EOF'
+import json,glob
+D='data/'
+b=json.load(open(D+'detail.json'))
+for f in glob.glob(D+'detail[0-9].json'):b.update(json.load(open(f)))
+json.dump(b,open(D+'detail.json','w'));print(len(b),'pages',sum(1 for v in b.values() if v.get('nu')),'with user counts')
+EOF

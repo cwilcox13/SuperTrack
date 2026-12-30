@@ -1,0 +1,6998 @@
+{
+"show": [
+{
+"t": "The Sopranos",
+"y": "1999",
+"n": 22
+},
+{
+"t": "The Wire",
+"y": "2002",
+"n": 22
+},
+{
+"t": "The Simpsons",
+"y": "1989",
+"n": 21
+},
+{
+"t": "Seinfeld",
+"y": "1989",
+"n": 20
+},
+{
+"t": "Twin Peaks",
+"y": "1990",
+"n": 20
+},
+{
+"t": "Friends",
+"y": "1994",
+"n": 19
+},
+{
+"t": "Lost",
+"y": "2004",
+"n": 19
+},
+{
+"t": "The X-Files",
+"y": "1993",
+"n": 19
+},
+{
+"t": "Breaking Bad",
+"y": "2008",
+"n": 18
+},
+{
+"t": "Buffy the Vampire Slayer",
+"y": "1997",
+"n": 18
+},
+{
+"t": "Mad Men",
+"y": "2007",
+"n": 18
+},
+{
+"t": "The Twilight Zone",
+"y": "1959",
+"n": 18
+},
+{
+"t": "The West Wing",
+"y": "1999",
+"n": 18
+},
+{
+"t": "Game of Thrones",
+"y": "2011",
+"n": 17
+},
+{
+"t": "Sex and the City",
+"y": "1998",
+"n": 17
+},
+{
+"t": "Six Feet Under",
+"y": "2001",
+"n": 16
+},
+{
+"t": "The Office",
+"y": "2005",
+"n": 16
+},
+{
+"t": "24",
+"y": "2001",
+"n": 14
+},
+{
+"t": "Arrested Development",
+"y": "2003",
+"n": 14
+},
+{
+"t": "Battlestar Galactica",
+"y": "2003",
+"n": 14
+},
+{
+"t": "ER",
+"y": "1994",
+"n": 14
+},
+{
+"t": "The Shield",
+"y": "2002",
+"n": 14
+},
+{
+"t": "Cheers",
+"y": "1982",
+"n": 13
+},
+{
+"t": "I Love Lucy",
+"y": "1951",
+"n": 13
+},
+{
+"t": "Monty Python's Flying Circus",
+"y": "1969",
+"n": 13
+},
+{
+"t": "Curb Your Enthusiasm",
+"y": "2000",
+"n": 12
+},
+{
+"t": "Deadwood",
+"y": "2004",
+"n": 12
+},
+{
+"t": "Friday Night Lights",
+"y": "2006",
+"n": 12
+},
+{
+"t": "M*A*S*H",
+"y": "1972",
+"n": 12
+},
+{
+"t": "Saturday Night Live",
+"y": "1975",
+"n": 12
+},
+{
+"t": "Star Trek: The Original Series",
+"y": "1966",
+"n": 12
+},
+{
+"t": "The Americans",
+"y": "2013",
+"n": 12
+},
+{
+"t": "The Golden Girls",
+"y": "1985",
+"n": 12
+},
+{
+"t": "Doctor Who",
+"y": "1963",
+"n": 11
+},
+{
+"t": "Freaks and Geeks",
+"y": "1999",
+"n": 11
+},
+{
+"t": "The Leftovers",
+"y": "2014",
+"n": 11
+},
+{
+"t": "The Mary Tyler Moore Show",
+"y": "1970",
+"n": 11
+},
+{
+"t": "30 Rock",
+"y": "2006",
+"n": 10
+},
+{
+"t": "All in the Family",
+"y": "1971",
+"n": 10
+},
+{
+"t": "Columbo",
+"y": "1968",
+"n": 10
+},
+{
+"t": "South Park",
+"y": "1997",
+"n": 10
+},
+{
+"t": "Succession",
+"y": "2018",
+"n": 10
+},
+{
+"t": "Veep",
+"y": "2012",
+"n": 10
+},
+{
+"t": "Band of Brothers",
+"y": "2001",
+"n": 9
+},
+{
+"t": "Fargo",
+"y": "2014",
+"n": 9
+},
+{
+"t": "Fleabag",
+"y": "2016",
+"n": 9
+},
+{
+"t": "Gilmore Girls",
+"y": "2000",
+"n": 9
+},
+{
+"t": "NYPD Blue",
+"y": "1993",
+"n": 9
+},
+{
+"t": "Oz",
+"y": "1997",
+"n": 9
+},
+{
+"t": "Star Trek: The Next Generation",
+"y": "1987",
+"n": 9
+},
+{
+"t": "The Larry Sanders Show",
+"y": "1992",
+"n": 9
+},
+{
+"t": "Downton Abbey",
+"y": "2010",
+"n": 8
+},
+{
+"t": "Hill Street Blues",
+"y": "1981",
+"n": 8
+},
+{
+"t": "My So-Called Life",
+"y": "1994",
+"n": 8
+},
+{
+"t": "Roots",
+"y": "1977",
+"n": 8
+},
+{
+"t": "Roseanne",
+"y": "1988",
+"n": 8
+},
+{
+"t": "Sesame Street",
+"y": "1969",
+"n": 8
+},
+{
+"t": "The Daily Show",
+"y": "1996",
+"n": 8
+},
+{
+"t": "The Dick Van Dyke Show",
+"y": "1961",
+"n": 8
+},
+{
+"t": "The Muppet Show",
+"y": "1976",
+"n": 8
+},
+{
+"t": "Better Call Saul",
+"y": "2015",
+"n": 7
+},
+{
+"t": "BoJack Horseman",
+"y": "2014",
+"n": 7
+},
+{
+"t": "Chappelle's Show",
+"y": "2003",
+"n": 7
+},
+{
+"t": "Dallas",
+"y": "1978",
+"n": 7
+},
+{
+"t": "Fawlty Towers",
+"y": "1975",
+"n": 7
+},
+{
+"t": "Frasier",
+"y": "1993",
+"n": 7
+},
+{
+"t": "Girls",
+"y": "2012",
+"n": 7
+},
+{
+"t": "Grey's Anatomy",
+"y": "2005",
+"n": 7
+},
+{
+"t": "Parks and Recreation",
+"y": "2009",
+"n": 7
+},
+{
+"t": "Stranger Things",
+"y": "2016",
+"n": 7
+},
+{
+"t": "Taxi",
+"y": "1978",
+"n": 7
+},
+{
+"t": "The Bob Newhart Show",
+"y": "1972",
+"n": 7
+},
+{
+"t": "The Crown",
+"y": "2016",
+"n": 7
+},
+{
+"t": "The Office",
+"y": "2001",
+"n": 7
+},
+{
+"t": "The Prisoner",
+"y": "1967",
+"n": 7
+},
+{
+"t": "The Tonight Show Starring Johnny Carson",
+"y": "1962",
+"n": 7
+},
+{
+"t": "Alfred Hitchcock Presents",
+"y": "1955",
+"n": 6
+},
+{
+"t": "Atlanta",
+"y": "2016",
+"n": 6
+},
+{
+"t": "Black Mirror",
+"y": "2011",
+"n": 6
+},
+{
+"t": "Chernobyl",
+"y": "2019",
+"n": 6
+},
+{
+"t": "Homeland",
+"y": "2011",
+"n": 6
+},
+{
+"t": "In Living Color",
+"y": "1990",
+"n": 6
+},
+{
+"t": "Jeopardy!",
+"y": "1964",
+"n": 6
+},
+{
+"t": "Law & Order",
+"y": "1990",
+"n": 6
+},
+{
+"t": "Mystery Science Theater 3000",
+"y": "1988",
+"n": 6
+},
+{
+"t": "Survivor",
+"y": "2000",
+"n": 6
+},
+{
+"t": "The Carol Burnett Show",
+"y": "1967",
+"n": 6
+},
+{
+"t": "The Honeymooners",
+"y": "1955",
+"n": 6
+},
+{
+"t": "The Jeffersons",
+"y": "1975",
+"n": 6
+},
+{
+"t": "The Real World",
+"y": "1992",
+"n": 6
+},
+{
+"t": "The Wonder Years",
+"y": "1988",
+"n": 6
+},
+{
+"t": "True Detective",
+"y": "2014",
+"n": 6
+},
+{
+"t": "Watchmen",
+"y": "2019",
+"n": 6
+},
+{
+"t": "Barry",
+"y": "2018",
+"n": 5
+},
+{
+"t": "Beavis and Butt-Head",
+"y": "1993",
+"n": 5
+},
+{
+"t": "Boardwalk Empire",
+"y": "2010",
+"n": 5
+},
+{
+"t": "Community",
+"y": "2009",
+"n": 5
+},
+{
+"t": "Firefly",
+"y": "2002",
+"n": 5
+},
+{
+"t": "Futurama",
+"y": "1999",
+"n": 5
+},
+{
+"t": "Good Times",
+"y": "1974",
+"n": 5
+},
+{
+"t": "Happy Days",
+"y": "1974",
+"n": 5
+},
+{
+"t": "House",
+"y": "2004",
+"n": 5
+},
+{
+"t": "It's Always Sunny in Philadelphia",
+"y": "2005",
+"n": 5
+},
+{
+"t": "Late Night with David Letterman",
+"y": "1982",
+"n": 5
+},
+{
+"t": "Orange Is the New Black",
+"y": "2013",
+"n": 5
+},
+{
+"t": "Rick and Morty",
+"y": "2013",
+"n": 5
+},
+{
+"t": "St. Elsewhere",
+"y": "1982",
+"n": 5
+},
+{
+"t": "The Andy Griffith Show",
+"y": "1960",
+"n": 5
+},
+{
+"t": "The Cosby Show",
+"y": "1984",
+"n": 5
+},
+{
+"t": "The Fresh Prince of Bel-Air",
+"y": "1990",
+"n": 5
+},
+{
+"t": "The Good Wife",
+"y": "2009",
+"n": 5
+},
+{
+"t": "Will & Grace",
+"y": "1998",
+"n": 5
+},
+{
+"t": "Alias",
+"y": "2001",
+"n": 4
+},
+{
+"t": "American Idol",
+"y": "2002",
+"n": 4
+},
+{
+"t": "Beverly Hills, 90210",
+"y": "1990",
+"n": 4
+},
+{
+"t": "Borgen",
+"y": "2010",
+"n": 4
+},
+{
+"t": "Homicide: Life on the Street",
+"y": "1993",
+"n": 4
+},
+{
+"t": "House of Cards",
+"y": "2013",
+"n": 4
+},
+{
+"t": "I May Destroy You",
+"y": "2020",
+"n": 4
+},
+{
+"t": "Louie",
+"y": "2010",
+"n": 4
+},
+{
+"t": "Modern Family",
+"y": "2009",
+"n": 4
+},
+{
+"t": "Prime Suspect",
+"y": "1991",
+"n": 4
+},
+{
+"t": "Sherlock",
+"y": "2010",
+"n": 4
+},
+{
+"t": "The Good Place",
+"y": "2016",
+"n": 4
+},
+{
+"t": "The Handmaid's Tale",
+"y": "2017",
+"n": 4
+},
+{
+"t": "The Oprah Winfrey Show",
+"y": "1986",
+"n": 4
+},
+{
+"t": "Your Show of Shows",
+"y": "1950",
+"n": 4
+}
+],
+"game_wiki": [
+{
+"t": "The Oregon Trail",
+"y": "1971",
+"n": 8
+},
+{
+"t": "Pong",
+"y": "1972",
+"n": 27
+},
+{
+"t": "Combat",
+"y": "1977",
+"n": 6
+},
+{
+"t": "Zork",
+"y": "1977",
+"n": 15
+},
+{
+"t": "Space Invaders",
+"y": "1978",
+"n": 27
+},
+{
+"t": "Asteroids",
+"y": "1979",
+"n": 18
+},
+{
+"t": "Adventure",
+"y": "1980",
+"n": 7
+},
+{
+"t": "Battlezone",
+"y": "1980",
+"n": 7
+},
+{
+"t": "Missile Command",
+"y": "1980",
+"n": 13
+},
+{
+"t": "Pac-Man",
+"y": "1980",
+"n": 35
+},
+{
+"t": "Centipede",
+"y": "1981",
+"n": 9
+},
+{
+"t": "Defender",
+"y": "1981",
+"n": 20
+},
+{
+"t": "Donkey Kong",
+"y": "1981",
+"n": 29
+},
+{
+"t": "Frogger",
+"y": "1981",
+"n": 8
+},
+{
+"t": "Galaga",
+"y": "1981",
+"n": 18
+},
+{
+"t": "Tempest",
+"y": "1981",
+"n": 7
+},
+{
+"t": "Wizardry: Proving Grounds of the Mad Overlord",
+"y": "1981",
+"n": 8
+},
+{
+"t": "Zaxxon",
+"y": "1981",
+"n": 6
+},
+{
+"t": "Joust",
+"y": "1982",
+"n": 8
+},
+{
+"t": "Ms. Pac-Man",
+"y": "1982",
+"n": 24
+},
+{
+"t": "Pitfall!",
+"y": "1982",
+"n": 17
+},
+{
+"t": "Pole Position",
+"y": "1982",
+"n": 7
+},
+{
+"t": "Robotron: 2084",
+"y": "1982",
+"n": 16
+},
+{
+"t": "Archon: The Light and the Dark",
+"y": "1983",
+"n": 10
+},
+{
+"t": "Lode Runner",
+"y": "1983",
+"n": 10
+},
+{
+"t": "M.U.L.E.",
+"y": "1983",
+"n": 9
+},
+{
+"t": "Star Wars",
+"y": "1983",
+"n": 11
+},
+{
+"t": "Elite",
+"y": "1984",
+"n": 22
+},
+{
+"t": "Marble Madness",
+"y": "1984",
+"n": 11
+},
+{
+"t": "Gauntlet",
+"y": "1985",
+"n": 19
+},
+{
+"t": "Ghosts 'n Goblins",
+"y": "1985",
+"n": 9
+},
+{
+"t": "Super Mario Bros.",
+"y": "1985",
+"n": 33
+},
+{
+"t": "Tetris",
+"y": "1985",
+"n": 82
+},
+{
+"t": "Ultima IV: Quest of the Avatar",
+"y": "1985",
+"n": 8
+},
+{
+"t": "Arkanoid",
+"y": "1986",
+"n": 8
+},
+{
+"t": "Bubble Bobble",
+"y": "1986",
+"n": 11
+},
+{
+"t": "Castlevania",
+"y": "1986",
+"n": 8
+},
+{
+"t": "The Legend of Zelda",
+"y": "1986",
+"n": 17
+},
+{
+"t": "Metroid",
+"y": "1986",
+"n": 7
+},
+{
+"t": "Out Run",
+"y": "1986",
+"n": 13
+},
+{
+"t": "Contra",
+"y": "1987",
+"n": 15
+},
+{
+"t": "Double Dragon",
+"y": "1987",
+"n": 14
+},
+{
+"t": "Dungeon Master",
+"y": "1987",
+"n": 10
+},
+{
+"t": "Head over Heels",
+"y": "1987",
+"n": 6
+},
+{
+"t": "Mike Tyson's Punch-Out!!",
+"y": "1987",
+"n": 19
+},
+{
+"t": "R-Type",
+"y": "1987",
+"n": 13
+},
+{
+"t": "Sid Meier's Pirates!",
+"y": "1987",
+"n": 11
+},
+{
+"t": "Mega Man 2",
+"y": "1988",
+"n": 29
+},
+{
+"t": "Ninja Gaiden",
+"y": "1988",
+"n": 9
+},
+{
+"t": "Super Mario Bros. 3",
+"y": "1988",
+"n": 45
+},
+{
+"t": "Final Fight",
+"y": "1989",
+"n": 8
+},
+{
+"t": "Golden Axe",
+"y": "1989",
+"n": 6
+},
+{
+"t": "Populous",
+"y": "1989",
+"n": 6
+},
+{
+"t": "Prince of Persia",
+"y": "1989",
+"n": 17
+},
+{
+"t": "SimCity",
+"y": "1989",
+"n": 21
+},
+{
+"t": "Pilotwings",
+"y": "1990",
+"n": 8
+},
+{
+"t": "The Secret of Monkey Island",
+"y": "1990",
+"n": 29
+},
+{
+"t": "Speedball 2: Brutal Deluxe",
+"y": "1990",
+"n": 11
+},
+{
+"t": "Super Mario World",
+"y": "1990",
+"n": 57
+},
+{
+"t": "Wing Commander",
+"y": "1990",
+"n": 8
+},
+{
+"t": "Another World",
+"y": "1991",
+"n": 16
+},
+{
+"t": "Civilization",
+"y": "1991",
+"n": 17
+},
+{
+"t": "Final Fantasy IV",
+"y": "1991",
+"n": 8
+},
+{
+"t": "The Legend of Zelda: A Link to the Past",
+"y": "1991",
+"n": 59
+},
+{
+"t": "Lemmings",
+"y": "1991",
+"n": 26
+},
+{
+"t": "Micro Machines",
+"y": "1991",
+"n": 7
+},
+{
+"t": "Monkey Island 2: LeChuck's Revenge",
+"y": "1991",
+"n": 19
+},
+{
+"t": "Sonic the Hedgehog",
+"y": "1991",
+"n": 34
+},
+{
+"t": "Street Fighter II",
+"y": "1991",
+"n": 65
+},
+{
+"t": "Super Castlevania IV",
+"y": "1991",
+"n": 8
+},
+{
+"t": "Alone in the Dark",
+"y": "1992",
+"n": 10
+},
+{
+"t": "Contra III: The Alien Wars",
+"y": "1992",
+"n": 10
+},
+{
+"t": "Dune II",
+"y": "1992",
+"n": 12
+},
+{
+"t": "Flashback",
+"y": "1992",
+"n": 11
+},
+{
+"t": "Indiana Jones and the Fate of Atlantis",
+"y": "1992",
+"n": 8
+},
+{
+"t": "Mortal Kombat",
+"y": "1992",
+"n": 12
+},
+{
+"t": "Sensible Soccer",
+"y": "1992",
+"n": 7
+},
+{
+"t": "Sonic the Hedgehog 2",
+"y": "1992",
+"n": 15
+},
+{
+"t": "Star Control II",
+"y": "1992",
+"n": 8
+},
+{
+"t": "Streets of Rage 2",
+"y": "1992",
+"n": 11
+},
+{
+"t": "Super Mario Kart",
+"y": "1992",
+"n": 49
+},
+{
+"t": "Ultima VII: The Black Gate",
+"y": "1992",
+"n": 8
+},
+{
+"t": "Virtua Racing",
+"y": "1992",
+"n": 8
+},
+{
+"t": "Wolfenstein 3D",
+"y": "1992",
+"n": 12
+},
+{
+"t": "Day of the Tentacle",
+"y": "1993",
+"n": 25
+},
+{
+"t": "Doom",
+"y": "1993",
+"n": 62
+},
+{
+"t": "Gunstar Heroes",
+"y": "1993",
+"n": 8
+},
+{
+"t": "The Legend of Zelda: Link's Awakening",
+"y": "1993",
+"n": 11
+},
+{
+"t": "Mega Man X",
+"y": "1993",
+"n": 8
+},
+{
+"t": "Mortal Kombat II",
+"y": "1993",
+"n": 12
+},
+{
+"t": "Myst",
+"y": "1993",
+"n": 20
+},
+{
+"t": "NBA Jam",
+"y": "1993",
+"n": 20
+},
+{
+"t": "Phantasy Star IV",
+"y": "1993",
+"n": 9
+},
+{
+"t": "Ridge Racer",
+"y": "1993",
+"n": 8
+},
+{
+"t": "Sam & Max Hit the Road",
+"y": "1993",
+"n": 15
+},
+{
+"t": "Secret of Mana",
+"y": "1993",
+"n": 29
+},
+{
+"t": "Samurai Shodown",
+"y": "1993",
+"n": 7
+},
+{
+"t": "SimCity 2000",
+"y": "1993",
+"n": 30
+},
+{
+"t": "Sonic CD",
+"y": "1993",
+"n": 7
+},
+{
+"t": "Star Fox",
+"y": "1993",
+"n": 12
+},
+{
+"t": "Syndicate",
+"y": "1993",
+"n": 12
+},
+{
+"t": "Daytona USA",
+"y": "1994",
+"n": 11
+},
+{
+"t": "Donkey Kong Country",
+"y": "1994",
+"n": 18
+},
+{
+"t": "Doom II",
+"y": "1994",
+"n": 11
+},
+{
+"t": "EarthBound",
+"y": "1994",
+"n": 22
+},
+{
+"t": "Final Fantasy VI",
+"y": "1994",
+"n": 39
+},
+{
+"t": "Puzzle Bobble",
+"y": "1994",
+"n": 9
+},
+{
+"t": "Sensible World of Soccer",
+"y": "1994",
+"n": 10
+},
+{
+"t": "Star Wars: TIE Fighter",
+"y": "1994",
+"n": 21
+},
+{
+"t": "Super Metroid",
+"y": "1994",
+"n": 60
+},
+{
+"t": "Tempest 2000",
+"y": "1994",
+"n": 9
+},
+{
+"t": "Theme Park",
+"y": "1994",
+"n": 6
+},
+{
+"t": "Virtua Fighter 2",
+"y": "1994",
+"n": 7
+},
+{
+"t": "X-COM: UFO Defense",
+"y": "1994",
+"n": 24
+},
+{
+"t": "Chrono Trigger",
+"y": "1995",
+"n": 51
+},
+{
+"t": "Command & Conquer",
+"y": "1995",
+"n": 12
+},
+{
+"t": "MechWarrior 2: 31st Century Combat",
+"y": "1995",
+"n": 9
+},
+{
+"t": "Sega Rally Championship",
+"y": "1995",
+"n": 14
+},
+{
+"t": "Warcraft II: Tides of Darkness",
+"y": "1995",
+"n": 16
+},
+{
+"t": "Wipeout",
+"y": "1995",
+"n": 13
+},
+{
+"t": "Worms",
+"y": "1995",
+"n": 10
+},
+{
+"t": "Yoshi's Island",
+"y": "1995",
+"n": 29
+},
+{
+"t": "Civilization II",
+"y": "1996",
+"n": 19
+},
+{
+"t": "Command & Conquer: Red Alert",
+"y": "1996",
+"n": 16
+},
+{
+"t": "Duke Nukem 3D",
+"y": "1996",
+"n": 16
+},
+{
+"t": "Mario Kart 64",
+"y": "1996",
+"n": 10
+},
+{
+"t": "Nights into Dreams",
+"y": "1996",
+"n": 11
+},
+{
+"t": "PaRappa the Rapper",
+"y": "1996",
+"n": 7
+},
+{
+"t": "Quake",
+"y": "1996",
+"n": 22
+},
+{
+"t": "Resident Evil",
+"y": "1996",
+"n": 24
+},
+{
+"t": "Super Mario 64",
+"y": "1996",
+"n": 67
+},
+{
+"t": "Tomb Raider",
+"y": "1996",
+"n": 40
+},
+{
+"t": "Wave Race 64",
+"y": "1996",
+"n": 11
+},
+{
+"t": "Wipeout 2097",
+"y": "1996",
+"n": 12
+},
+{
+"t": "Age of Empires",
+"y": "1997",
+"n": 8
+},
+{
+"t": "Castlevania: Symphony of the Night",
+"y": "1997",
+"n": 55
+},
+{
+"t": "Diablo",
+"y": "1997",
+"n": 16
+},
+{
+"t": "Fallout",
+"y": "1997",
+"n": 12
+},
+{
+"t": "Final Fantasy Tactics",
+"y": "1997",
+"n": 22
+},
+{
+"t": "Final Fantasy VII",
+"y": "1997",
+"n": 62
+},
+{
+"t": "GoldenEye 007",
+"y": "1997",
+"n": 61
+},
+{
+"t": "Gran Turismo",
+"y": "1997",
+"n": 20
+},
+{
+"t": "Grand Theft Auto",
+"y": "1997",
+"n": 7
+},
+{
+"t": "Quake II",
+"y": "1997",
+"n": 10
+},
+{
+"t": "Star Fox 64",
+"y": "1997",
+"n": 17
+},
+{
+"t": "Star Wars Jedi Knight: Dark Forces II",
+"y": "1997",
+"n": 9
+},
+{
+"t": "Tekken 3",
+"y": "1997",
+"n": 15
+},
+{
+"t": "Total Annihilation",
+"y": "1997",
+"n": 9
+},
+{
+"t": "Ultima Online",
+"y": "1997",
+"n": 10
+},
+{
+"t": "Baldur's Gate",
+"y": "1998",
+"n": 11
+},
+{
+"t": "Banjo-Kazooie",
+"y": "1998",
+"n": 9
+},
+{
+"t": "Crash Bandicoot: Warped",
+"y": "1998",
+"n": 8
+},
+{
+"t": "Dance Dance Revolution",
+"y": "1998",
+"n": 8
+},
+{
+"t": "Fallout 2",
+"y": "1998",
+"n": 20
+},
+{
+"t": "Grim Fandango",
+"y": "1998",
+"n": 30
+},
+{
+"t": "Half-Life",
+"y": "1998",
+"n": 41
+},
+{
+"t": "The Legend of Zelda: Ocarina of Time",
+"y": "1998",
+"n": 64
+},
+{
+"t": "Metal Gear Solid",
+"y": "1998",
+"n": 62
+},
+{
+"t": "Panzer Dragoon Saga",
+"y": "1998",
+"n": 11
+},
+{
+"t": "Resident Evil 2",
+"y": "1998",
+"n": 17
+},
+{
+"t": "StarCraft",
+"y": "1998",
+"n": 40
+},
+{
+"t": "Suikoden II",
+"y": "1998",
+"n": 13
+},
+{
+"t": "Thief: The Dark Project",
+"y": "1998",
+"n": 18
+},
+{
+"t": "Xenogears",
+"y": "1998",
+"n": 9
+},
+{
+"t": "Age of Empires II",
+"y": "1999",
+"n": 24
+},
+{
+"t": "Crazy Taxi",
+"y": "1999",
+"n": 8
+},
+{
+"t": "EverQuest",
+"y": "1999",
+"n": 10
+},
+{
+"t": "Final Fantasy VIII",
+"y": "1999",
+"n": 8
+},
+{
+"t": "Freespace 2",
+"y": "1999",
+"n": 6
+},
+{
+"t": "Gran Turismo 2",
+"y": "1999",
+"n": 7
+},
+{
+"t": "Heroes of Might and Magic III",
+"y": "1999",
+"n": 8
+},
+{
+"t": "Homeworld",
+"y": "1999",
+"n": 12
+},
+{
+"t": "Planescape: Torment",
+"y": "1999",
+"n": 22
+},
+{
+"t": "Quake III Arena",
+"y": "1999",
+"n": 17
+},
+{
+"t": "Shenmue",
+"y": "1999",
+"n": 23
+},
+{
+"t": "Silent Hill",
+"y": "1999",
+"n": 6
+},
+{
+"t": "Street Fighter III: 3rd Strike",
+"y": "1999",
+"n": 9
+},
+{
+"t": "System Shock 2",
+"y": "1999",
+"n": 20
+},
+{
+"t": "Tony Hawk's Pro Skater",
+"y": "1999",
+"n": 7
+},
+{
+"t": "Unreal Tournament",
+"y": "1999",
+"n": 9
+},
+{
+"t": "Baldur's Gate II: Shadows of Amn",
+"y": "2000",
+"n": 16
+},
+{
+"t": "Counter-Strike",
+"y": "2000",
+"n": 35
+},
+{
+"t": "Deus Ex",
+"y": "2000",
+"n": 42
+},
+{
+"t": "Diablo II",
+"y": "2000",
+"n": 44
+},
+{
+"t": "Final Fantasy IX",
+"y": "2000",
+"n": 9
+},
+{
+"t": "Jet Set Radio",
+"y": "2000",
+"n": 10
+},
+{
+"t": "The Legend of Zelda: Majora's Mask",
+"y": "2000",
+"n": 22
+},
+{
+"t": "Perfect Dark",
+"y": "2000",
+"n": 7
+},
+{
+"t": "Marvel vs. Capcom 2: New Age of Heroes",
+"y": "2000",
+"n": 7
+},
+{
+"t": "The Sims",
+"y": "2000",
+"n": 29
+},
+{
+"t": "Skies of Arcadia",
+"y": "2000",
+"n": 8
+},
+{
+"t": "Thief II: The Metal Age",
+"y": "2000",
+"n": 17
+},
+{
+"t": "Tony Hawk's Pro Skater 2",
+"y": "2000",
+"n": 23
+},
+{
+"t": "Vagrant Story",
+"y": "2000",
+"n": 7
+},
+{
+"t": "Advance Wars",
+"y": "2001",
+"n": 22
+},
+{
+"t": "Animal Crossing",
+"y": "2001",
+"n": 10
+},
+{
+"t": "Devil May Cry",
+"y": "2001",
+"n": 8
+},
+{
+"t": "Final Fantasy X",
+"y": "2001",
+"n": 20
+},
+{
+"t": "Gran Turismo 3: A-Spec",
+"y": "2001",
+"n": 17
+},
+{
+"t": "Grand Theft Auto III",
+"y": "2001",
+"n": 30
+},
+{
+"t": "Halo: Combat Evolved",
+"y": "2001",
+"n": 45
+},
+{
+"t": "Ico",
+"y": "2001",
+"n": 35
+},
+{
+"t": "Ikaruga",
+"y": "2001",
+"n": 12
+},
+{
+"t": "Max Payne",
+"y": "2001",
+"n": 15
+},
+{
+"t": "Metal Gear Solid 2: Sons of Liberty",
+"y": "2001",
+"n": 20
+},
+{
+"t": "Phoenix Wright: Ace Attorney",
+"y": "2001",
+"n": 9
+},
+{
+"t": "Rez",
+"y": "2001",
+"n": 19
+},
+{
+"t": "Silent Hill 2",
+"y": "2001",
+"n": 51
+},
+{
+"t": "Super Smash Bros. Melee",
+"y": "2001",
+"n": 28
+},
+{
+"t": "Tony Hawk's Pro Skater 3",
+"y": "2001",
+"n": 13
+},
+{
+"t": "Virtua Fighter 4",
+"y": "2001",
+"n": 8
+},
+{
+"t": "Battlefield 1942",
+"y": "2002",
+"n": 18
+},
+{
+"t": "The Elder Scrolls III: Morrowind",
+"y": "2002",
+"n": 18
+},
+{
+"t": "Eternal Darkness: Sanity's Requiem",
+"y": "2002",
+"n": 7
+},
+{
+"t": "Grand Theft Auto: Vice City",
+"y": "2002",
+"n": 22
+},
+{
+"t": "Kingdom Hearts",
+"y": "2002",
+"n": 12
+},
+{
+"t": "The Legend of Zelda: The Wind Waker",
+"y": "2002",
+"n": 25
+},
+{
+"t": "Metroid Prime",
+"y": "2002",
+"n": 47
+},
+{
+"t": "Soulcalibur II",
+"y": "2002",
+"n": 12
+},
+{
+"t": "Tom Clancy's Splinter Cell",
+"y": "2002",
+"n": 7
+},
+{
+"t": "Warcraft III: Reign of Chaos",
+"y": "2002",
+"n": 20
+},
+{
+"t": "Beyond Good & Evil",
+"y": "2003",
+"n": 16
+},
+{
+"t": "F-Zero GX",
+"y": "2003",
+"n": 10
+},
+{
+"t": "Max Payne 2: The Fall of Max Payne",
+"y": "2003",
+"n": 12
+},
+{
+"t": "Prince of Persia: The Sands of Time",
+"y": "2003",
+"n": 28
+},
+{
+"t": "Star Wars: Knights of the Old Republic",
+"y": "2003",
+"n": 37
+},
+{
+"t": "Viewtiful Joe",
+"y": "2003",
+"n": 8
+},
+{
+"t": "WarioWare, Inc.: Mega Microgames!",
+"y": "2003",
+"n": 10
+},
+{
+"t": "Burnout 3: Takedown",
+"y": "2004",
+"n": 22
+},
+{
+"t": "The Chronicles of Riddick: Escape from Butcher Bay",
+"y": "2004",
+"n": 9
+},
+{
+"t": "Dragon Quest VIII",
+"y": "2004",
+"n": 11
+},
+{
+"t": "Gran Turismo 4",
+"y": "2004",
+"n": 8
+},
+{
+"t": "Grand Theft Auto: San Andreas",
+"y": "2004",
+"n": 27
+},
+{
+"t": "Half-Life 2",
+"y": "2004",
+"n": 58
+},
+{
+"t": "Halo 2",
+"y": "2004",
+"n": 15
+},
+{
+"t": "Katamari Damacy",
+"y": "2004",
+"n": 15
+},
+{
+"t": "Lumines: Puzzle Fusion",
+"y": "2004",
+"n": 9
+},
+{
+"t": "Metal Gear Solid 3: Snake Eater",
+"y": "2004",
+"n": 40
+},
+{
+"t": "Rome: Total War",
+"y": "2004",
+"n": 14
+},
+{
+"t": "The Sims 2",
+"y": "2004",
+"n": 9
+},
+{
+"t": "World of Warcraft",
+"y": "2004",
+"n": 55
+},
+{
+"t": "Battlefield 2",
+"y": "2005",
+"n": 7
+},
+{
+"t": "Call of Duty 2",
+"y": "2005",
+"n": 7
+},
+{
+"t": "Civilization IV",
+"y": "2005",
+"n": 18
+},
+{
+"t": "Devil May Cry 3: Dante's Awakening",
+"y": "2005",
+"n": 13
+},
+{
+"t": "God of War",
+"y": "2005",
+"n": 20
+},
+{
+"t": "Guitar Hero",
+"y": "2005",
+"n": 14
+},
+{
+"t": "Kingdom Hearts II",
+"y": "2005",
+"n": 12
+},
+{
+"t": "Psychonauts",
+"y": "2005",
+"n": 13
+},
+{
+"t": "Resident Evil 4",
+"y": "2005",
+"n": 64
+},
+{
+"t": "Shadow of the Colossus",
+"y": "2005",
+"n": 57
+},
+{
+"t": "Tom Clancy's Splinter Cell: Chaos Theory",
+"y": "2005",
+"n": 17
+},
+{
+"t": "Company of Heroes",
+"y": "2006",
+"n": 10
+},
+{
+"t": "The Elder Scrolls IV: Oblivion",
+"y": "2006",
+"n": 19
+},
+{
+"t": "Gears of War",
+"y": "2006",
+"n": 18
+},
+{
+"t": "Hitman: Blood Money",
+"y": "2006",
+"n": 10
+},
+{
+"t": "The Legend of Zelda: Twilight Princess",
+"y": "2006",
+"n": 9
+},
+{
+"t": "Ōkami",
+"y": "2006",
+"n": 30
+},
+{
+"t": "Virtua Fighter 5",
+"y": "2006",
+"n": 7
+},
+{
+"t": "Wii Sports",
+"y": "2006",
+"n": 23
+},
+{
+"t": "BioShock",
+"y": "2007",
+"n": 49
+},
+{
+"t": "Call of Duty 4: Modern Warfare",
+"y": "2007",
+"n": 45
+},
+{
+"t": "God of War II",
+"y": "2007",
+"n": 11
+},
+{
+"t": "Halo 3",
+"y": "2007",
+"n": 25
+},
+{
+"t": "Mass Effect",
+"y": "2007",
+"n": 11
+},
+{
+"t": "Pac-Man Championship Edition",
+"y": "2007",
+"n": 9
+},
+{
+"t": "Peggle",
+"y": "2007",
+"n": 8
+},
+{
+"t": "Portal",
+"y": "2007",
+"n": 38
+},
+{
+"t": "Rock Band",
+"y": "2007",
+"n": 13
+},
+{
+"t": "Super Mario Galaxy",
+"y": "2007",
+"n": 23
+},
+{
+"t": "Team Fortress 2",
+"y": "2007",
+"n": 19
+},
+{
+"t": "Braid",
+"y": "2008",
+"n": 25
+},
+{
+"t": "Burnout Paradise",
+"y": "2008",
+"n": 8
+},
+{
+"t": "Dead Space",
+"y": "2008",
+"n": 20
+},
+{
+"t": "Fable II",
+"y": "2008",
+"n": 10
+},
+{
+"t": "Fallout 3",
+"y": "2008",
+"n": 33
+},
+{
+"t": "Gears of War 2",
+"y": "2008",
+"n": 12
+},
+{
+"t": "Grand Theft Auto IV",
+"y": "2008",
+"n": 24
+},
+{
+"t": "Left 4 Dead",
+"y": "2008",
+"n": 12
+},
+{
+"t": "LittleBigPlanet",
+"y": "2008",
+"n": 10
+},
+{
+"t": "Metal Gear Solid 4: Guns of the Patriots",
+"y": "2008",
+"n": 7
+},
+{
+"t": "Persona 4",
+"y": "2008",
+"n": 21
+},
+{
+"t": "Rock Band 2",
+"y": "2008",
+"n": 9
+},
+{
+"t": "Spelunky",
+"y": "2008",
+"n": 16
+},
+{
+"t": "Street Fighter IV",
+"y": "2008",
+"n": 15
+},
+{
+"t": "Super Smash Bros. Brawl",
+"y": "2008",
+"n": 8
+},
+{
+"t": "Valkyria Chronicles",
+"y": "2008",
+"n": 9
+},
+{
+"t": "Angry Birds",
+"y": "2009",
+"n": 7
+},
+{
+"t": "Assassin's Creed II",
+"y": "2009",
+"n": 16
+},
+{
+"t": "Batman: Arkham Asylum",
+"y": "2009",
+"n": 25
+},
+{
+"t": "Bayonetta",
+"y": "2009",
+"n": 13
+},
+{
+"t": "Borderlands",
+"y": "2009",
+"n": 6
+},
+{
+"t": "Demon's Souls",
+"y": "2009",
+"n": 7
+},
+{
+"t": "Dragon Age: Origins",
+"y": "2009",
+"n": 14
+},
+{
+"t": "League of Legends",
+"y": "2009",
+"n": 20
+},
+{
+"t": "Left 4 Dead 2",
+"y": "2009",
+"n": 21
+},
+{
+"t": "Plants vs. Zombies",
+"y": "2009",
+"n": 6
+},
+{
+"t": "Uncharted 2: Among Thieves",
+"y": "2009",
+"n": 47
+},
+{
+"t": "Assassin's Creed: Brotherhood",
+"y": "2010",
+"n": 7
+},
+{
+"t": "Civilization V",
+"y": "2010",
+"n": 14
+},
+{
+"t": "Fallout: New Vegas",
+"y": "2010",
+"n": 11
+},
+{
+"t": "God of War III",
+"y": "2010",
+"n": 6
+},
+{
+"t": "Heavy Rain",
+"y": "2010",
+"n": 12
+},
+{
+"t": "Limbo",
+"y": "2010",
+"n": 17
+},
+{
+"t": "Mass Effect 2",
+"y": "2010",
+"n": 50
+},
+{
+"t": "Red Dead Redemption",
+"y": "2010",
+"n": 40
+},
+{
+"t": "Rock Band 3",
+"y": "2010",
+"n": 9
+},
+{
+"t": "StarCraft II: Wings of Liberty",
+"y": "2010",
+"n": 15
+},
+{
+"t": "Super Mario Galaxy 2",
+"y": "2010",
+"n": 20
+},
+{
+"t": "Super Meat Boy",
+"y": "2010",
+"n": 15
+},
+{
+"t": "Xenoblade Chronicles",
+"y": "2010",
+"n": 10
+},
+{
+"t": "Batman: Arkham City",
+"y": "2011",
+"n": 31
+},
+{
+"t": "Dark Souls",
+"y": "2011",
+"n": 34
+},
+{
+"t": "The Elder Scrolls V: Skyrim",
+"y": "2011",
+"n": 41
+},
+{
+"t": "Minecraft",
+"y": "2011",
+"n": 46
+},
+{
+"t": "Portal 2",
+"y": "2011",
+"n": 37
+},
+{
+"t": "Borderlands 2",
+"y": "2012",
+"n": 8
+},
+{
+"t": "Dishonored",
+"y": "2012",
+"n": 14
+},
+{
+"t": "Far Cry 3",
+"y": "2012",
+"n": 9
+},
+{
+"t": "Fire Emblem Awakening",
+"y": "2012",
+"n": 9
+},
+{
+"t": "Hotline Miami",
+"y": "2012",
+"n": 14
+},
+{
+"t": "Journey",
+"y": "2012",
+"n": 33
+},
+{
+"t": "Mass Effect 3",
+"y": "2012",
+"n": 8
+},
+{
+"t": "The Walking Dead",
+"y": "2012",
+"n": 20
+},
+{
+"t": "XCOM: Enemy Unknown",
+"y": "2012",
+"n": 10
+},
+{
+"t": "Assassin's Creed IV: Black Flag",
+"y": "2013",
+"n": 10
+},
+{
+"t": "BioShock Infinite",
+"y": "2013",
+"n": 10
+},
+{
+"t": "Dota 2",
+"y": "2013",
+"n": 11
+},
+{
+"t": "Final Fantasy XIV: A Realm Reborn",
+"y": "2013",
+"n": 7
+},
+{
+"t": "Grand Theft Auto V",
+"y": "2013",
+"n": 41
+},
+{
+"t": "The Last of Us",
+"y": "2013",
+"n": 45
+},
+{
+"t": "Papers, Please",
+"y": "2013",
+"n": 8
+},
+{
+"t": "Alien: Isolation",
+"y": "2014",
+"n": 9
+},
+{
+"t": "Destiny",
+"y": "2014",
+"n": 9
+},
+{
+"t": "Hearthstone",
+"y": "2014",
+"n": 8
+},
+{
+"t": "Mario Kart 8",
+"y": "2014",
+"n": 15
+},
+{
+"t": "Shovel Knight",
+"y": "2014",
+"n": 8
+},
+{
+"t": "Bloodborne",
+"y": "2015",
+"n": 29
+},
+{
+"t": "Life Is Strange",
+"y": "2015",
+"n": 6
+},
+{
+"t": "Metal Gear Solid V: The Phantom Pain",
+"y": "2015",
+"n": 8
+},
+{
+"t": "Rocket League",
+"y": "2015",
+"n": 10
+},
+{
+"t": "Undertale",
+"y": "2015",
+"n": 14
+},
+{
+"t": "The Witcher 3: Wild Hunt",
+"y": "2015",
+"n": 40
+},
+{
+"t": "Dishonored 2",
+"y": "2016",
+"n": 9
+},
+{
+"t": "Inside",
+"y": "2016",
+"n": 15
+},
+{
+"t": "Overwatch",
+"y": "2016",
+"n": 15
+},
+{
+"t": "Persona 5",
+"y": "2016",
+"n": 15
+},
+{
+"t": "Stardew Valley",
+"y": "2016",
+"n": 16
+},
+{
+"t": "Titanfall 2",
+"y": "2016",
+"n": 7
+},
+{
+"t": "Uncharted 4: A Thief's End",
+"y": "2016",
+"n": 11
+},
+{
+"t": "The Witness",
+"y": "2016",
+"n": 10
+},
+{
+"t": "Divinity: Original Sin II",
+"y": "2017",
+"n": 7
+},
+{
+"t": "Fortnite",
+"y": "2017",
+"n": 15
+},
+{
+"t": "Hollow Knight",
+"y": "2017",
+"n": 10
+},
+{
+"t": "Nier: Automata",
+"y": "2017",
+"n": 8
+},
+{
+"t": "The Legend of Zelda: Breath of the Wild",
+"y": "2017",
+"n": 35
+},
+{
+"t": "Super Mario Odyssey",
+"y": "2017",
+"n": 16
+},
+{
+"t": "Celeste",
+"y": "2018",
+"n": 8
+},
+{
+"t": "God of War",
+"y": "2018",
+"n": 17
+},
+{
+"t": "Red Dead Redemption 2",
+"y": "2018",
+"n": 23
+},
+{
+"t": "Return of the Obra Dinn",
+"y": "2018",
+"n": 7
+},
+{
+"t": "Super Smash Bros. Ultimate",
+"y": "2018",
+"n": 10
+},
+{
+"t": "Disco Elysium",
+"y": "2019",
+"n": 12
+},
+{
+"t": "Outer Wilds",
+"y": "2019",
+"n": 8
+},
+{
+"t": "Animal Crossing: New Horizons",
+"y": "2020",
+"n": 9
+},
+{
+"t": "Hades",
+"y": "2020",
+"n": 14
+},
+{
+"t": "Elden Ring",
+"y": "2022",
+"n": 18
+},
+{
+"t": "Baldur's Gate 3",
+"y": "2023",
+"n": 108
+}
+],
+"game_mc": [
+{
+"t": "The Legend of Zelda: Ocarina of Time",
+"y": "1998"
+},
+{
+"t": "Grand Theft Auto VI",
+"y": ""
+},
+{
+"t": "SoulCalibur",
+"y": ""
+},
+{
+"t": "Super Mario Galaxy 2",
+"y": ""
+},
+{
+"t": "Grand Theft Auto IV",
+"y": ""
+},
+{
+"t": "Super Mario Galaxy",
+"y": ""
+},
+{
+"t": "Grand Theft Auto V",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Breath of the Wild",
+"y": ""
+},
+{
+"t": "Tony Hawk's Pro Skater 3",
+"y": ""
+},
+{
+"t": "Perfect Dark",
+"y": "2000"
+},
+{
+"t": "Red Dead Redemption 2",
+"y": ""
+},
+{
+"t": "Metroid Prime",
+"y": ""
+},
+{
+"t": "Grand Theft Auto III",
+"y": ""
+},
+{
+"t": "Super Mario Odyssey",
+"y": ""
+},
+{
+"t": "Halo: Combat Evolved",
+"y": ""
+},
+{
+"t": "NFL 2K1",
+"y": ""
+},
+{
+"t": "Half-Life 2",
+"y": ""
+},
+{
+"t": "BioShock",
+"y": "2007"
+},
+{
+"t": "GoldenEye 007",
+"y": ""
+},
+{
+"t": "Uncharted 2: Among Thieves",
+"y": ""
+},
+{
+"t": "Resident Evil 4",
+"y": "2005"
+},
+{
+"t": "Baldur's Gate 3",
+"y": ""
+},
+{
+"t": "The Orange Box",
+"y": ""
+},
+{
+"t": "Tekken 3",
+"y": ""
+},
+{
+"t": "Mass Effect 2",
+"y": ""
+},
+{
+"t": "The House in Fata Morgana - Dreams of the Revenants Edition -",
+"y": ""
+},
+{
+"t": "Elden Ring",
+"y": ""
+},
+{
+"t": "The Elder Scrolls V: Skyrim",
+"y": ""
+},
+{
+"t": "Half-Life",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Tears of the Kingdom",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: The Wind Waker",
+"y": ""
+},
+{
+"t": "Gran Turismo",
+"y": ""
+},
+{
+"t": "Metal Gear Solid 2: Sons of Liberty",
+"y": ""
+},
+{
+"t": "Grand Theft Auto Double Pack",
+"y": ""
+},
+{
+"t": "Portal: Companion Collection",
+"y": ""
+},
+{
+"t": "Baldur's Gate II: Shadows of Amn",
+"y": ""
+},
+{
+"t": "Grand Theft Auto: San Andreas",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Tears of the Kingdom - Nintendo Switch 2 Edition",
+"y": ""
+},
+{
+"t": "Grand Theft Auto: Vice City",
+"y": ""
+},
+{
+"t": "LittleBigPlanet",
+"y": ""
+},
+{
+"t": "The Legend of Zelda Collector's Edition",
+"y": ""
+},
+{
+"t": "Halo 2",
+"y": ""
+},
+{
+"t": "Gran Turismo 3: A-Spec",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Majora's Mask",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: A Link to the Past / Four Swords",
+"y": ""
+},
+{
+"t": "The Last of Us",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Twilight Princess",
+"y": ""
+},
+{
+"t": "Madden NFL 2003",
+"y": ""
+},
+{
+"t": "Hades II",
+"y": ""
+},
+{
+"t": "Persona 5 Royal",
+"y": ""
+},
+{
+"t": "The Last of Us Remastered",
+"y": ""
+},
+{
+"t": "Red Dead Redemption",
+"y": ""
+},
+{
+"t": "Portal 2",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Breath of the Wild - Nintendo Switch 2 Edition",
+"y": ""
+},
+{
+"t": "Astro Bot",
+"y": ""
+},
+{
+"t": "Final Fantasy IX",
+"y": ""
+},
+{
+"t": "God of War",
+"y": ""
+},
+{
+"t": "Elden Ring: Shadow of the Erdtree",
+"y": ""
+},
+{
+"t": "Tony Hawk's Pro Skater 4",
+"y": ""
+},
+{
+"t": "Devil May Cry",
+"y": ""
+},
+{
+"t": "Madden NFL 2002",
+"y": ""
+},
+{
+"t": "Batman: Arkham City",
+"y": ""
+},
+{
+"t": "Metroid Prime Remastered",
+"y": ""
+},
+{
+"t": "The Legend of Zelda: Ocarina of Time 3D",
+"y": ""
+},
+{
+"t": "Chrono Cross",
+"y": ""
+},
+{
+"t": "Madden NFL 2004",
+"y": ""
+},
+{
+"t": "Gears of War",
+"y": ""
+},
+{
+"t": "The Elder Scrolls IV: Oblivion",
+"y": ""
+},
+{
+"t": "Sid Meier's Civilization II",
+"y": ""
+},
+{
+"t": "Quake",
+"y": ""
+},
+{
+"t": "Metaphor: ReFantazio",
+"y": ""
+},
+{
+"t": "Call of Duty 4: Modern Warfare",
+"y": ""
+},
+{
+"t": "BioShock Infinite",
+"y": ""
+},
+{
+"t": "Halo 3",
+"y": ""
+},
+{
+"t": "Ninja Gaiden Black",
+"y": ""
+},
+{
+"t": "Metal Gear Solid",
+"y": ""
+},
+{
+"t": "Grim Fandango",
+"y": ""
+},
+{
+"t": "Jet Set Radio",
+"y": "2000"
+},
+{
+"t": "Super Mario Advance 4: Super Mario Bros. 3",
+"y": ""
+},
+{
+"t": "Tom Clancy's Splinter Cell: Chaos Theory",
+"y": ""
+},
+{
+"t": "God of War: Ragnarok",
+"y": ""
+},
+{
+"t": "Resident Evil Code: Veronica",
+"y": ""
+},
+{
+"t": "Burnout 3: Takedown",
+"y": ""
+},
+{
+"t": "Diablo",
+"y": ""
+},
+{
+"t": "Metal Gear Solid 3: Subsistence",
+"y": ""
+},
+{
+"t": "Call of Duty: Modern Warfare 2",
+"y": ""
+},
+{
+"t": "Metal Gear Solid 4: Guns of the Patriots",
+"y": ""
+},
+{
+"t": "Star Wars: Knights of the Old Republic",
+"y": ""
+},
+{
+"t": "Sid Meier's Civilization IV",
+"y": ""
+},
+{
+"t": "Super Mario 64",
+"y": ""
+},
+{
+"t": "Virtua Fighter 4",
+"y": ""
+},
+{
+"t": "Super Smash Bros. Brawl",
+"y": ""
+},
+{
+"t": "Company of Heroes",
+"y": ""
+},
+{
+"t": "Gran Turismo 2",
+"y": ""
+},
+{
+"t": "The Last of Us Part II",
+"y": ""
+},
+{
+"t": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
+"y": ""
+},
+{
+"t": "Grand Theft Auto: Chinatown Wars",
+"y": ""
+},
+{
+"t": "Pac-Man Championship Edition DX",
+"y": ""
+},
+{
+"t": "Half-Life: Alyx",
+"y": ""
+},
+{
+"t": "Divinity: Original Sin II",
+"y": ""
+}
+],
+"book_wiki": [
+{
+"t": "Absalom, Absalom!",
+"a": "William Faulkner",
+"y": "1936",
+"n": 4
+},
+{
+"t": "The Adventures of Augie March",
+"a": "Saul Bellow",
+"y": "1953",
+"n": 3
+},
+{
+"t": "The Adventures of Huckleberry Finn",
+"a": "Mark Twain",
+"y": "1885",
+"n": 5
+},
+{
+"t": "All The King's Men",
+"a": "Robert Penn Warren",
+"y": "1946",
+"n": 3
+},
+{
+"t": "Animal Farm",
+"a": "George Orwell",
+"y": "1945",
+"n": 6
+},
+{
+"t": "Appointment in Samarra",
+"a": "John O'Hara",
+"y": "1934",
+"n": 3
+},
+{
+"t": "Atonement",
+"a": "Ian McEwan",
+"y": "2001",
+"n": 3
+},
+{
+"t": "Beloved",
+"a": "Toni Morrison",
+"y": "1987",
+"n": 6
+},
+{
+"t": "A Bend in the River",
+"a": "V. S. Naipaul",
+"y": "1979",
+"n": 3
+},
+{
+"t": "The Big Sleep",
+"a": "Raymond Chandler",
+"y": "1939",
+"n": 4
+},
+{
+"t": "Bleak House",
+"a": "Charles Dickens",
+"y": "1852",
+"n": 3
+},
+{
+"t": "Blood Meridian",
+"a": "Cormac McCarthy",
+"y": "1985",
+"n": 3
+},
+{
+"t": "Brave New World",
+"a": "Aldous Huxley",
+"y": "1932",
+"n": 5
+},
+{
+"t": "Catch-22",
+"a": "Joseph Heller",
+"y": "1961",
+"n": 6
+},
+{
+"t": "The Catcher in the Rye",
+"a": "J. D. Salinger",
+"y": "1951",
+"n": 9
+},
+{
+"t": "A Clockwork Orange",
+"a": "Anthony Burgess",
+"y": "1963",
+"n": 3
+},
+{
+"t": "A Dance to the Music of Time",
+"a": "Anthony Powell",
+"y": "1951",
+"n": 3
+},
+{
+"t": "David Copperfield",
+"a": "Charles Dickens",
+"y": "1849",
+"n": 4
+},
+{
+"t": "The Day of the Locust",
+"a": "Nathanael West",
+"y": "1939",
+"n": 3
+},
+{
+"t": "Deliverance",
+"a": "James Dickey",
+"y": "1970",
+"n": 3
+},
+{
+"t": "East of Eden",
+"a": "John Steinbeck",
+"y": "1952",
+"n": 3
+},
+{
+"t": "Emma",
+"a": "Jane Austen",
+"y": "1816",
+"n": 4
+},
+{
+"t": "The Golden Notebook",
+"a": "Doris Lessing",
+"y": "1962",
+"n": 4
+},
+{
+"t": "The Good Soldier",
+"a": "Ford Madox Ford",
+"y": "1915",
+"n": 3
+},
+{
+"t": "Go Tell It on the Mountain",
+"a": "James Baldwin",
+"y": "1953",
+"n": 3
+},
+{
+"t": "The Grapes of Wrath",
+"a": "John Steinbeck",
+"y": "1939",
+"n": 8
+},
+{
+"t": "Gravity's Rainbow",
+"a": "Thomas Pynchon",
+"y": "1973",
+"n": 4
+},
+{
+"t": "Great Expectations",
+"a": "Charles Dickens",
+"y": "1860",
+"n": 4
+},
+{
+"t": "The Great Gatsby",
+"a": "F. Scott Fitzgerald",
+"y": "1925",
+"n": 10
+},
+{
+"t": "Heart of Darkness",
+"a": "Joseph Conrad",
+"y": "1899",
+"n": 5
+},
+{
+"t": "Infinite Jest",
+"a": "David Foster Wallace",
+"y": "1996",
+"n": 4
+},
+{
+"t": "Jane Eyre",
+"a": "Charlotte Brontë",
+"y": "1847",
+"n": 4
+},
+{
+"t": "The Life and Opinions of Tristram Shandy, Gentleman",
+"a": "Laurence Sterne",
+"y": "1759",
+"n": 3
+},
+{
+"t": "Light in August",
+"a": "William Faulkner",
+"y": "1932",
+"n": 3
+},
+{
+"t": "Lolita",
+"a": "Vladimir Nabokov",
+"y": "1955",
+"n": 12
+},
+{
+"t": "Lord of the Flies",
+"a": "William Golding",
+"y": "1954",
+"n": 4
+},
+{
+"t": "The Lord of the Rings",
+"a": "J. R. R. Tolkien",
+"y": "1954",
+"n": 6
+},
+{
+"t": "The Maltese Falcon",
+"a": "Dashiell Hammett",
+"y": "1930",
+"n": 3
+},
+{
+"t": "Moby-Dick",
+"a": "Herman Melville",
+"y": "1851",
+"n": 5
+},
+{
+"t": "The Moviegoer",
+"a": "Walker Percy",
+"y": "1961",
+"n": 3
+},
+{
+"t": "Lucky Jim",
+"a": "Kingsley Amis",
+"y": "1954",
+"n": 3
+},
+{
+"t": "Middlemarch",
+"a": "George Eliot",
+"y": "1871",
+"n": 6
+},
+{
+"t": "Midnight's Children",
+"a": "Salman Rushdie",
+"y": "1981",
+"n": 6
+},
+{
+"t": "Mrs. Dalloway",
+"a": "Virginia Woolf",
+"y": "1925",
+"n": 6
+},
+{
+"t": "Native Son",
+"a": "Richard Wright",
+"y": "1940",
+"n": 3
+},
+{
+"t": "Nineteen Eighty-Four",
+"a": "George Orwell",
+"y": "1949",
+"n": 8
+},
+{
+"t": "Of Human Bondage",
+"a": "W. Somerset Maugham",
+"y": "1915",
+"n": 3
+},
+{
+"t": "Of Mice and Men",
+"a": "John Steinbeck",
+"y": "1937",
+"n": 3
+},
+{
+"t": "On The Road",
+"a": "Jack Kerouac",
+"y": "1957",
+"n": 5
+},
+{
+"t": "A Passage to India",
+"a": "E. M. Forster",
+"y": "1924",
+"n": 4
+},
+{
+"t": "Persuasion",
+"a": "Jane Austen",
+"y": "1818",
+"n": 3
+},
+{
+"t": "Portnoy's Complaint",
+"a": "Philip Roth",
+"y": "1969",
+"n": 3
+},
+{
+"t": "Pride and Prejudice",
+"a": "Jane Austen",
+"y": "1813",
+"n": 6
+},
+{
+"t": "The Prime of Miss Jean Brodie",
+"a": "Muriel Spark",
+"y": "1961",
+"n": 3
+},
+{
+"t": "Rebecca",
+"a": "Daphne du Maurier",
+"y": "1938",
+"n": 4
+},
+{
+"t": "The Red Badge of Courage",
+"a": "Stephen Crane",
+"y": "1895",
+"n": 3
+},
+{
+"t": "Scoop",
+"a": "Evelyn Waugh",
+"y": "1938",
+"n": 3
+},
+{
+"t": "Sophie's Choice",
+"a": "William Styron",
+"y": "1979",
+"n": 3
+},
+{
+"t": "The Sound and the Fury",
+"a": "William Faulkner",
+"y": "1929",
+"n": 6
+},
+{
+"t": "The Sun Also Rises",
+"a": "Ernest Hemingway",
+"y": "1926",
+"n": 3
+},
+{
+"t": "To Kill a Mockingbird",
+"a": "Harper Lee",
+"y": "1960",
+"n": 6
+},
+{
+"t": "To the Lighthouse",
+"a": "Virginia Woolf",
+"y": "1927",
+"n": 7
+},
+{
+"t": "Tropic of Cancer",
+"a": "Henry Miller",
+"y": "1934",
+"n": 3
+},
+{
+"t": "Ulysses",
+"a": "James Joyce",
+"y": "1922",
+"n": 10
+},
+{
+"t": "Under the Net",
+"a": "Iris Murdoch",
+"y": "1954",
+"n": 3
+},
+{
+"t": "Under the Volcano",
+"a": "Malcolm Lowry",
+"y": "1947",
+"n": 4
+},
+{
+"t": "Wide Sargasso Sea",
+"a": "Jean Rhys",
+"y": "1966",
+"n": 3
+},
+{
+"t": "Wuthering Heights",
+"a": "Emily Brontë",
+"y": "1847",
+"n": 5
+}
+],
+"book_bigread": [
+{
+"t": "The Lord of the Rings",
+"a": "J. R. R. Tolkien"
+},
+{
+"t": "Pride and Prejudice",
+"a": "Jane Austen"
+},
+{
+"t": "His Dark Materials",
+"a": "Philip Pullman"
+},
+{
+"t": "The Hitchhiker's Guide to the Galaxy",
+"a": "Douglas Adams"
+},
+{
+"t": "Harry Potter and the Goblet of Fire",
+"a": "J. K. Rowling"
+},
+{
+"t": "To Kill a Mockingbird",
+"a": "Harper Lee"
+},
+{
+"t": "Winnie-the-Pooh",
+"a": "A. A. Milne"
+},
+{
+"t": "Nineteen Eighty-Four",
+"a": "George Orwell"
+},
+{
+"t": "The Lion, the Witch and the Wardrobe",
+"a": "C. S. Lewis"
+},
+{
+"t": "Jane Eyre",
+"a": "Charlotte Brontë"
+},
+{
+"t": "Catch-22",
+"a": "Joseph Heller"
+},
+{
+"t": "Wuthering Heights",
+"a": "Emily Brontë"
+},
+{
+"t": "Birdsong",
+"a": "Sebastian Faulks"
+},
+{
+"t": "Rebecca",
+"a": "Daphne du Maurier"
+},
+{
+"t": "The Catcher in the Rye",
+"a": "J. D. Salinger"
+},
+{
+"t": "The Wind in the Willows",
+"a": "Kenneth Grahame"
+},
+{
+"t": "Great Expectations",
+"a": "Charles Dickens"
+},
+{
+"t": "Little Women",
+"a": "Louisa May Alcott"
+},
+{
+"t": "Captain Corelli's Mandolin",
+"a": "Louis de Bernières"
+},
+{
+"t": "War and Peace",
+"a": "Leo Tolstoy"
+},
+{
+"t": "Gone with the Wind",
+"a": "Margaret Mitchell"
+},
+{
+"t": "Harry Potter and the Philosopher's Stone",
+"a": "J. K. Rowling"
+},
+{
+"t": "Harry Potter and the Chamber of Secrets",
+"a": "J. K. Rowling"
+},
+{
+"t": "Harry Potter and the Prisoner of Azkaban",
+"a": "J. K. Rowling"
+},
+{
+"t": "The Hobbit",
+"a": "J. R. R. Tolkien"
+},
+{
+"t": "Tess of the d'Urbervilles",
+"a": "Thomas Hardy"
+},
+{
+"t": "Middlemarch",
+"a": "George Eliot"
+},
+{
+"t": "A Prayer for Owen Meany",
+"a": "John Irving"
+},
+{
+"t": "The Grapes of Wrath",
+"a": "John Steinbeck"
+},
+{
+"t": "Alice's Adventures in Wonderland",
+"a": "Lewis Carroll"
+},
+{
+"t": "The Story of Tracy Beaker",
+"a": "Jacqueline Wilson"
+},
+{
+"t": "One Hundred Years of Solitude",
+"a": "Gabriel García Márquez"
+},
+{
+"t": "The Pillars of the Earth",
+"a": "Ken Follett"
+},
+{
+"t": "David Copperfield",
+"a": "Charles Dickens"
+},
+{
+"t": "Charlie and the Chocolate Factory",
+"a": "Roald Dahl"
+},
+{
+"t": "Treasure Island",
+"a": "Robert Louis Stevenson"
+},
+{
+"t": "A Town Like Alice",
+"a": "Nevil Shute"
+},
+{
+"t": "Persuasion",
+"a": "Jane Austen"
+},
+{
+"t": "Dune",
+"a": "Frank Herbert"
+},
+{
+"t": "Emma",
+"a": "Jane Austen"
+},
+{
+"t": "Anne of Green Gables",
+"a": "Lucy Maud Montgomery"
+},
+{
+"t": "Watership Down",
+"a": "Richard Adams"
+},
+{
+"t": "The Great Gatsby",
+"a": "]] by F. Scott Fitzgerald"
+},
+{
+"t": "The Count of Monte Cristo",
+"a": "Alexandre Dumas"
+},
+{
+"t": "Brideshead Revisited",
+"a": "Evelyn Waugh"
+},
+{
+"t": "Animal Farm",
+"a": "George Orwell"
+},
+{
+"t": "A Christmas Carol",
+"a": "Charles Dickens"
+},
+{
+"t": "Far from the Madding Crowd",
+"a": "Thomas Hardy"
+},
+{
+"t": "Goodnight Mister Tom",
+"a": "Michelle Magorian"
+},
+{
+"t": "The Shell Seekers",
+"a": "Rosamunde Pilcher"
+},
+{
+"t": "The Secret Garden",
+"a": "Frances Hodgson Burnett"
+},
+{
+"t": "Of Mice and Men",
+"a": "John Steinbeck"
+},
+{
+"t": "The Stand",
+"a": "Stephen King"
+},
+{
+"t": "Anna Karenina",
+"a": "Leo Tolstoy"
+},
+{
+"t": "A Suitable Boy",
+"a": "Vikram Seth"
+},
+{
+"t": "The BFG",
+"a": "Roald Dahl"
+},
+{
+"t": "Swallows and Amazons",
+"a": "Arthur Ransome"
+},
+{
+"t": "Black Beauty",
+"a": "Anna Sewell"
+},
+{
+"t": "Artemis Fowl",
+"a": "Eoin Colfer"
+},
+{
+"t": "Crime and Punishment",
+"a": "Fyodor Dostoyevsky"
+},
+{
+"t": "Noughts & Crosses",
+"a": "Malorie Blackman"
+},
+{
+"t": "Memoirs of a Geisha",
+"a": "Arthur Golden"
+},
+{
+"t": "A Tale of Two Cities",
+"a": "Charles Dickens"
+},
+{
+"t": "The Thorn Birds",
+"a": "Colleen McCullough"
+},
+{
+"t": "Mort",
+"a": "Terry Pratchett"
+},
+{
+"t": "The Magic Faraway Tree",
+"a": "Enid Blyton"
+},
+{
+"t": "The Magus",
+"a": "John Fowles"
+},
+{
+"t": "Good Omens",
+"a": "Neil Gaiman and Terry Pratchett"
+},
+{
+"t": "Guards! Guards!",
+"a": "Terry Pratchett"
+},
+{
+"t": "Lord of the Flies",
+"a": "William Golding"
+},
+{
+"t": "Perfume",
+"a": "Patrick Süskind"
+},
+{
+"t": "The Ragged-Trousered Philanthropists",
+"a": "Robert Tressell"
+},
+{
+"t": "Night Watch",
+"a": "Terry Pratchett"
+},
+{
+"t": "Matilda",
+"a": "Roald Dahl"
+},
+{
+"t": "Bridget Jones's Diary",
+"a": "Helen Fielding"
+},
+{
+"t": "The Secret History",
+"a": "Donna Tartt"
+},
+{
+"t": "The Woman in White",
+"a": "Wilkie Collins"
+},
+{
+"t": "Ulysses",
+"a": "James Joyce"
+},
+{
+"t": "Bleak House",
+"a": "Charles Dickens"
+},
+{
+"t": "Double Act",
+"a": "Jacqueline Wilson"
+},
+{
+"t": "The Twits",
+"a": "Roald Dahl"
+},
+{
+"t": "I Capture the Castle",
+"a": "Dodie Smith"
+},
+{
+"t": "Holes",
+"a": "Louis Sachar"
+},
+{
+"t": "Gormenghast",
+"a": "Mervyn Peake"
+},
+{
+"t": "The God of Small Things",
+"a": "Arundhati Roy"
+},
+{
+"t": "Vicky Angel",
+"a": "Jacqueline Wilson"
+},
+{
+"t": "Brave New World",
+"a": "Aldous Huxley"
+},
+{
+"t": "Cold Comfort Farm",
+"a": "Stella Gibbons"
+},
+{
+"t": "Magician",
+"a": "Raymond E. Feist"
+},
+{
+"t": "On the Road",
+"a": "Jack Kerouac"
+},
+{
+"t": "The Godfather",
+"a": "Mario Puzo"
+},
+{
+"t": "The Clan of the Cave Bear",
+"a": "Jean M. Auel"
+},
+{
+"t": "The Colour of Magic",
+"a": "Terry Pratchett"
+},
+{
+"t": "The Alchemist",
+"a": "Paulo Coelho"
+},
+{
+"t": "Katherine",
+"a": "Anya Seton"
+},
+{
+"t": "Kane and Abel",
+"a": "Jeffrey Archer"
+},
+{
+"t": "Love in the Time of Cholera",
+"a": "Gabriel García Márquez"
+},
+{
+"t": "Girls in Love",
+"a": "Jacqueline Wilson"
+},
+{
+"t": "The Princess Diaries",
+"a": "Meg Cabot"
+},
+{
+"t": "Midnight's Children",
+"a": "Salman Rushdie"
+}
+],
+"ml_raw": "{{Short description|1998 list of best English-language novels}}{{Infobox award\n| name = Modern Library 100 Best Novels\n| description = 100 best English-language novels of the 20th century\n| presenter = [[Modern Library]] ([[Random House]])\n| country = [[United States]]\n| website = {{URL|https://sites.prh.com/modern-library-top-100}}\n}}\n{{Use mdy dates|date=September 2011}}\n'''Modern Library's 100 Best Novels''' is a 1998 list of the best English-language novels published during the 20th century,{{efn|[[Arthur Koestler]]'s ''[[Darkness at Noon]]'' was originally written in German, but since the original German text was lost at the time this list was published, and German versions, published with the title ''Sonnenfinsternis'' (literally \"[[solar eclipse]]\") were back-translations from English, it was reasonable to consider the English version the canonical contemporary text. The German manuscript was found in 2015, published in German in 2018, and published in English translation in 2019.}} as selected by the American [[Imprint (trade name)|publishing imprint]], [[Modern Library]], from among 400 novels published by [[Random House]], which owns Modern Library.<ref>{{Cite web |last=Woodbury |first=Jessica |date=2017-08-23 |title=Back Away From that 100 Best Novels List |url=https://bookriot.com/100-best-novels-list/ |access-date=2024-03-20 |website=Book Riot |language=en-US| publisher=Riot New Media Group}}</ref> The purpose of the list was to \"bring the Modern Library to public attention\" and stimulate sales of its books.<ref name=\"Lewis\">{{Cite web |last=Lewis |first=Paul |date=20 July 1998 |title='Ulysses' at Top As Panel Picks 100 Best Novels |url=https://www.nytimes.com/1998/07/20/books/ulysses-at-top-as-panel-picks-100-best-novels.html?mcubz=1 |url-status=live |archive-url=https://web.archive.org/web/20220121165647/https://www.nytimes.com/1998/07/20/books/ulysses-at-top-as-panel-picks-100-best-novels.html?mcubz=1 |archive-date=21 January 2022 |access-date= |website=New York Times}}</ref> A separate [[Modern Library 100 Best Nonfiction]] list of the 100 best non-fiction books of the 20th century was created the same year.<ref>{{Cite web |title=Modern Library Top 100 - Penguin Random House |url=https://sites.prh.com/modern-library-top-100 |access-date=2026-01-20 |website=sites.prh.com |language=en}}</ref>\n\n==Editors' list==\nDuring early 1998, the Modern Library polled its editorial board to find their opinions of the best 100 novels. The board of review consisted of [[Daniel J. Boorstin]], [[A. S. Byatt]], [[Christopher Cerf (musician and television producer)|Christopher Cerf]], [[Shelby Foote]], [[Vartan Gregorian]], [[Edmund Morris (writer)|Edmund Morris]], [[John Richardson (art historian)|John Richardson]], [[Arthur Schlesinger Jr.]], [[William Styron]] and [[Gore Vidal]].  All but Gregorian were published by Random House or an affiliate.<ref name = Lewis/>\n\n''[[Ulysses (novel)|Ulysses]]'' by [[James Joyce]] topped the list, followed by [[F",
+"lemonde_raw": "{{Short description|none}}\n{{Italic title|string=Le Monde}}\nThe '''100 Books of the Century''' ({{langx|fr|Les cent livres du siècle}}) is a list of the hundred most memorable books of the 20th century, regardless of language, according to a poll performed during the spring of 1999 by the French retailer [[Fnac]] and the Paris newspaper ''[[Le Monde]]''.\n==Overview==\nStarting from a preliminary list of 200 titles created by bookshops and journalists, 17,000 French participants responded to the question \"Which books have stuck in your mind?\" (''Quels livres sont restés dans votre mémoire?'') As ''Le Monde'' journalist [[Josyane Savigneau]] aptly clarified in her article, the list is not meant to encompass the 100 most distinguished French literary works of the 20th century, but rather to reflect the emotional connections of the French populace.<ref>{{cite news|url=http://www.lemonde.fr/cgi-bin/ACHATS/acheter.cgi?offre=ARCHIVES&type_item=ART_ARCH_30J&objet_id=46796 |archive-url=https://archive.today/20120527083227/http://www.lemonde.fr/cgi-bin/ACHATS/acheter.cgi?offre=ARCHIVES&type_item=ART_ARCH_30J&objet_id=46796 |url-status=dead |archive-date=27 May 2012 |title=Écrivains et choix sentimentaux |trans-title=Authors and sentimental choices |first=Josyane |last=Savigneau |author-link=Josyane Savigneau |newspaper=Le Monde |language=French |date=15 October 1999 }}</ref>\n\nThe list includes both classic novels and [[genre fiction]] (Tolkien, Agatha Christie, A. C. Doyle), as well as poetry, drama and nonfiction literature (Freud's essays and the diary of Anne Frank). There are also comic books on the list, one volume from each of these five [[Bande dessinée|Francophone or Italian]] series: ''[[Asterix the Gaul|Asterix]]'', ''[[The Adventures of Tintin|Tintin]]'', ''[[Blake and Mortimer]]'', ''[[Gaston (comics)|Gaston]]'' and ''[[Corto Maltese]]''. \n\nThe large number of [[French novels]] on the list is due to the demographics of the surveyed group.{{citation needed|date=January 2022}} Likewise, comparable lists by English-language entities—such as the two lists of [[Modern Library's 100 Best Novels]] published in 1998, one by the Board of the Modern Library and the other by readers who responded—disproportionately favor British and American authors. Only English-language works were eligible for the two Modern Library lists.\n\n==List==\n{| class=\"wikitable sortable\" style=\"font-size:1.00em; line-height:1.5em;\"\n!scope=col |No.\n!scope=col |Title\n!scope=col |Author\n!scope=col |Year\n!scope=col |Language\n|----------------------------------\n|align=\"right\" | 1\n|''[[The Stranger (Camus novel)|The Stranger]]''<br />''The Outsider''\n|[[Albert Camus]]\n|[[1942 in literature|1942]]\n|French\n|----------------------------------\n|align=\"right\" | 2\n|''[[In Search of Lost Time]]''<br />''Remembrance of Things Past''\n|[[Marcel Proust]]\n|[[1913 in literature|1913]]–[[1927 in literature|27]]\n|French\n|----------------------------------\n|align=\"right\" | 3\n|''[[The Trial]]''\n|[[Fran",
+"film_afi": [
+{
+"t": "Citizen Kane",
+"y": "1941"
+},
+{
+"t": "The Godfather",
+"y": "1972"
+},
+{
+"t": "Casablanca",
+"y": "1942"
+},
+{
+"t": "Raging Bull",
+"y": "1980"
+},
+{
+"t": "Singin' in the Rain",
+"y": "1952"
+},
+{
+"t": "Gone with the Wind",
+"y": "1939"
+},
+{
+"t": "Lawrence of Arabia",
+"y": "1962"
+},
+{
+"t": "Schindler's List",
+"y": "1993"
+},
+{
+"t": "Vertigo",
+"y": "1958"
+},
+{
+"t": "The Wizard of Oz",
+"y": "1939"
+},
+{
+"t": "City Lights",
+"y": "1931"
+},
+{
+"t": "The Searchers",
+"y": "1956"
+},
+{
+"t": "Star Wars",
+"y": "1977"
+},
+{
+"t": "Psycho",
+"y": "1960"
+},
+{
+"t": "2001: A Space Odyssey",
+"y": "1968"
+},
+{
+"t": "Sunset Boulevard",
+"y": "1950"
+},
+{
+"t": "The Graduate",
+"y": "1967"
+},
+{
+"t": "The General",
+"y": "1926"
+},
+{
+"t": "On the Waterfront",
+"y": "1954"
+},
+{
+"t": "It's a Wonderful Life",
+"y": "1946"
+},
+{
+"t": "Chinatown",
+"y": "1974"
+},
+{
+"t": "Some Like It Hot",
+"y": "1959"
+},
+{
+"t": "The Grapes of Wrath",
+"y": "1940"
+},
+{
+"t": "E.T. the Extra-Terrestrial",
+"y": "1982"
+},
+{
+"t": "To Kill a Mockingbird",
+"y": "1962"
+},
+{
+"t": "Mr. Smith Goes to Washington",
+"y": "1939"
+},
+{
+"t": "High Noon",
+"y": "1952"
+},
+{
+"t": "All About Eve",
+"y": "1950"
+},
+{
+"t": "Double Indemnity",
+"y": "1944"
+},
+{
+"t": "Apocalypse Now",
+"y": "1979"
+},
+{
+"t": "The Maltese Falcon",
+"y": "1941"
+},
+{
+"t": "The Godfather Part II",
+"y": "1974"
+},
+{
+"t": "One Flew Over the Cuckoo's Nest",
+"y": "1975"
+},
+{
+"t": "Snow White and the Seven Dwarfs",
+"y": "1937"
+},
+{
+"t": "Annie Hall",
+"y": "1977"
+},
+{
+"t": "The Bridge on the River Kwai",
+"y": "1957"
+},
+{
+"t": "The Best Years of Our Lives",
+"y": "1946"
+},
+{
+"t": "The Treasure of the Sierra Madre",
+"y": "1948"
+},
+{
+"t": "Dr. Strangelove",
+"y": "1964"
+},
+{
+"t": "The Sound of Music",
+"y": "1965"
+},
+{
+"t": "King Kong",
+"y": "1933"
+},
+{
+"t": "Bonnie and Clyde",
+"y": "1967"
+},
+{
+"t": "Midnight Cowboy",
+"y": "1969"
+},
+{
+"t": "The Philadelphia Story",
+"y": "1940"
+},
+{
+"t": "Shane",
+"y": "1953"
+},
+{
+"t": "It Happened One Night",
+"y": "1934"
+},
+{
+"t": "A Streetcar Named Desire",
+"y": "1951"
+},
+{
+"t": "Rear Window",
+"y": "1954"
+},
+{
+"t": "Intolerance",
+"y": "1916"
+},
+{
+"t": "style=\"white-space: nowrap;\"|The Lord of the Rings: The Fellowship of the Ring",
+"y": "2001"
+},
+{
+"t": "West Side Story",
+"y": "1961"
+},
+{
+"t": "Taxi Driver",
+"y": "1976"
+},
+{
+"t": "The Deer Hunter",
+"y": "1978"
+},
+{
+"t": "M*A*S*H",
+"y": "1970"
+},
+{
+"t": "North by Northwest",
+"y": "1959"
+},
+{
+"t": "Jaws",
+"y": "1975"
+},
+{
+"t": "Rocky",
+"y": "1976"
+},
+{
+"t": "The Gold Rush",
+"y": "1925"
+},
+{
+"t": "Nashville",
+"y": "1975"
+},
+{
+"t": "Duck Soup",
+"y": "1933"
+},
+{
+"t": "Sullivan's Travels",
+"y": "1941"
+},
+{
+"t": "American Graffiti",
+"y": "1973"
+},
+{
+"t": "Cabaret",
+"y": "1972"
+},
+{
+"t": "Network",
+"y": "1976"
+},
+{
+"t": "The African Queen",
+"y": "1951"
+},
+{
+"t": "Raiders of the Lost Ark",
+"y": "1981"
+},
+{
+"t": "Who's Afraid of Virginia Woolf?",
+"y": "1966"
+},
+{
+"t": "Unforgiven",
+"y": "1992"
+},
+{
+"t": "Tootsie",
+"y": "1982"
+},
+{
+"t": "A Clockwork Orange",
+"y": "1971"
+},
+{
+"t": "Saving Private Ryan",
+"y": "1998"
+},
+{
+"t": "The Shawshank Redemption",
+"y": "1994"
+},
+{
+"t": "Butch Cassidy and the Sundance Kid",
+"y": "1969"
+},
+{
+"t": "The Silence of the Lambs",
+"y": "1991"
+},
+{
+"t": "In the Heat of the Night",
+"y": "1967"
+},
+{
+"t": "Forrest Gump",
+"y": "1994"
+},
+{
+"t": "All the President's Men",
+"y": "1976"
+},
+{
+"t": "Modern Times",
+"y": "1936"
+},
+{
+"t": "The Wild Bunch",
+"y": "1969"
+},
+{
+"t": "The Apartment",
+"y": "1960"
+},
+{
+"t": "Spartacus",
+"y": "1960"
+},
+{
+"t": "Sunrise: A Song of Two Humans",
+"y": "1927"
+},
+{
+"t": "Titanic",
+"y": "1997"
+},
+{
+"t": "Easy Rider",
+"y": "1969"
+},
+{
+"t": "A Night at the Opera",
+"y": "1935"
+},
+{
+"t": "Platoon",
+"y": "1986"
+},
+{
+"t": "12 Angry Men",
+"y": "1957"
+},
+{
+"t": "Bringing Up Baby",
+"y": "1938"
+},
+{
+"t": "The Sixth Sense",
+"y": "1999"
+},
+{
+"t": "Swing Time",
+"y": "1936"
+},
+{
+"t": "Sophie's Choice",
+"y": "1982"
+},
+{
+"t": "Goodfellas",
+"y": "1990"
+},
+{
+"t": "The French Connection",
+"y": "1971"
+},
+{
+"t": "Pulp Fiction",
+"y": "1994"
+},
+{
+"t": "The Last Picture Show",
+"y": "1971"
+},
+{
+"t": "Do the Right Thing",
+"y": "1989"
+},
+{
+"t": "Blade Runner",
+"y": "1982"
+},
+{
+"t": "Yankee Doodle Dandy",
+"y": "1942"
+},
+{
+"t": "Toy Story",
+"y": "1995"
+},
+{
+"t": "Ben-Hur",
+"y": "1959"
+}
+],
+"film_ss": [
+[
+{
+"r": 1,
+"t": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles",
+"y": "1975"
+},
+{
+"r": 2,
+"t": "Vertigo",
+"y": "1958"
+},
+{
+"r": 3,
+"t": "Citizen Kane",
+"y": "1941"
+},
+{
+"r": 4,
+"t": "Tokyo Story",
+"y": "1953"
+},
+{
+"r": 5,
+"t": "In the Mood for Love",
+"y": "2000"
+},
+{
+"r": 6,
+"t": "2001: A Space Odyssey",
+"y": "1968"
+},
+{
+"r": 7,
+"t": "Beau Travail",
+"y": "1998"
+},
+{
+"r": 8,
+"t": "Mulholland Drive",
+"y": "2001"
+},
+{
+"r": 9,
+"t": "Man with a Movie Camera",
+"y": "1929"
+},
+{
+"r": 10,
+"t": "Singin' in the Rain",
+"y": "1952"
+}
+],
+[
+{
+"r": 1,
+"t": "2001: A Space Odyssey",
+"y": "1968"
+},
+{
+"r": 2,
+"t": "Citizen Kane",
+"y": "1941"
+},
+{
+"r": 3,
+"t": "The Godfather",
+"y": "1972"
+},
+{
+"r": 4,
+"t": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles",
+"y": "1975"
+},
+{
+"r": 4,
+"t": "Tokyo Story",
+"y": "1953"
+},
+{
+"r": 6,
+"t": "Vertigo",
+"y": "1958"
+},
+{
+"r": 6,
+"t": "8½",
+"y": "1963"
+},
+{
+"r": 8,
+"t": "Mirror",
+"y": "1975"
+},
+{
+"r": 9,
+"t": "Close-up",
+"y": "1989"
+},
+{
+"r": 9,
+"t": "In the Mood for Love",
+"y": "2000"
+},
+{
+"r": 9,
+"t": "Persona",
+"y": "1966"
+}
+]
+],
+"film_mc": [
+{
+"t": "Dekalog",
+"y": "1988"
+},
+{
+"t": "Citizen Kane",
+"y": ""
+},
+{
+"t": "Tokyo Story",
+"y": ""
+},
+{
+"t": "Casablanca",
+"y": ""
+},
+{
+"t": "Boyhood",
+"y": ""
+},
+{
+"t": "The Godfather",
+"y": ""
+},
+{
+"t": "Three Colors: Red",
+"y": ""
+},
+{
+"t": "The Conformist",
+"y": ""
+},
+{
+"t": "Lawrence of Arabia",
+"y": ""
+},
+{
+"t": "The Leopard",
+"y": ""
+},
+{
+"t": "Rear Window",
+"y": ""
+},
+{
+"t": "Notorious",
+"y": ""
+},
+{
+"t": "Vertigo",
+"y": ""
+},
+{
+"t": "Fanny and Alexander",
+"y": ""
+},
+{
+"t": "Singin' in the Rain",
+"y": ""
+},
+{
+"t": "Playtime",
+"y": ""
+},
+{
+"t": "Touch of Evil",
+"y": ""
+},
+{
+"t": "Army of Shadows",
+"y": ""
+},
+{
+"t": "City Lights",
+"y": ""
+},
+{
+"t": "Moonlight",
+"y": ""
+},
+{
+"t": "Intolerance",
+"y": ""
+},
+{
+"t": "The Rules of the Game",
+"y": ""
+},
+{
+"t": "Pinocchio",
+"y": ""
+},
+{
+"t": "Seven Samurai",
+"y": ""
+},
+{
+"t": "The Wild Bunch",
+"y": ""
+},
+{
+"t": "Au hasard Balthazar",
+"y": ""
+},
+{
+"t": "The Lady Vanishes",
+"y": ""
+},
+{
+"t": "Pépé le Moko (re-release)",
+"y": ""
+},
+{
+"t": "The Treasure of the Sierra Madre",
+"y": ""
+},
+{
+"t": "Pan's Labyrinth",
+"y": ""
+},
+{
+"t": "Some Like It Hot",
+"y": ""
+},
+{
+"t": "North by Northwest",
+"y": ""
+},
+{
+"t": "Hoop Dreams",
+"y": ""
+},
+{
+"t": "Rashomon",
+"y": ""
+},
+{
+"t": "The Passion of Joan of Arc",
+"y": ""
+},
+{
+"t": "All About Eve",
+"y": ""
+},
+{
+"t": "Metropolis (re-release)",
+"y": ""
+},
+{
+"t": "Jules and Jim",
+"y": ""
+},
+{
+"t": "You Can See Everything",
+"y": ""
+},
+{
+"t": "My Left Foot",
+"y": ""
+},
+{
+"t": "The Night of the Hunter",
+"y": ""
+},
+{
+"t": "Ran",
+"y": ""
+},
+{
+"t": "Gone with the Wind",
+"y": ""
+},
+{
+"t": "The Third Man",
+"y": ""
+},
+{
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": ""
+},
+{
+"t": "Quo Vadis, Aida?",
+"y": ""
+},
+{
+"t": "Psycho",
+"y": ""
+},
+{
+"t": "Rififi (re-release)",
+"y": ""
+},
+{
+"t": "4 Months, 3 Weeks and 2 Days",
+"y": ""
+},
+{
+"t": "Parasite",
+"y": ""
+},
+{
+"t": "Battleship Potemkin",
+"y": ""
+},
+{
+"t": "A Streetcar Named Desire",
+"y": ""
+},
+{
+"t": "The Maltese Falcon",
+"y": ""
+},
+{
+"t": "American Graffiti",
+"y": ""
+},
+{
+"t": "12 Angry Men",
+"y": ""
+},
+{
+"t": "The Shop Around the Corner",
+"y": ""
+},
+{
+"t": "Dumbo",
+"y": ""
+},
+{
+"t": "Roma",
+"y": ""
+},
+{
+"t": "Man with a Movie Camera",
+"y": ""
+},
+{
+"t": "Spirited Away",
+"y": ""
+},
+{
+"t": "Toy Story",
+"y": ""
+},
+{
+"t": "Killer of Sheep",
+"y": ""
+},
+{
+"t": "Summer of Soul (...Or, When the Revolution Could Not Be Televised)",
+"y": ""
+},
+{
+"t": "Breathless",
+"y": ""
+},
+{
+"t": "12 Years a Slave",
+"y": ""
+},
+{
+"t": "Manchester by the Sea",
+"y": ""
+},
+{
+"t": "The Battle of Algiers",
+"y": ""
+},
+{
+"t": "A Hard Day's Night",
+"y": ""
+},
+{
+"t": "Nashville",
+"y": ""
+},
+{
+"t": "Red River",
+"y": ""
+},
+{
+"t": "Rosemary's Baby",
+"y": ""
+},
+{
+"t": "The Philadelphia Story",
+"y": ""
+},
+{
+"t": "Sansho the Bailiff",
+"y": ""
+},
+{
+"t": "Ratatouille",
+"y": ""
+},
+{
+"t": "The Grapes of Wrath",
+"y": ""
+},
+{
+"t": "Snow White and the Seven Dwarfs",
+"y": ""
+},
+{
+"t": "Children of Paradise",
+"y": "1945"
+},
+{
+"t": "Mean Streets",
+"y": ""
+},
+{
+"t": "The Lady Eve",
+"y": ""
+},
+{
+"t": "Gravity",
+"y": ""
+},
+{
+"t": "Fantasia",
+"y": ""
+},
+{
+"t": "Beauty and the Beast",
+"y": ""
+},
+{
+"t": "Small Axe: Lovers Rock",
+"y": ""
+},
+{
+"t": "La Gradiva",
+"y": ""
+},
+{
+"t": "The Bride of Frankenstein",
+"y": ""
+},
+{
+"t": "Don't Look Now",
+"y": ""
+},
+{
+"t": "One Battle After Another",
+"y": ""
+},
+{
+"t": "Hearts of Darkness: A Filmmaker's Apocalypse",
+"y": ""
+},
+{
+"t": "The Social Network",
+"y": ""
+},
+{
+"t": "My Fair Lady",
+"y": ""
+},
+{
+"t": "Portrait of a Lady on Fire",
+"y": ""
+},
+{
+"t": "Kill Bill: The Whole Bloody Affair",
+"y": ""
+},
+{
+"t": "I Am Not Your Negro",
+"y": ""
+},
+{
+"t": "Woodstock",
+"y": ""
+},
+{
+"t": "Possible Love",
+"y": ""
+},
+{
+"t": "Do Not Expect Too Much From the End of the World",
+"y": ""
+},
+{
+"t": "Aftersun",
+"y": ""
+},
+{
+"t": "Rocks",
+"y": ""
+},
+{
+"t": "Amour",
+"y": ""
+},
+{
+"t": "The Hurt Locker",
+"y": ""
+}
+],
+"manga_score": [
+{
+"id": 2,
+"t": "Berserk",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 1706,
+"t": "JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 656,
+"t": "Vagabond",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 13,
+"t": "One Piece",
+"y": "1997",
+"k": "Manga"
+},
+{
+"id": 1,
+"t": "Monster",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 51,
+"t": "Slam Dunk",
+"y": "1990",
+"k": "Manga"
+},
+{
+"id": 642,
+"t": "Vinland Saga",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 25,
+"t": "Fullmetal Alchemist",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 70345,
+"t": "Grand Blue",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 16765,
+"t": "Kingdom",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 44489,
+"t": "Houseki no Kuni",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 133431,
+"t": "Uma Musume Cinderella Gray",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 657,
+"t": "Real",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 34053,
+"t": "Umineko no Naku Koro ni Chiru - Episode 8: Twilight of the Golden Witch",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 1303,
+"t": "Ashita no Joe",
+"y": "1968",
+"k": "Manga"
+},
+{
+"id": 4632,
+"t": "Oyasumi Punpun",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 3,
+"t": "20th Century Boys",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 104,
+"t": "Yotsuba to!",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 90125,
+"t": "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 35243,
+"t": "Haikyuu!!",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 126287,
+"t": "Sousou no Frieren",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 336,
+"t": "GTO",
+"y": "1996",
+"k": "Manga"
+},
+{
+"id": 1224,
+"t": "3-gatsu no Lion",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 56805,
+"t": "Koe no Katachi",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 7375,
+"t": "Kokou no Hito",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 28,
+"t": "Nana",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 21525,
+"t": "Akatsuki no Yona",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 651,
+"t": "Kaze no Tani no Nausicaä",
+"y": "1982",
+"k": "Manga"
+},
+{
+"id": 85781,
+"t": "Dungeon Meshi",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 129621,
+"t": "Medalist",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 26,
+"t": "Hunter x Hunter",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 14483,
+"t": "Uchuu Kyoudai",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 45143,
+"t": "Kono Oto Tomare!",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 100448,
+"t": "Jumyou wo Kaitotte Moratta. Ichinen ni Tsuki, Ichimanen de.",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 132678,
+"t": "Veil",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 7,
+"t": "Hajime no Ippo",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 100035,
+"t": "Tongari Boushi no Atelier",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 72467,
+"t": "Shoujo Shuumatsu Ryokou",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 144267,
+"t": "Kaoru Hana wa Rin to Saku",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 128365,
+"t": "Kimi to Tsuzuru Utakata",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 145,
+"t": "Beck",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 418,
+"t": "Mushishi",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 9982,
+"t": "Usogui",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 23900,
+"t": "Umineko no Naku Koro ni Chiru - Episode 7: Requiem of the Golden Witch",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 91941,
+"t": "Made in Abyss",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 118804,
+"t": "Ikoku Nikki",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 1859,
+"t": "Natsume Yuujinchou",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 102256,
+"t": "Ao Ashi",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 21,
+"t": "Death Note",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 1133,
+"t": "Dorohedoro",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 44347,
+"t": "One Punch-Man",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 107562,
+"t": "Kusuriya no Hitorigoto",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 160303,
+"t": "Koori no Jouheki",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 123006,
+"t": "Bungou Stray Dogs: Beast",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 904,
+"t": "Kozure Ookami",
+"y": "1970",
+"k": "Manga"
+},
+{
+"id": 85968,
+"t": "Golden Kamuy",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 4,
+"t": "Yokohama Kaidashi Kikou",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 44,
+"t": "Gintama",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 81,
+"t": "Aria",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 664,
+"t": "Akira",
+"y": "1982",
+"k": "Manga"
+},
+{
+"id": 88660,
+"t": "Yagate Kimi ni Naru",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 78523,
+"t": "ReLIFE",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 745,
+"t": "Pluto",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 60783,
+"t": "Mob Psycho 100",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 61579,
+"t": "Tobaku Datenroku Kaiji: One Poker-hen",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 145863,
+"t": "Sayonara Eri",
+"y": "2022",
+"k": "Manga"
+},
+{
+"id": 116778,
+"t": "Chainsaw Man",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 756,
+"t": "Banana Fish",
+"y": "1985",
+"k": "Manga"
+},
+{
+"id": 1325,
+"t": "Hi no Tori",
+"y": "1966",
+"k": "Manga"
+},
+{
+"id": 107931,
+"t": "Blue Period",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 698,
+"t": "Shinseiki Evangelion",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 11054,
+"t": "Billy Bat",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 118289,
+"t": "Skip to Loafer",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 180916,
+"t": "Kimi ni Okuru Eien",
+"y": "2024",
+"k": "Manga"
+},
+{
+"id": 114043,
+"t": "Umarekawattemo Mata, Watashi to Kekkon shitekuremasu ka",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 137303,
+"t": "Hirayasumi",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 142310,
+"t": "Amayo no Tsuki",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 13245,
+"t": "Chihayafuru",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 37707,
+"t": "Shigatsu wa Kimi no Uso",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 92559,
+"t": "Diamond no Ace Act II",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 117851,
+"t": "Shimeji Simulation",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 3006,
+"t": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+"y": "1992",
+"k": "Manga"
+},
+{
+"id": 11514,
+"t": "Otoyomegatari",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 214,
+"t": "Kidou Senshi Gundam: The Origin",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 3031,
+"t": "Pandora Hearts",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 5744,
+"t": "Ping Pong",
+"y": "1996",
+"k": "Manga"
+},
+{
+"id": 23390,
+"t": "Shingeki no Kyojin",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 33327,
+"t": "Tokyo Ghoul",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 87844,
+"t": "The Fable",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 610,
+"t": "Skip Beat!",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 8157,
+"t": "Kamisama Hajimemashita",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 21498,
+"t": "Umineko no Naku Koro ni Chiru - Episode 5: End of the Golden Witch",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 11327,
+"t": "One Outs",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 85719,
+"t": "Blue Giant",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 105084,
+"t": "Jibaku Shounen Hanako-kun",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 22,
+"t": "Rurouni Kenshin: Meiji Kenkaku Romantan",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 102,
+"t": "Fruits Basket",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 101396,
+"t": "Sasaki to Miyano",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 1469,
+"t": "Glass no Kamen",
+"y": "1976",
+"k": "Manga"
+},
+{
+"id": 21499,
+"t": "Umineko no Naku Koro ni Chiru - Episode 6: Dawn of the Golden Witch",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 25515,
+"t": "JoJo no Kimyou na Bouken Part 8: JoJolion",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 28393,
+"t": "Sakamichi no Apollon",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 104538,
+"t": "Kimi no Suizou wo Tabetai",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 30,
+"t": "Ouran Koukou Host Club",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 6812,
+"t": "Kyou kara Ore wa!!",
+"y": "1988",
+"k": "Manga"
+},
+{
+"id": 113010,
+"t": "Bakemonogatari",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 38071,
+"t": "Spirit Circle",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 1183,
+"t": "Cross Game",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 3572,
+"t": "Tobaku Mokushiroku Kaiji",
+"y": "1996",
+"k": "Manga"
+},
+{
+"id": 7482,
+"t": "Rainbow: Nisha Rokubou no Shichinin",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 11734,
+"t": "Watashitachi no Shiawase na Jikan",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 18200,
+"t": "Sotsugyousei",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 44307,
+"t": "Kakukaku Shikajika",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 79085,
+"t": "Given",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 88639,
+"t": "Ohayou, Ibarahime",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 110771,
+"t": "Toshokan no Daimajutsushi",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 162964,
+"t": "Mayonaka Heart Tune",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 119279,
+"t": "Hirano to Kagiura",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 121504,
+"t": "Yubisaki to Renren",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 136103,
+"t": "Haruka Tooki Ie",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 3299,
+"t": "Ookami to Koushinryou",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 36413,
+"t": "Hinamatsuri",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 46282,
+"t": "Chikan Otoko",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 87397,
+"t": "Shiori Experience: Jimi na Watashi to Hen na Ojisan",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 93753,
+"t": "Vanitas no Karte",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 100323,
+"t": "Yuukoku no Moriarty",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 42,
+"t": "Dragon Ball",
+"y": "1984",
+"k": "Manga"
+},
+{
+"id": 43,
+"t": "Eyeshield 21",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 7519,
+"t": "Kami nomi zo Shiru Sekai",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 56529,
+"t": "Bungou Stray Dogs",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 97244,
+"t": "Shimanami Tasogare",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 141833,
+"t": "Hikaru ga Shinda Natsu",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 112988,
+"t": "blanc",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 119161,
+"t": "Spy x Family",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 138673,
+"t": "Look Back",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 147585,
+"t": "Sensou Kyoushitsu",
+"y": "2022",
+"k": "Manga"
+},
+{
+"id": 974,
+"t": "Basara",
+"y": "1990",
+"k": "Manga"
+},
+{
+"id": 1032,
+"t": "Doraemon",
+"y": "1969",
+"k": "Manga"
+},
+{
+"id": 3573,
+"t": "Tobaku Hakairoku Kaiji",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 17051,
+"t": "Barakamon",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 3285,
+"t": "Holyland",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 141466,
+"t": "Chiikawa: Nanka Chiisakute Kawaii Yatsu",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 166372,
+"t": "Love Bullet",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 658,
+"t": "Mugen no Juunin",
+"y": "1993",
+"k": "Manga"
+},
+{
+"id": 743,
+"t": "21st Century Boys",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 29211,
+"t": "Gekkan Shoujo Nozaki-kun",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 419,
+"t": "Nodame Cantabile",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 93699,
+"t": "Innocent Rouge",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 152024,
+"t": "Bungou Stray Dogs: Dazai, Chuuya, Juugosai",
+"y": "2022",
+"k": "Manga"
+},
+{
+"id": 165876,
+"t": "Houkago Kitaku Biyori",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 3866,
+"t": "Kuroshitsuji",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 16081,
+"t": "Umineko no Naku Koro ni - Episode 3: Banquet of the Golden Witch",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 94376,
+"t": "Yuru Camp△",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 3082,
+"t": "Nichijou",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 6164,
+"t": "My Girl",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 8967,
+"t": "Onanie Master Kurosawa",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 15547,
+"t": "Kiichi VS",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 42451,
+"t": "Horimiya",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 99314,
+"t": "Kimi no Na wa.",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 114745,
+"t": "Blue Lock",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 121213,
+"t": "Kimi wa Houkago Insomnia",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 144011,
+"t": "Kimi no Yoru ni Fureru",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 148542,
+"t": "Akuyaku Reijou no Naka no Hito: Danzai sareta Tenseisha no Tame Usotsuki Heroine ni Fukushuu Itashimasu",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 85,
+"t": "Azumanga Daioh",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 660,
+"t": "Versailles no Bara",
+"y": "1972",
+"k": "Manga"
+},
+{
+"id": 1414,
+"t": "SKET Dance",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 2895,
+"t": "Piano no Mori",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 3571,
+"t": "Ten: Tenhou-doori no Kaidanji",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 26704,
+"t": "Shouwa Genroku Rakugo Shinjuu",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 10,
+"t": "xxxHOLiC",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 106,
+"t": "Cardcaptor Sakura",
+"y": "1996",
+"k": "Manga"
+},
+{
+"id": 768,
+"t": "Gunnm",
+"y": "1990",
+"k": "Manga"
+},
+{
+"id": 869,
+"t": "Konjiki no Gash!!",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 33031,
+"t": "Imawa no Kuni no Alice",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 98436,
+"t": "Youjo Senki",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 104241,
+"t": "Mairimashita! Iruma-kun",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 110160,
+"t": "Mata, Onaji Yume wo Miteita",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 122906,
+"t": "Kieta Hatsukoi",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 162733,
+"t": "Mairimashita! Iruma-kun: If Episode of Mafia",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 115730,
+"t": "Shadows House",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 123444,
+"t": "Teito Seihai Kitan: Fate/type Redline",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 401,
+"t": "Kiseijuu",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 1013,
+"t": "Touch",
+"y": "1981",
+"k": "Manga"
+},
+{
+"id": 2921,
+"t": "Kaichou wa Maid-sama!",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 15306,
+"t": "Takemitsuzamurai",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 39325,
+"t": "Boku dake ga Inai Machi",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 48347,
+"t": "Ballroom e Youkoso",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 81117,
+"t": "Tokyo Ghoul:re",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 100922,
+"t": "Blue Giant Supreme",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 1111,
+"t": "Buddha",
+"y": "1972",
+"k": "Manga"
+},
+{
+"id": 1600,
+"t": "Black Jack",
+"y": "1973",
+"k": "Manga"
+},
+{
+"id": 9711,
+"t": "Bakuman.",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 25096,
+"t": "Gin no Saji",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 87609,
+"t": "Tensei shitara Slime Datta Ken",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 117020,
+"t": "Tsukiatte Agetemo Ii kana",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 155861,
+"t": "Kininatteru Hito ga Otoko ja Nakatta",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 115122,
+"t": "Kimi ga Shinu made Koi wo Shitai",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 135496,
+"t": "Dandadan",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 139629,
+"t": "JoJo no Kimyou na Bouken Part 9: The JoJoLands",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 156681,
+"t": "Tsuihou sareru Tabi ni Skill wo Te ni Ireta Ore ga, 100 no Isekai de 2-shuume Musou",
+"y": "2022",
+"k": "Manga"
+}
+],
+"manga_pop": [
+{
+"id": 2,
+"t": "Berserk",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 116778,
+"t": "Chainsaw Man",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 13,
+"t": "One Piece",
+"y": "1997",
+"k": "Manga"
+},
+{
+"id": 23390,
+"t": "Shingeki no Kyojin",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 121496,
+"t": "Solo Leveling",
+"y": "2018",
+"k": "Manhwa"
+},
+{
+"id": 33327,
+"t": "Tokyo Ghoul",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 44347,
+"t": "One Punch-Man",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 4632,
+"t": "Oyasumi Punpun",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 113138,
+"t": "Jujutsu Kaisen",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 96792,
+"t": "Kimetsu no Yaiba",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 75989,
+"t": "Boku no Hero Academia",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 656,
+"t": "Vagabond",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 11,
+"t": "Naruto",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 21,
+"t": "Death Note",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 12,
+"t": "Bleach",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 642,
+"t": "Vinland Saga",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 42451,
+"t": "Horimiya",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 119161,
+"t": "Spy x Family",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 100128,
+"t": "Yakusoku no Neverland",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 1706,
+"t": "JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 81117,
+"t": "Tokyo Ghoul:re",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 25,
+"t": "Fullmetal Alchemist",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 26,
+"t": "Hunter x Hunter",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 3,
+"t": "20th Century Boys",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 90125,
+"t": "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 1,
+"t": "Monster",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 56805,
+"t": "Koe no Katachi",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 598,
+"t": "Fairy Tail",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 99007,
+"t": "Komi-san wa, Comyushou desu.",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 564,
+"t": "Gantz",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 436,
+"t": "Uzumaki",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 104565,
+"t": "Tokyo卍Revengers",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 86337,
+"t": "Black Clover",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 35243,
+"t": "Haikyuu!!",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 98270,
+"t": "Fire Punch",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 583,
+"t": "Claymore",
+"y": "2001",
+"k": "Manga"
+},
+{
+"id": 114745,
+"t": "Blue Lock",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 126146,
+"t": "[Oshi no Ko]",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 135496,
+"t": "Dandadan",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 3009,
+"t": "JoJo no Kimyou na Bouken Part 6: Stone Ocean",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 908,
+"t": "Soul Eater",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 103897,
+"t": "Dr. Stone",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 122663,
+"t": "Tower of God",
+"y": "2010",
+"k": "Manhwa"
+},
+{
+"id": 3986,
+"t": "Deadman Wonderland",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 1133,
+"t": "Dorohedoro",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 31499,
+"t": "Nisekoi",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 24294,
+"t": "Ao Haru Ride",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 16765,
+"t": "Kingdom",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 112268,
+"t": "Sono Bisque Doll wa Koi wo Suru",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 70345,
+"t": "Grand Blue",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 51,
+"t": "Slam Dunk",
+"y": "1990",
+"k": "Manga"
+},
+{
+"id": 24692,
+"t": "Noragami",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 100448,
+"t": "Jumyou wo Kaitotte Moratta. Ichinen ni Tsuki, Ichimanen de.",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 127907,
+"t": "Kaijuu 8-gou",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 112318,
+"t": "Jigokuraku",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 3031,
+"t": "Pandora Hearts",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 336,
+"t": "GTO",
+"y": "1996",
+"k": "Manga"
+},
+{
+"id": 25132,
+"t": "Akame ga Kill!",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 24705,
+"t": "Aku no Hana",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 149,
+"t": "Blame!",
+"y": "1997",
+"k": "Manga"
+},
+{
+"id": 44485,
+"t": "Nanatsu no Taizai",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 91941,
+"t": "Made in Abyss",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 9711,
+"t": "Bakuman.",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 42,
+"t": "Dragon Ball",
+"y": "1984",
+"k": "Manga"
+},
+{
+"id": 110737,
+"t": "Ijiranaide, Nagatoro-san",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 45757,
+"t": "Shokugeki no Souma",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 104,
+"t": "Yotsuba to!",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 44489,
+"t": "Houseki no Kuni",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 132214,
+"t": "Omniscient Reader's Viewpoint",
+"y": "2020",
+"k": "Manhwa"
+},
+{
+"id": 25515,
+"t": "JoJo no Kimyou na Bouken Part 8: JoJolion",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 126287,
+"t": "Sousou no Frieren",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 28,
+"t": "Nana",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 103851,
+"t": "5-toubun no Hanayome",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 936,
+"t": "Homunculus",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 145863,
+"t": "Sayonara Eri",
+"y": "2022",
+"k": "Manga"
+},
+{
+"id": 78523,
+"t": "ReLIFE",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 2921,
+"t": "Kaichou wa Maid-sama!",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 24,
+"t": "D.Gray-man",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 35573,
+"t": "Orange",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 3866,
+"t": "Kuroshitsuji",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 39883,
+"t": "Ansatsu Kyoushitsu",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 13492,
+"t": "Ao no Exorcist",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 14790,
+"t": "Magi",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 7375,
+"t": "Kokou no Hito",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 8967,
+"t": "Onanie Master Kurosawa",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 49865,
+"t": "Ajin",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 131334,
+"t": "Sakamoto Days",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 100035,
+"t": "Tongari Boushi no Atelier",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 21525,
+"t": "Akatsuki no Yona",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 111213,
+"t": "Bastard",
+"y": "2014",
+"k": "Manhwa"
+},
+{
+"id": 110485,
+"t": "Shuumatsu no Walküre",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 62887,
+"t": "All You Need Is Kill",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 89087,
+"t": "Wotaku ni Koi wa Muzukashii",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 102,
+"t": "Fruits Basket",
+"y": "1998",
+"k": "Manga"
+},
+{
+"id": 8586,
+"t": "The Breaker",
+"y": "2007",
+"k": "Manhwa"
+},
+{
+"id": 87609,
+"t": "Tensei shitara Slime Datta Ken",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 144267,
+"t": "Kaoru Hana wa Rin to Saku",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 664,
+"t": "Akira",
+"y": "1982",
+"k": "Manga"
+},
+{
+"id": 25297,
+"t": "Prison School",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 107931,
+"t": "Blue Period",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 1517,
+"t": "JoJo no Kimyou na Bouken Part 1: Phantom Blood",
+"y": "1986",
+"k": "Manga"
+},
+{
+"id": 745,
+"t": "Pluto",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 104271,
+"t": "Chi no Wadachi",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 108407,
+"t": "Kanojo, Okarishimasu",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 3731,
+"t": "Solanin",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 30,
+"t": "Ouran Koukou Host Club",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 112922,
+"t": "Gokushufudou",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 138673,
+"t": "Look Back",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 91037,
+"t": "Enen no Shouboutai",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 95210,
+"t": "Boruto: Naruto Next Generations",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 105084,
+"t": "Jibaku Shounen Hanako-kun",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 3378,
+"t": "Kimi ni Todoke",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 60783,
+"t": "Mob Psycho 100",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 92149,
+"t": "Tomo-chan wa Onnanoko!",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 47,
+"t": "Katekyou Hitman Reborn!",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 698,
+"t": "Shinseiki Evangelion",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 70941,
+"t": "Domestic na Kanojo",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 115710,
+"t": "Jujutsu Kaisen 0: Tokyo Toritsu Jujutsu Koutou Senmon Gakkou",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 1649,
+"t": "Liar Game",
+"y": "2005",
+"k": "Manga"
+},
+{
+"id": 88660,
+"t": "Yagate Kimi ni Naru",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 35003,
+"t": "Yamada-kun to 7-nin no Majo",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 103701,
+"t": "Beastars",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 11734,
+"t": "Watashitachi no Shiawase na Jikan",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 43661,
+"t": "Owari no Seraph",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 70259,
+"t": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 3008,
+"t": "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+"y": "1995",
+"k": "Manga"
+},
+{
+"id": 8848,
+"t": "Sun-Ken Rock",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 121480,
+"t": "Yofukashi no Uta",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 5255,
+"t": "Dengeki Daisy",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 10010,
+"t": "Beelzebub",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 1630,
+"t": "JoJo no Kimyou na Bouken Part 2: Sentou Chouryuu",
+"y": "1987",
+"k": "Manga"
+},
+{
+"id": 125036,
+"t": "The Horizon",
+"y": "2016",
+"k": "Manhwa"
+},
+{
+"id": 85781,
+"t": "Dungeon Meshi",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 14440,
+"t": "I Am a Hero",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 13702,
+"t": "Tonari no Kaibutsu-kun",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 102343,
+"t": "Fumetsu no Anata e",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 162479,
+"t": "Kagurabachi",
+"y": "2023",
+"k": "Manga"
+},
+{
+"id": 3006,
+"t": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+"y": "1992",
+"k": "Manga"
+},
+{
+"id": 67615,
+"t": "Tate no Yuusha no Nariagari",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 29983,
+"t": "Noblesse",
+"y": "2007",
+"k": "Manhwa"
+},
+{
+"id": 7519,
+"t": "Kami nomi zo Shiru Sekai",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 657,
+"t": "Real",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 401,
+"t": "Kiseijuu",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 743,
+"t": "21st Century Boys",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 124085,
+"t": "Mashle",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 85968,
+"t": "Golden Kamuy",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 144180,
+"t": "Gachiakuta",
+"y": "2022",
+"k": "Manga"
+},
+{
+"id": 584,
+"t": "Mirai Nikki",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 872,
+"t": "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 135545,
+"t": "Ao no Hako",
+"y": "2021",
+"k": "Manga"
+},
+{
+"id": 267,
+"t": "Hellsing",
+"y": "1997",
+"k": "Manga"
+},
+{
+"id": 912,
+"t": "Tomie",
+"y": "1987",
+"k": "Manga"
+},
+{
+"id": 126699,
+"t": "Shounen no Abyss",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 56529,
+"t": "Bungou Stray Dogs",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 933,
+"t": "Elfen Lied",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 30315,
+"t": "Last Game",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 44,
+"t": "Gintama",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 22,
+"t": "Rurouni Kenshin: Meiji Kenkaku Romantan",
+"y": "1994",
+"k": "Manga"
+},
+{
+"id": 46716,
+"t": "Masamune-kun no Revenge",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 7,
+"t": "Hajime no Ippo",
+"y": "1989",
+"k": "Manga"
+},
+{
+"id": 132335,
+"t": "Death Note Tanpenshuu",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 894,
+"t": "Rosario to Vampire",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 147272,
+"t": "The Greatest Estate Developer",
+"y": "2021",
+"k": "Manhwa"
+},
+{
+"id": 618,
+"t": "Vampire Knight",
+"y": "2004",
+"k": "Manga"
+},
+{
+"id": 3438,
+"t": "Psyren",
+"y": "2007",
+"k": "Manga"
+},
+{
+"id": 116790,
+"t": "Mieruko-chan",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 104314,
+"t": "Jagaaaaaan",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 3285,
+"t": "Holyland",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 62795,
+"t": "Tomodachi Game",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 61189,
+"t": "Mahoutsukai no Yome",
+"y": "2013",
+"k": "Manga"
+},
+{
+"id": 26736,
+"t": "Taiyou no Ie",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 99314,
+"t": "Kimi no Na wa.",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 107562,
+"t": "Kusuriya no Hitorigoto",
+"y": "2017",
+"k": "Manga"
+},
+{
+"id": 22651,
+"t": "The Breaker: New Waves",
+"y": "2010",
+"k": "Manhwa"
+},
+{
+"id": 418,
+"t": "Mushishi",
+"y": "1999",
+"k": "Manga"
+},
+{
+"id": 33031,
+"t": "Imawa no Kuni no Alice",
+"y": "2010",
+"k": "Manga"
+},
+{
+"id": 8157,
+"t": "Kamisama Hajimemashita",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 27231,
+"t": "Hirunaka no Ryuusei",
+"y": "2011",
+"k": "Manga"
+},
+{
+"id": 21419,
+"t": "Nozoki Ana",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 124845,
+"t": "Sweet Home",
+"y": "2017",
+"k": "Manhwa"
+},
+{
+"id": 610,
+"t": "Skip Beat!",
+"y": "2002",
+"k": "Manga"
+},
+{
+"id": 39325,
+"t": "Boku dake ga Inai Machi",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 145,
+"t": "Beck",
+"y": "2000",
+"k": "Manga"
+},
+{
+"id": 112589,
+"t": "Tonikaku Kawaii",
+"y": "2018",
+"k": "Manga"
+},
+{
+"id": 72467,
+"t": "Shoujo Shuumatsu Ryokou",
+"y": "2014",
+"k": "Manga"
+},
+{
+"id": 50145,
+"t": "Citrus",
+"y": "2012",
+"k": "Manga"
+},
+{
+"id": 17353,
+"t": "Umibe no Onnanoko",
+"y": "2009",
+"k": "Manga"
+},
+{
+"id": 669,
+"t": "Highschool of the Dead",
+"y": "2006",
+"k": "Manga"
+},
+{
+"id": 125076,
+"t": "Juujika no Rokunin",
+"y": "2020",
+"k": "Manga"
+},
+{
+"id": 98720,
+"t": "Goblin Slayer",
+"y": "2016",
+"k": "Manga"
+},
+{
+"id": 768,
+"t": "Gunnm",
+"y": "1990",
+"k": "Manga"
+},
+{
+"id": 116880,
+"t": "Mato Seihei no Slave",
+"y": "2019",
+"k": "Manga"
+},
+{
+"id": 658,
+"t": "Mugen no Juunin",
+"y": "1993",
+"k": "Manga"
+},
+{
+"id": 93972,
+"t": "Totsukuni no Shoujo",
+"y": "2015",
+"k": "Manga"
+},
+{
+"id": 10,
+"t": "xxxHOLiC",
+"y": "2003",
+"k": "Manga"
+},
+{
+"id": 11054,
+"t": "Billy Bat",
+"y": "2008",
+"k": "Manga"
+},
+{
+"id": 119022,
+"t": "Kage no Jitsuryokusha ni Naritakute!",
+"y": "2018",
+"k": "Manga"
+}
+]
+}

@@ -1,0 +1,19 @@
+D=./best; python3 -I - <<'EOF'
+import re,html,json
+D='data/'
+def parse(kind):
+    out=[];seen=set()
+    for i in range(1,61):
+        s=open(D+f'raw/mcf/{kind}{i}.html',encoding='utf8').read()
+        for m in re.finditer(r'data-testid="product-title"[^>]*><span>(\d+)\. </span><span>([^<]+)</span>',s):
+            slug=re.findall(r'href="/movie/([^"/]+)/"',s[max(0,m.start()-4000):m.start()])[-1]
+            if slug in seen:continue
+            seg=s[m.end():m.end()+5000]
+            d=re.search(r'uppercase[^"]*"><span>([^<]*)</span>',seg);ms=re.search(r'aria-label="Metascore (\d+) out of 100"',seg);us=re.search(r'aria-label="User score ([\d.]+) out of 10"',seg)
+            t=html.unescape(m.group(2)).strip();tm=re.match(r'(.*) \((\d{4})\)$',t)
+            seen.add(slug);out.append(dict(slug=slug,t=tm.group(1) if tm else t,date=d.group(1) if d else '',ms=int(ms.group(1)) if ms else None,us=float(us.group(1)) if us else None))
+    return out
+C=parse('metascore');U=parse('userscore')
+print(len(C),len(U),C[0],U[0],C[-1],U[-1])
+json.dump(dict(critic=C,user=U),open(D+'mcfilms.json','w'),ensure_ascii=False)
+EOF

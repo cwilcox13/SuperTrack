@@ -1,0 +1,20 @@
+cd ./best; timeout 590 python3 -I - <<'EOF'
+import json,time,sys
+D='data/';sys.path.insert(0,D)
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+W=json.load(open(D+'wdbook.json'));ids=list(W);AW={}
+for i in range(0,len(ids),250):
+    vals=' '.join('wd:'+x for x in ids[i:i+250])
+    q=f'''SELECT ?b (GROUP_CONCAT(DISTINCT ?wl;separator="|") AS ?won) (GROUP_CONCAT(DISTINCT ?nl;separator="|") AS ?nom) (SAMPLE(?en) AS ?enwiki) WHERE {{ VALUES ?b {{ {vals} }}
+ OPTIONAL {{ ?b wdt:P166 ?w . ?w rdfs:label ?wl FILTER(LANG(?wl)="en") }}
+ OPTIONAL {{ ?b wdt:P1411 ?nn . ?nn rdfs:label ?nl FILTER(LANG(?nl)="en") }}
+ OPTIONAL {{ ?en schema:about ?b ; schema:isPartOf <https://en.wikipedia.org/> }} }} GROUP BY ?b'''
+    r=sparql(q)
+    if r is None:print('fail',i);continue
+    for b in r:AW[b['b']['value'].rsplit('/',1)[1]]=dict(won=b.get('won',{}).get('value',''),nom=b.get('nom',{}).get('value',''),en=b.get('enwiki',{}).get('value',''))
+    print(i,len(AW),flush=True);time.sleep(2)
+json.dump(AW,open(D+'bookaw.json','w'),ensure_ascii=False)
+import collections
+c=collections.Counter(a for v in AW.values() for a in (v['won']+'|'+v['nom']).split('|') if a)
+print(c.most_common(70))
+EOF

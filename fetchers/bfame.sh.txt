@@ -1,0 +1,16 @@
+cd ./best; timeout 580 python3 -I - <<'EOF'
+import json,time
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+W=json.load(open(D+'wdbook.json'));qs=list(W);OUT={}
+for i in range(0,len(qs),250):
+    b=qs[i:i+250]
+    r=sparql('SELECT ?b ?ids ?st (COUNT(DISTINCT ?e) AS ?ed) (COUNT(DISTINCT ?ds) AS ?desc) WHERE { VALUES ?b { '+' '.join('wd:'+q for q in b)+' } ?b wikibase:identifiers ?ids ; wikibase:statements ?st . OPTIONAL { ?b wdt:P747 ?e } OPTIONAL { ?b wdt:P1343 ?ds } } GROUP BY ?b ?ids ?st')
+    if r is None:print('fail',i);time.sleep(10);continue
+    for x in r:OUT[x['b']['value'].rsplit('/',1)[1]]=dict(ids=int(x['ids']['value']),st=int(x['st']['value']),ed=int(x['ed']['value']),desc=int(x['desc']['value']))
+    print(i,len(OUT),flush=True);time.sleep(2)
+json.dump(OUT,open(D+'bfame.json','w'))
+for q,t in [('Q470937','Shining'),('Q5581570','Gone Girl'),('Q261281','Solaris'),('Q623394','Carrie'),('Q2778373','Mistborn'),('Q5255573','Red October'),('Q1474920','JS&MN')]:print(t,OUT.get(q))
+for q in W:
+    if W[q]['t'] in ('Bag of Bones',"Lisey's Story",'Dune','Nineteen Eighty-Four','The Hobbit'):print(W[q]['t'],OUT.get(q))
+EOF

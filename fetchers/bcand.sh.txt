@@ -1,0 +1,9 @@
+cd ./best; cat >> ./b500probe.py <<'EOF'
+import urllib.parse
+top=rows[:2500]
+print('with en',sum(1 for r in top if AW.get(r['q'],{}).get('en')),'of',len(top))
+print('no author in top 2500:',sum(1 for r in top if not r['au']))
+print('King:',[(r['t'],round(r['score'],3)) for r in rows if r['au']=='Stephen King'][:14])
+json.dump([dict(q=r['q'],en=urllib.parse.unquote(AW.get(r['q'],{}).get('en','').rsplit('/',1)[-1]).replace('_',' ')) for r in top],open(D+'bcand.json','w'),ensure_ascii=False)
+EOF
+python3 -I ./b500probe.py | tail -3

@@ -1,0 +1,4914 @@
+{
+"film": [
+{
+"t": "Citizen Kane",
+"y": "1941",
+"a": "",
+"pts": 3.96,
+"src": [
+"AFI",
+"Metacritic",
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "Vertigo",
+"y": "1958",
+"a": "",
+"pts": 3.74,
+"src": [
+"AFI",
+"Metacritic",
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "The Godfather",
+"y": "1972",
+"a": "",
+"pts": 2.92,
+"src": [
+"AFI",
+"Metacritic",
+"Sight and Sound directors"
+]
+},
+{
+"t": "Tokyo Story",
+"y": "1953",
+"a": "",
+"pts": 2.92,
+"src": [
+"Metacritic",
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "2001: A Space Odyssey",
+"y": "1968",
+"a": "",
+"pts": 2.81,
+"src": [
+"AFI",
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "Singin' in the Rain",
+"y": "1952",
+"a": "",
+"pts": 2.73,
+"src": [
+"AFI",
+"Metacritic",
+"Sight and Sound critics"
+]
+},
+{
+"t": "Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles",
+"y": "1975",
+"a": "",
+"pts": 1.97,
+"src": [
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "Casablanca",
+"y": "1942",
+"a": "",
+"pts": 1.95,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "In the Mood for Love",
+"y": "2000",
+"a": "",
+"pts": 1.88,
+"src": [
+"Sight and Sound critics",
+"Sight and Sound directors"
+]
+},
+{
+"t": "Lawrence of Arabia",
+"y": "1962",
+"a": "",
+"pts": 1.8599999999999999,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "City Lights",
+"y": "1931",
+"a": "",
+"pts": 1.7200000000000002,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Gone with the Wind",
+"y": "1939",
+"a": "",
+"pts": 1.53,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Some Like It Hot",
+"y": "1959",
+"a": "",
+"pts": 1.49,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Rear Window",
+"y": "1954",
+"a": "",
+"pts": 1.4300000000000002,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Psycho",
+"y": "1960",
+"a": "",
+"pts": 1.4100000000000001,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "All About Eve",
+"y": "1950",
+"a": "",
+"pts": 1.38,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "The Treasure of the Sierra Madre",
+"y": "1948",
+"a": "",
+"pts": 1.35,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Man with a Movie Camera",
+"y": "1929",
+"a": "",
+"pts": 1.34,
+"src": [
+"Metacritic",
+"Sight and Sound critics"
+]
+},
+{
+"t": "Intolerance",
+"y": "1916",
+"a": "",
+"pts": 1.32,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "The Maltese Falcon",
+"y": "1941",
+"a": "",
+"pts": 1.18,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "North by Northwest",
+"y": "1959",
+"a": "",
+"pts": 1.15,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "The Grapes of Wrath",
+"y": "1940",
+"a": "",
+"pts": 1.04,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "A Streetcar Named Desire",
+"y": "1951",
+"a": "",
+"pts": 1.03,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Dekalog",
+"y": "1988",
+"a": "",
+"pts": 1.0,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Wild Bunch",
+"y": "1969",
+"a": "",
+"pts": 0.98,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Raging Bull",
+"y": "1980",
+"a": "",
+"pts": 0.97,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Boyhood",
+"y": "",
+"a": "",
+"pts": 0.96,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "8½",
+"y": "1963",
+"a": "",
+"pts": 0.95,
+"src": [
+"Sight and Sound directors"
+]
+},
+{
+"t": "Beau Travail",
+"y": "1998",
+"a": "",
+"pts": 0.94,
+"src": [
+"Sight and Sound critics"
+]
+},
+{
+"t": "Three Colors: Red",
+"y": "",
+"a": "",
+"pts": 0.94,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Mirror",
+"y": "1975",
+"a": "",
+"pts": 0.9299999999999999,
+"src": [
+"Sight and Sound directors"
+]
+},
+{
+"t": "Mulholland Drive",
+"y": "2001",
+"a": "",
+"pts": 0.9299999999999999,
+"src": [
+"Sight and Sound critics"
+]
+},
+{
+"t": "Schindler's List",
+"y": "1993",
+"a": "",
+"pts": 0.9299999999999999,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Conformist",
+"y": "",
+"a": "",
+"pts": 0.9299999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Close-up",
+"y": "1989",
+"a": "",
+"pts": 0.92,
+"src": [
+"Sight and Sound directors"
+]
+},
+{
+"t": "Persona",
+"y": "1966",
+"a": "",
+"pts": 0.92,
+"src": [
+"Sight and Sound directors"
+]
+},
+{
+"t": "Snow White and the Seven Dwarfs",
+"y": "1937",
+"a": "",
+"pts": 0.9199999999999999,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "The Leopard",
+"y": "",
+"a": "",
+"pts": 0.91,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Wizard of Oz",
+"y": "1939",
+"a": "",
+"pts": 0.91,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Notorious",
+"y": "",
+"a": "",
+"pts": 0.89,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Searchers",
+"y": "1956",
+"a": "",
+"pts": 0.89,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Star Wars",
+"y": "1977",
+"a": "",
+"pts": 0.88,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Fanny and Alexander",
+"y": "",
+"a": "",
+"pts": 0.87,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Philadelphia Story",
+"y": "1940",
+"a": "",
+"pts": 0.8600000000000001,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "American Graffiti",
+"y": "1973",
+"a": "",
+"pts": 0.86,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "Playtime",
+"y": "",
+"a": "",
+"pts": 0.85,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Sunset Boulevard",
+"y": "1950",
+"a": "",
+"pts": 0.85,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Graduate",
+"y": "1967",
+"a": "",
+"pts": 0.84,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Touch of Evil",
+"y": "",
+"a": "",
+"pts": 0.84,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Army of Shadows",
+"y": "",
+"a": "",
+"pts": 0.83,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The General",
+"y": "1926",
+"a": "",
+"pts": 0.83,
+"src": [
+"AFI"
+]
+},
+{
+"t": "On the Waterfront",
+"y": "1954",
+"a": "",
+"pts": 0.8200000000000001,
+"src": [
+"AFI"
+]
+},
+{
+"t": "It's a Wonderful Life",
+"y": "1946",
+"a": "",
+"pts": 0.81,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Moonlight",
+"y": "",
+"a": "",
+"pts": 0.81,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Chinatown",
+"y": "1974",
+"a": "",
+"pts": 0.8,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Rules of the Game",
+"y": "",
+"a": "",
+"pts": 0.79,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Pinocchio",
+"y": "",
+"a": "",
+"pts": 0.78,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "E.T. the Extra-Terrestrial",
+"y": "1982",
+"a": "",
+"pts": 0.77,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Seven Samurai",
+"y": "",
+"a": "",
+"pts": 0.77,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "To Kill a Mockingbird",
+"y": "1962",
+"a": "",
+"pts": 0.76,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Au hasard Balthazar",
+"y": "",
+"a": "",
+"pts": 0.75,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Mr. Smith Goes to Washington",
+"y": "1939",
+"a": "",
+"pts": 0.75,
+"src": [
+"AFI"
+]
+},
+{
+"t": "High Noon",
+"y": "1952",
+"a": "",
+"pts": 0.74,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Nashville",
+"y": "1975",
+"a": "",
+"pts": 0.74,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "The Lady Vanishes",
+"y": "",
+"a": "",
+"pts": 0.74,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Pépé le Moko",
+"y": "",
+"a": "",
+"pts": 0.73,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Double Indemnity",
+"y": "1944",
+"a": "",
+"pts": 0.72,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Apocalypse Now",
+"y": "1979",
+"a": "",
+"pts": 0.71,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Pan's Labyrinth",
+"y": "",
+"a": "",
+"pts": 0.71,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Godfather Part II",
+"y": "1974",
+"a": "",
+"pts": 0.69,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Hoop Dreams",
+"y": "",
+"a": "",
+"pts": 0.6799999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "One Flew Over the Cuckoo's Nest",
+"y": "1975",
+"a": "",
+"pts": 0.6799999999999999,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Rashomon",
+"y": "",
+"a": "",
+"pts": 0.6699999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Annie Hall",
+"y": "1977",
+"a": "",
+"pts": 0.6599999999999999,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Passion of Joan of Arc",
+"y": "",
+"a": "",
+"pts": 0.6599999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Bridge on the River Kwai",
+"y": "1957",
+"a": "",
+"pts": 0.65,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Metropolis",
+"y": "",
+"a": "",
+"pts": 0.64,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Best Years of Our Lives",
+"y": "1946",
+"a": "",
+"pts": 0.64,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Jules and Jim",
+"y": "",
+"a": "",
+"pts": 0.63,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Dr. Strangelove",
+"y": "1964",
+"a": "",
+"pts": 0.62,
+"src": [
+"AFI"
+]
+},
+{
+"t": "You Can See Everything",
+"y": "",
+"a": "",
+"pts": 0.62,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "My Left Foot",
+"y": "",
+"a": "",
+"pts": 0.61,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Sound of Music",
+"y": "1965",
+"a": "",
+"pts": 0.61,
+"src": [
+"AFI"
+]
+},
+{
+"t": "12 Angry Men",
+"y": "1957",
+"a": "",
+"pts": 0.6,
+"src": [
+"AFI",
+"Metacritic"
+]
+},
+{
+"t": "King Kong",
+"y": "1933",
+"a": "",
+"pts": 0.6,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Night of the Hunter",
+"y": "",
+"a": "",
+"pts": 0.6,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Bonnie and Clyde",
+"y": "1967",
+"a": "",
+"pts": 0.5900000000000001,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Ran",
+"y": "",
+"a": "",
+"pts": 0.5900000000000001,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Midnight Cowboy",
+"y": "1969",
+"a": "",
+"pts": 0.5800000000000001,
+"src": [
+"AFI"
+]
+},
+{
+"t": "The Third Man",
+"y": "",
+"a": "",
+"pts": 0.5700000000000001,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": "",
+"a": "",
+"pts": 0.56,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Shane",
+"y": "1953",
+"a": "",
+"pts": 0.56,
+"src": [
+"AFI"
+]
+},
+{
+"t": "It Happened One Night",
+"y": "1934",
+"a": "",
+"pts": 0.55,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Quo Vadis, Aida?",
+"y": "",
+"a": "",
+"pts": 0.55,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Rififi",
+"y": "",
+"a": "",
+"pts": 0.53,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "4 Months, 3 Weeks and 2 Days",
+"y": "",
+"a": "",
+"pts": 0.52,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Parasite",
+"y": "",
+"a": "",
+"pts": 0.51,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Lord of the Rings: The Fellowship of the Ring",
+"y": "2001",
+"a": "",
+"pts": 0.51,
+"src": [
+"AFI"
+]
+},
+{
+"t": "Battleship Potemkin",
+"y": "",
+"a": "",
+"pts": 0.5,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "West Side Story",
+"y": "1961",
+"a": "",
+"pts": 0.5,
+"src": [
+"AFI"
+]
+}
+],
+"show": [
+{
+"t": "The Sopranos",
+"y": "1999",
+"a": "",
+"pts": 22,
+"src": [
+"22 lists"
+]
+},
+{
+"t": "The Wire",
+"y": "2002",
+"a": "",
+"pts": 22,
+"src": [
+"22 lists"
+]
+},
+{
+"t": "The Simpsons",
+"y": "1989",
+"a": "",
+"pts": 21,
+"src": [
+"21 lists"
+]
+},
+{
+"t": "Seinfeld",
+"y": "1989",
+"a": "",
+"pts": 20,
+"src": [
+"20 lists"
+]
+},
+{
+"t": "Twin Peaks",
+"y": "1990",
+"a": "",
+"pts": 20,
+"src": [
+"20 lists"
+]
+},
+{
+"t": "Friends",
+"y": "1994",
+"a": "",
+"pts": 19,
+"src": [
+"19 lists"
+]
+},
+{
+"t": "Lost",
+"y": "2004",
+"a": "",
+"pts": 19,
+"src": [
+"19 lists"
+]
+},
+{
+"t": "The X-Files",
+"y": "1993",
+"a": "",
+"pts": 19,
+"src": [
+"19 lists"
+]
+},
+{
+"t": "Breaking Bad",
+"y": "2008",
+"a": "",
+"pts": 18,
+"src": [
+"18 lists"
+]
+},
+{
+"t": "Buffy the Vampire Slayer",
+"y": "1997",
+"a": "",
+"pts": 18,
+"src": [
+"18 lists"
+]
+},
+{
+"t": "Mad Men",
+"y": "2007",
+"a": "",
+"pts": 18,
+"src": [
+"18 lists"
+]
+},
+{
+"t": "The Twilight Zone",
+"y": "1959",
+"a": "",
+"pts": 18,
+"src": [
+"18 lists"
+]
+},
+{
+"t": "The West Wing",
+"y": "1999",
+"a": "",
+"pts": 18,
+"src": [
+"18 lists"
+]
+},
+{
+"t": "Game of Thrones",
+"y": "2011",
+"a": "",
+"pts": 17,
+"src": [
+"17 lists"
+]
+},
+{
+"t": "Sex and the City",
+"y": "1998",
+"a": "",
+"pts": 17,
+"src": [
+"17 lists"
+]
+},
+{
+"t": "Six Feet Under",
+"y": "2001",
+"a": "",
+"pts": 16,
+"src": [
+"16 lists"
+]
+},
+{
+"t": "The Office",
+"y": "2005",
+"a": "",
+"pts": 16,
+"src": [
+"16 lists"
+]
+},
+{
+"t": "24",
+"y": "2001",
+"a": "",
+"pts": 14,
+"src": [
+"14 lists"
+]
+},
+{
+"t": "Arrested Development",
+"y": "2003",
+"a": "",
+"pts": 14,
+"src": [
+"14 lists"
+]
+},
+{
+"t": "Battlestar Galactica",
+"y": "2003",
+"a": "",
+"pts": 14,
+"src": [
+"14 lists"
+]
+},
+{
+"t": "ER",
+"y": "1994",
+"a": "",
+"pts": 14,
+"src": [
+"14 lists"
+]
+},
+{
+"t": "The Shield",
+"y": "2002",
+"a": "",
+"pts": 14,
+"src": [
+"14 lists"
+]
+},
+{
+"t": "Cheers",
+"y": "1982",
+"a": "",
+"pts": 13,
+"src": [
+"13 lists"
+]
+},
+{
+"t": "I Love Lucy",
+"y": "1951",
+"a": "",
+"pts": 13,
+"src": [
+"13 lists"
+]
+},
+{
+"t": "Monty Python's Flying Circus",
+"y": "1969",
+"a": "",
+"pts": 13,
+"src": [
+"13 lists"
+]
+},
+{
+"t": "Curb Your Enthusiasm",
+"y": "2000",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "Deadwood",
+"y": "2004",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "Friday Night Lights",
+"y": "2006",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "M*A*S*H",
+"y": "1972",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "Saturday Night Live",
+"y": "1975",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "Star Trek: The Original Series",
+"y": "1966",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "The Americans",
+"y": "2013",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "The Golden Girls",
+"y": "1985",
+"a": "",
+"pts": 12,
+"src": [
+"12 lists"
+]
+},
+{
+"t": "Doctor Who",
+"y": "1963",
+"a": "",
+"pts": 11,
+"src": [
+"11 lists"
+]
+},
+{
+"t": "Freaks and Geeks",
+"y": "1999",
+"a": "",
+"pts": 11,
+"src": [
+"11 lists"
+]
+},
+{
+"t": "The Leftovers",
+"y": "2014",
+"a": "",
+"pts": 11,
+"src": [
+"11 lists"
+]
+},
+{
+"t": "The Mary Tyler Moore Show",
+"y": "1970",
+"a": "",
+"pts": 11,
+"src": [
+"11 lists"
+]
+},
+{
+"t": "30 Rock",
+"y": "2006",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "All in the Family",
+"y": "1971",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "Columbo",
+"y": "1968",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "South Park",
+"y": "1997",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "Succession",
+"y": "2018",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "Veep",
+"y": "2012",
+"a": "",
+"pts": 10,
+"src": [
+"10 lists"
+]
+},
+{
+"t": "Band of Brothers",
+"y": "2001",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Fargo",
+"y": "2014",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Fleabag",
+"y": "2016",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Gilmore Girls",
+"y": "2000",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "NYPD Blue",
+"y": "1993",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Oz",
+"y": "1997",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Star Trek: The Next Generation",
+"y": "1987",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "The Larry Sanders Show",
+"y": "1992",
+"a": "",
+"pts": 9,
+"src": [
+"9 lists"
+]
+},
+{
+"t": "Downton Abbey",
+"y": "2010",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "Hill Street Blues",
+"y": "1981",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "My So-Called Life",
+"y": "1994",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "Roots",
+"y": "1977",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "Roseanne",
+"y": "1988",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "Sesame Street",
+"y": "1969",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "The Daily Show",
+"y": "1996",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "The Dick Van Dyke Show",
+"y": "1961",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "The Muppet Show",
+"y": "1976",
+"a": "",
+"pts": 8,
+"src": [
+"8 lists"
+]
+},
+{
+"t": "Better Call Saul",
+"y": "2015",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "BoJack Horseman",
+"y": "2014",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Chappelle's Show",
+"y": "2003",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Dallas",
+"y": "1978",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Fawlty Towers",
+"y": "1975",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Frasier",
+"y": "1993",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Girls",
+"y": "2012",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Grey's Anatomy",
+"y": "2005",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Parks and Recreation",
+"y": "2009",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Stranger Things",
+"y": "2016",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Taxi",
+"y": "1978",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "The Bob Newhart Show",
+"y": "1972",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "The Crown",
+"y": "2016",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "The Office",
+"y": "2001",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "The Prisoner",
+"y": "1967",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "The Tonight Show Starring Johnny Carson",
+"y": "1962",
+"a": "",
+"pts": 7,
+"src": [
+"7 lists"
+]
+},
+{
+"t": "Alfred Hitchcock Presents",
+"y": "1955",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Atlanta",
+"y": "2016",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Black Mirror",
+"y": "2011",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Chernobyl",
+"y": "2019",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Homeland",
+"y": "2011",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "In Living Color",
+"y": "1990",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Jeopardy!",
+"y": "1964",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Law & Order",
+"y": "1990",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Mystery Science Theater 3000",
+"y": "1988",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Survivor",
+"y": "2000",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "The Carol Burnett Show",
+"y": "1967",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "The Honeymooners",
+"y": "1955",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "The Jeffersons",
+"y": "1975",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "The Real World",
+"y": "1992",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "The Wonder Years",
+"y": "1988",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "True Detective",
+"y": "2014",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Watchmen",
+"y": "2019",
+"a": "",
+"pts": 6,
+"src": [
+"6 lists"
+]
+},
+{
+"t": "Barry",
+"y": "2018",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Beavis and Butt-Head",
+"y": "1993",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Boardwalk Empire",
+"y": "2010",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Community",
+"y": "2009",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Firefly",
+"y": "2002",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Futurama",
+"y": "1999",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+},
+{
+"t": "Good Times",
+"y": "1974",
+"a": "",
+"pts": 5,
+"src": [
+"5 lists"
+]
+}
+],
+"game": [
+{
+"t": "Baldur's Gate 3",
+"y": "2023",
+"a": "",
+"pts": 2.79,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: Ocarina of Time",
+"y": "1998",
+"a": "",
+"pts": 2.185185185185185,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Resident Evil 4",
+"y": "2005",
+"a": "",
+"pts": 1.9851851851851852,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "GoldenEye 007",
+"y": "1997",
+"a": "",
+"pts": 1.9496296296296296,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Half-Life 2",
+"y": "2004",
+"a": "",
+"pts": 1.9140740740740743,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Metroid Prime",
+"y": "2002",
+"a": "",
+"pts": 1.7603703703703704,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "BioShock",
+"y": "2007",
+"a": "",
+"pts": 1.7374074074074075,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Grand Theft Auto V",
+"y": "2013",
+"a": "",
+"pts": 1.6992592592592592,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Halo: Combat Evolved",
+"y": "2001",
+"a": "",
+"pts": 1.6933333333333334,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Mass Effect 2",
+"y": "2010",
+"a": "",
+"pts": 1.6859259259259258,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Uncharted 2: Among Thieves",
+"y": "2009",
+"a": "",
+"pts": 1.6803703703703703,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: Breath of the Wild",
+"y": "2017",
+"a": "",
+"pts": 1.578148148148148,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Tetris",
+"y": "1985",
+"a": "",
+"pts": 1.5185185185185186,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Elder Scrolls V: Skyrim",
+"y": "2011",
+"a": "",
+"pts": 1.4892592592592593,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Half-Life",
+"y": "1998",
+"a": "",
+"pts": 1.4792592592592593,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Grand Theft Auto III",
+"y": "2001",
+"a": "",
+"pts": 1.4355555555555557,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Grand Theft Auto IV",
+"y": "2008",
+"a": "",
+"pts": 1.4044444444444444,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Metal Gear Solid",
+"y": "1998",
+"a": "",
+"pts": 1.3981481481481481,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Last of Us",
+"y": "2013",
+"a": "",
+"pts": 1.3833333333333333,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Super Mario Galaxy",
+"y": "2007",
+"a": "",
+"pts": 1.3759259259259258,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Super Mario 64",
+"y": "1996",
+"a": "",
+"pts": 1.3507407407407408,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Super Mario Galaxy 2",
+"y": "2010",
+"a": "",
+"pts": 1.3403703703703704,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Red Dead Redemption 2",
+"y": "2018",
+"a": "",
+"pts": 1.325925925925926,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Red Dead Redemption",
+"y": "2010",
+"a": "",
+"pts": 1.2307407407407407,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Street Fighter II",
+"y": "1991",
+"a": "",
+"pts": 1.2037037037037037,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Super Mario Odyssey",
+"y": "2017",
+"a": "",
+"pts": 1.1662962962962964,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Portal 2",
+"y": "2011",
+"a": "",
+"pts": 1.165185185185185,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: The Wind Waker",
+"y": "2002",
+"a": "",
+"pts": 1.162962962962963,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Tony Hawk's Pro Skater 3",
+"y": "2001",
+"a": "",
+"pts": 1.1607407407407409,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Doom",
+"y": "1993",
+"a": "",
+"pts": 1.1481481481481481,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Final Fantasy VII",
+"y": "1997",
+"a": "",
+"pts": 1.1481481481481481,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Grand Theft Auto: San Andreas",
+"y": "2004",
+"a": "",
+"pts": 1.1400000000000001,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "God of War",
+"y": "2005",
+"a": "",
+"pts": 1.125185185185185,
+"src": [
+"Critics' lists",
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Call of Duty 4: Modern Warfare",
+"y": "2007",
+"a": "",
+"pts": 1.1233333333333335,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Super Metroid",
+"y": "1994",
+"a": "",
+"pts": 1.1111111111111112,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Legend of Zelda: A Link to the Past",
+"y": "1991",
+"a": "",
+"pts": 1.0925925925925926,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Elden Ring",
+"y": "2022",
+"a": "",
+"pts": 1.0733333333333333,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Gran Turismo",
+"y": "1997",
+"a": "",
+"pts": 1.0603703703703702,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Shadow of the Colossus",
+"y": "2005",
+"a": "",
+"pts": 1.0555555555555556,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Super Mario World",
+"y": "1990",
+"a": "",
+"pts": 1.0555555555555556,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Metal Gear Solid 2: Sons of Liberty",
+"y": "2001",
+"a": "",
+"pts": 1.0503703703703704,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Tekken 3",
+"y": "1997",
+"a": "",
+"pts": 1.0477777777777777,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Perfect Dark",
+"y": "2000",
+"a": "",
+"pts": 1.0396296296296297,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Grand Theft Auto: Vice City",
+"y": "2002",
+"a": "",
+"pts": 1.0274074074074073,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Castlevania: Symphony of the Night",
+"y": "1997",
+"a": "",
+"pts": 1.0185185185185186,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "World of Warcraft",
+"y": "2004",
+"a": "",
+"pts": 1.0185185185185186,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Grand Theft Auto VI",
+"y": "",
+"a": "",
+"pts": 0.99,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "SoulCalibur",
+"y": "",
+"a": "",
+"pts": 0.98,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: Majora's Mask",
+"y": "2000",
+"a": "",
+"pts": 0.9774074074074075,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Batman: Arkham City",
+"y": "2011",
+"a": "",
+"pts": 0.9640740740740741,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Baldur's Gate II: Shadows of Amn",
+"y": "2000",
+"a": "",
+"pts": 0.9462962962962963,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Chrono Trigger",
+"y": "1995",
+"a": "",
+"pts": 0.9444444444444444,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Silent Hill 2",
+"y": "2001",
+"a": "",
+"pts": 0.9444444444444444,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Super Mario Kart",
+"y": "1992",
+"a": "",
+"pts": 0.9074074074074074,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Gran Turismo 3: A-Spec",
+"y": "2001",
+"a": "",
+"pts": 0.894814814814815,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Halo 2",
+"y": "2004",
+"a": "",
+"pts": 0.8677777777777779,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Minecraft",
+"y": "2011",
+"a": "",
+"pts": 0.8518518518518519,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "NFL 2K1",
+"y": "",
+"a": "",
+"pts": 0.85,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Super Mario Bros. 3",
+"y": "1988",
+"a": "",
+"pts": 0.8333333333333334,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Star Wars: Knights of the Old Republic",
+"y": "2003",
+"a": "",
+"pts": 0.8151851851851852,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Diablo II",
+"y": "2000",
+"a": "",
+"pts": 0.8148148148148148,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Grim Fandango",
+"y": "1998",
+"a": "",
+"pts": 0.7955555555555556,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "LittleBigPlanet",
+"y": "2008",
+"a": "",
+"pts": 0.7951851851851852,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Orange Box",
+"y": "",
+"a": "",
+"pts": 0.78,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Deus Ex",
+"y": "2000",
+"a": "",
+"pts": 0.7777777777777778,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The House in Fata Morgana - Dreams of the Revenants Edition -",
+"y": "",
+"a": "",
+"pts": 0.75,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Metal Gear Solid 3: Snake Eater",
+"y": "2004",
+"a": "",
+"pts": 0.7407407407407407,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "StarCraft",
+"y": "1998",
+"a": "",
+"pts": 0.7407407407407407,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Witcher 3: Wild Hunt",
+"y": "2015",
+"a": "",
+"pts": 0.7407407407407407,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Tomb Raider",
+"y": "1996",
+"a": "",
+"pts": 0.7407407407407407,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Halo 3",
+"y": "2007",
+"a": "",
+"pts": 0.732962962962963,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Final Fantasy VI",
+"y": "1994",
+"a": "",
+"pts": 0.7222222222222222,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Quake",
+"y": "1996",
+"a": "",
+"pts": 0.7174074074074075,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: Tears of the Kingdom",
+"y": "",
+"a": "",
+"pts": 0.71,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "The Legend of Zelda: Twilight Princess",
+"y": "2006",
+"a": "",
+"pts": 0.7066666666666667,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Portal",
+"y": "2007",
+"a": "",
+"pts": 0.7037037037037037,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Elder Scrolls IV: Oblivion",
+"y": "2006",
+"a": "",
+"pts": 0.6818518518518518,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Gears of War",
+"y": "2006",
+"a": "",
+"pts": 0.6733333333333333,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Grand Theft Auto Double Pack",
+"y": "",
+"a": "",
+"pts": 0.6699999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Portal: Companion Collection",
+"y": "",
+"a": "",
+"pts": 0.6599999999999999,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Counter-Strike",
+"y": "2000",
+"a": "",
+"pts": 0.6481481481481481,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Ico",
+"y": "2001",
+"a": "",
+"pts": 0.6481481481481481,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Pac-Man",
+"y": "1980",
+"a": "",
+"pts": 0.6481481481481481,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Legend of Zelda: Tears of the Kingdom - Nintendo Switch 2 Edition",
+"y": "",
+"a": "",
+"pts": 0.63,
+"src": [
+"Metacritic"
+]
+},
+{
+"t": "Dark Souls",
+"y": "2011",
+"a": "",
+"pts": 0.6296296296296297,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Sonic the Hedgehog",
+"y": "1991",
+"a": "",
+"pts": 0.6296296296296297,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Final Fantasy IX",
+"y": "2000",
+"a": "",
+"pts": 0.6166666666666666,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Fallout 3",
+"y": "2008",
+"a": "",
+"pts": 0.6111111111111112,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Journey",
+"y": "2012",
+"a": "",
+"pts": 0.6111111111111112,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Super Mario Bros.",
+"y": "1985",
+"a": "",
+"pts": 0.6111111111111112,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Burnout 3: Takedown",
+"y": "2004",
+"a": "",
+"pts": 0.5874074074074074,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "Devil May Cry",
+"y": "2001",
+"a": "",
+"pts": 0.5581481481481482,
+"src": [
+"Critics' lists",
+"Metacritic"
+]
+},
+{
+"t": "SimCity 2000",
+"y": "1993",
+"a": "",
+"pts": 0.5555555555555556,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Ōkami",
+"y": "2006",
+"a": "",
+"pts": 0.5555555555555556,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Bloodborne",
+"y": "2015",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Donkey Kong",
+"y": "1981",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Mega Man 2",
+"y": "1988",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Secret of Mana",
+"y": "1993",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Secret of Monkey Island",
+"y": "1990",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Sims",
+"y": "2000",
+"a": "",
+"pts": 0.5370370370370371,
+"src": [
+"Critics' lists"
+]
+}
+],
+"book": [
+{
+"t": "The Grapes of Wrath",
+"y": "1939",
+"a": "John Steinbeck",
+"pts": 3.913333333333333,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde",
+"Modern Library"
+]
+},
+{
+"t": "The Great Gatsby",
+"y": "1925",
+"a": "F. Scott Fitzgerald",
+"pts": 3.796666666666667,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde",
+"Modern Library"
+]
+},
+{
+"t": "Lolita",
+"y": "1955",
+"a": "Vladimir Nabokov",
+"pts": 3.72,
+"src": [
+"Critics' lists",
+"Le Monde",
+"Modern Library"
+]
+},
+{
+"t": "Nineteen Eighty-Four",
+"y": "1949",
+"a": "George Orwell",
+"pts": 3.0533333333333332,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "Catch-22",
+"y": "1961",
+"a": "Joseph Heller",
+"pts": 2.8499999999999996,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Modern Library"
+]
+},
+{
+"t": "Brave New World",
+"y": "1932",
+"a": "Aldous Huxley",
+"pts": 2.743333333333333,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde",
+"Modern Library"
+]
+},
+{
+"t": "The Sound and the Fury",
+"y": "1929",
+"a": "William Faulkner",
+"pts": 2.63,
+"src": [
+"Critics' lists",
+"Le Monde",
+"Modern Library"
+]
+},
+{
+"t": "Ulysses",
+"y": "1922",
+"a": "James Joyce",
+"pts": 2.626666666666667,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "The Catcher in the Rye",
+"y": "1951",
+"a": "J. D. Salinger",
+"pts": 2.4899999999999998,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "The Lord of the Rings",
+"y": "1954",
+"a": "J. R. R. Tolkien",
+"pts": 2.43,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "Pride and Prejudice",
+"y": "1813",
+"a": "Jane Austen",
+"pts": 1.99,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "To Kill a Mockingbird",
+"y": "1960",
+"a": "Harper Lee",
+"pts": 1.95,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Middlemarch",
+"y": "1871",
+"a": "George Eliot",
+"pts": 1.74,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Wuthering Heights",
+"y": "1847",
+"a": "Emily Brontë",
+"pts": 1.7233333333333334,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Jane Eyre",
+"y": "1847",
+"a": "Charlotte Brontë",
+"pts": 1.5766666666666667,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Animal Farm",
+"y": "1945",
+"a": "George Orwell",
+"pts": 1.55,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Rebecca",
+"y": "1938",
+"a": "Daphne du Maurier",
+"pts": 1.5366666666666666,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Great Expectations",
+"y": "1860",
+"a": "Charles Dickens",
+"pts": 1.5066666666666666,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Gone with the Wind",
+"y": "1936",
+"a": "Margaret Mitchell",
+"pts": 1.4300000000000002,
+"src": [
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "One Hundred Years of Solitude",
+"y": "1967",
+"a": "Gabriel García Márquez",
+"pts": 1.3699999999999999,
+"src": [
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "David Copperfield",
+"y": "1849",
+"a": "Charles Dickens",
+"pts": 1.3366666666666664,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "On The Road",
+"y": "1957",
+"a": "Jack Kerouac",
+"pts": 1.2833333333333332,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "Emma",
+"y": "1816",
+"a": "Jane Austen",
+"pts": 1.2766666666666666,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "To the Lighthouse",
+"y": "1927",
+"a": "Virginia Woolf",
+"pts": 1.1666666666666667,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Persuasion",
+"y": "1818",
+"a": "Jane Austen",
+"pts": 1.13,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "Midnight's Children",
+"y": "1981",
+"a": "Salman Rushdie",
+"pts": 1.02,
+"src": [
+"Critics' lists",
+"BBC Big Read",
+"Le Monde"
+]
+},
+{
+"t": "Beloved",
+"y": "1987",
+"a": "Toni Morrison",
+"pts": 1.0,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Mrs. Dalloway",
+"y": "1925",
+"a": "Virginia Woolf",
+"pts": 1.0,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Stranger",
+"y": "1942",
+"a": "Albert Camus",
+"pts": 1.0,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "A Portrait of the Artist as a Young Man",
+"y": "1916",
+"a": "James Joyce",
+"pts": 0.99,
+"src": [
+"Modern Library"
+]
+},
+{
+"t": "In Search of Lost Time",
+"y": "1913",
+"a": "Marcel Proust",
+"pts": 0.99,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Of Mice and Men",
+"y": "1937",
+"a": "John Steinbeck",
+"pts": 0.99,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "His Dark Materials",
+"y": "",
+"a": "Philip Pullman",
+"pts": 0.98,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Trial",
+"y": "1925",
+"a": "Franz Kafka",
+"pts": 0.98,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Lord of the Flies",
+"y": "1954",
+"a": "William Golding",
+"pts": 0.9766666666666667,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "The Hitchhiker's Guide to the Galaxy",
+"y": "",
+"a": "Douglas Adams",
+"pts": 0.97,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Little Prince",
+"y": "1943",
+"a": "Antoine de Saint-Exupéry",
+"pts": 0.97,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Harry Potter and the Goblet of Fire",
+"y": "",
+"a": "J. K. Rowling",
+"pts": 0.96,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Man's Fate",
+"y": "1933",
+"a": "André Malraux",
+"pts": 0.96,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Journey to the End of the Night",
+"y": "1932",
+"a": "Louis-Ferdinand Céline",
+"pts": 0.95,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Darkness at Noon",
+"y": "1940",
+"a": "Arthur Koestler",
+"pts": 0.94,
+"src": [
+"Modern Library"
+]
+},
+{
+"t": "Winnie-the-Pooh",
+"y": "",
+"a": "A. A. Milne",
+"pts": 0.94,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "For Whom the Bell Tolls",
+"y": "1940",
+"a": "Ernest Hemingway",
+"pts": 0.9299999999999999,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Sons and Lovers",
+"y": "1913",
+"a": "D. H. Lawrence",
+"pts": 0.9299999999999999,
+"src": [
+"Modern Library"
+]
+},
+{
+"t": "Le Grand Meaulnes",
+"y": "1913",
+"a": "Alain-Fournier",
+"pts": 0.92,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Lion, the Witch and the Wardrobe",
+"y": "",
+"a": "C. S. Lewis",
+"pts": 0.92,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Froth on the Daydream",
+"y": "1947",
+"a": "Boris Vian",
+"pts": 0.91,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Second Sex",
+"y": "1949",
+"a": "Simone de Beauvoir",
+"pts": 0.9,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Waiting for Godot",
+"y": "1952",
+"a": "Samuel Beckett",
+"pts": 0.89,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Being and Nothingness",
+"y": "1943",
+"a": "Jean-Paul Sartre",
+"pts": 0.88,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Birdsong",
+"y": "",
+"a": "Sebastian Faulks",
+"pts": 0.88,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Name of the Rose",
+"y": "1980",
+"a": "Umberto Eco",
+"pts": 0.87,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Gulag Archipelago",
+"y": "1973",
+"a": "Aleksandr Solzhenitsyn",
+"pts": 0.86,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Paroles",
+"y": "1946",
+"a": "Jacques Prévert",
+"pts": 0.85,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Wind in the Willows",
+"y": "",
+"a": "Kenneth Grahame",
+"pts": 0.85,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Alcools",
+"y": "1913",
+"a": "Guillaume Apollinaire",
+"pts": 0.84,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Heart of Darkness",
+"y": "1899",
+"a": "Joseph Conrad",
+"pts": 0.8333333333333334,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Moby-Dick",
+"y": "1851",
+"a": "Herman Melville",
+"pts": 0.8333333333333334,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Adventures of Huckleberry Finn",
+"y": "1885",
+"a": "Mark Twain",
+"pts": 0.8333333333333334,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Little Women",
+"y": "",
+"a": "Louisa May Alcott",
+"pts": 0.83,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Blue Lotus",
+"y": "1936",
+"a": "Hergé",
+"pts": 0.83,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Captain Corelli's Mandolin",
+"y": "",
+"a": "Louis de Bernières",
+"pts": 0.8200000000000001,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Diary of a Young Girl",
+"y": "1947",
+"a": "Anne Frank",
+"pts": 0.8200000000000001,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Tristes Tropiques",
+"y": "1955",
+"a": "Claude Lévi-Strauss",
+"pts": 0.81,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "War and Peace",
+"y": "",
+"a": "Leo Tolstoy",
+"pts": 0.81,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Harry Potter and the Philosopher's Stone",
+"y": "",
+"a": "J. K. Rowling",
+"pts": 0.79,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Asterix the Gaul",
+"y": "1959",
+"a": "René Goscinny and Albert Uderzo",
+"pts": 0.78,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Harry Potter and the Chamber of Secrets",
+"y": "",
+"a": "J. K. Rowling",
+"pts": 0.78,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Harry Potter and the Prisoner of Azkaban",
+"y": "",
+"a": "J. K. Rowling",
+"pts": 0.77,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Bald Soprano",
+"y": "1952",
+"a": "Eugène Ionesco",
+"pts": 0.77,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Hobbit",
+"y": "",
+"a": "J. R. R. Tolkien",
+"pts": 0.76,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Three Essays on the Theory of Sexuality",
+"y": "1905",
+"a": "Sigmund Freud",
+"pts": 0.76,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Tess of the d'Urbervilles",
+"y": "",
+"a": "Thomas Hardy",
+"pts": 0.75,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Abyss",
+"y": "1968",
+"a": "Marguerite Yourcenar",
+"pts": 0.75,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "A Prayer for Owen Meany",
+"y": "",
+"a": "John Irving",
+"pts": 0.73,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Bleak House",
+"y": "1852",
+"a": "Charles Dickens",
+"pts": 0.72,
+"src": [
+"Critics' lists",
+"BBC Big Read"
+]
+},
+{
+"t": "The Tartar Steppe",
+"y": "1940",
+"a": "Dino Buzzati",
+"pts": 0.72,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Big Sleep",
+"y": "1939",
+"a": "Raymond Chandler",
+"pts": 0.7166666666666667,
+"src": [
+"Critics' lists",
+"Le Monde"
+]
+},
+{
+"t": "Alice's Adventures in Wonderland",
+"y": "",
+"a": "Lewis Carroll",
+"pts": 0.71,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "The Counterfeiters",
+"y": "1925",
+"a": "André Gide",
+"pts": 0.71,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Horseman on the Roof",
+"y": "1951",
+"a": "Jean Giono",
+"pts": 0.7,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Story of Tracy Beaker",
+"y": "",
+"a": "Jacqueline Wilson",
+"pts": 0.7,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Belle du Seigneur",
+"y": "1968",
+"a": "Albert Cohen",
+"pts": 0.69,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Sophie's Choice",
+"y": "1979",
+"a": "William Styron",
+"pts": 0.69,
+"src": [
+"Critics' lists",
+"Le Monde"
+]
+},
+{
+"t": "Under the Volcano",
+"y": "1947",
+"a": "Malcolm Lowry",
+"pts": 0.6866666666666666,
+"src": [
+"Critics' lists",
+"Le Monde"
+]
+},
+{
+"t": "The Pillars of the Earth",
+"y": "",
+"a": "Ken Follett",
+"pts": 0.6799999999999999,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "A Passage to India",
+"y": "1924",
+"a": "E. M. Forster",
+"pts": 0.6666666666666666,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Absalom, Absalom!",
+"y": "1936",
+"a": "William Faulkner",
+"pts": 0.6666666666666666,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Gravity's Rainbow",
+"y": "1973",
+"a": "Thomas Pynchon",
+"pts": 0.6666666666666666,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Infinite Jest",
+"y": "1996",
+"a": "David Foster Wallace",
+"pts": 0.6666666666666666,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "The Golden Notebook",
+"y": "1962",
+"a": "Doris Lessing",
+"pts": 0.6666666666666666,
+"src": [
+"Critics' lists"
+]
+},
+{
+"t": "Charlie and the Chocolate Factory",
+"y": "",
+"a": "Roald Dahl",
+"pts": 0.6599999999999999,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Thérèse Desqueyroux",
+"y": "1927",
+"a": "François Mauriac",
+"pts": 0.6599999999999999,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Treasure Island",
+"y": "",
+"a": "Robert Louis Stevenson",
+"pts": 0.65,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Zazie in the Metro",
+"y": "1959",
+"a": "Raymond Queneau",
+"pts": 0.65,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "A Town Like Alice",
+"y": "",
+"a": "Nevil Shute",
+"pts": 0.64,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Confusion of Feelings",
+"y": "1927",
+"a": "Stefan Zweig",
+"pts": 0.64,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "Dune",
+"y": "",
+"a": "Frank Herbert",
+"pts": 0.62,
+"src": [
+"BBC Big Read"
+]
+},
+{
+"t": "Lady Chatterley's Lover",
+"y": "1928",
+"a": "D. H. Lawrence",
+"pts": 0.62,
+"src": [
+"Le Monde"
+]
+},
+{
+"t": "The Magic Mountain",
+"y": "1924",
+"a": "Thomas Mann",
+"pts": 0.61,
+"src": [
+"Le Monde"
+]
+}
+],
+"manga": [
+{
+"t": "Berserk",
+"y": "1989",
+"a": "Miura, Kentarou, Studio Gaga",
+"pts": 2.0,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 2,
+"en": "Berserk"
+},
+{
+"t": "One Piece",
+"y": "1997",
+"a": "Oda, Eiichiro",
+"pts": 1.975,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 13,
+"en": "One Piece"
+},
+{
+"t": "Vagabond",
+"y": "1998",
+"a": "Inoue, Takehiko, Yoshikawa, Eiji",
+"pts": 1.935,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 656,
+"en": "Vagabond"
+},
+{
+"t": "JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
+"y": "2004",
+"a": "Araki, Hirohiko",
+"pts": 1.9,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 1706,
+"en": "JoJo's Bizarre Adventure Part 7: Steel Ball Run"
+},
+{
+"t": "Vinland Saga",
+"y": "2005",
+"a": "Yukimura, Makoto",
+"pts": 1.895,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 642,
+"en": "Vinland Saga"
+},
+{
+"t": "Oyasumi Punpun",
+"y": "2007",
+"a": "Asano, Inio",
+"pts": 1.8900000000000001,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 4632,
+"en": "Goodnight Punpun"
+},
+{
+"t": "Fullmetal Alchemist",
+"y": "2001",
+"a": "Arakawa, Hiromu",
+"pts": 1.8599999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 25,
+"en": "Fullmetal Alchemist"
+},
+{
+"t": "Monster",
+"y": "1994",
+"a": "Urasawa, Naoki",
+"pts": 1.855,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 1,
+"en": "Monster"
+},
+{
+"t": "20th Century Boys",
+"y": "1999",
+"a": "Urasawa, Naoki",
+"pts": 1.8050000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 3,
+"en": "20th Century Boys"
+},
+{
+"t": "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
+"y": "2015",
+"a": "Akasaka, Aka",
+"pts": 1.79,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 90125,
+"en": "Kaguya-sama: Love Is War"
+},
+{
+"t": "Koe no Katachi",
+"y": "2013",
+"a": "Ooima, Yoshitoki",
+"pts": 1.755,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 56805,
+"en": "A Silent Voice"
+},
+{
+"t": "Haikyuu!!",
+"y": "2012",
+"a": "Furudate, Haruichi",
+"pts": 1.74,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 35243,
+"en": "Haikyu!!"
+},
+{
+"t": "Hunter x Hunter",
+"y": "1998",
+"a": "Togashi, Yoshihiro",
+"pts": 1.74,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 26,
+"en": "Hunter x Hunter"
+},
+{
+"t": "Slam Dunk",
+"y": "1990",
+"a": "Inoue, Takehiko",
+"pts": 1.725,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 51,
+"en": "Slam Dunk"
+},
+{
+"t": "Kingdom",
+"y": "2006",
+"a": "Hara, Yasuhisa",
+"pts": 1.72,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 16765,
+"en": "Kingdom"
+},
+{
+"t": "One Punch-Man",
+"y": "2012",
+"a": "Murata, Yusuke, ONE",
+"pts": 1.72,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 44347,
+"en": "One-Punch Man"
+},
+{
+"t": "Grand Blue",
+"y": "2014",
+"a": "Inoue, Kenji, Yoshioka, Kimitake",
+"pts": 1.7149999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 70345,
+"en": "Grand Blue Dreaming"
+},
+{
+"t": "Death Note",
+"y": "2003",
+"a": "Obata, Takeshi, Ohba, Tsugumi",
+"pts": 1.695,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 21,
+"en": "Death Note"
+},
+{
+"t": "Chainsaw Man",
+"y": "2018",
+"a": "Fujimoto, Tatsuki",
+"pts": 1.665,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 116778,
+"en": "Chainsaw Man"
+},
+{
+"t": "GTO",
+"y": "1996",
+"a": "Fujisawa, Tooru",
+"pts": 1.615,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 336,
+"en": "GTO: Great Teacher Onizuka"
+},
+{
+"t": "Houseki no Kuni",
+"y": "2012",
+"a": "Ichikawa, Haruko",
+"pts": 1.615,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 44489,
+"en": "Land of the Lustrous"
+},
+{
+"t": "Yotsuba to!",
+"y": "2003",
+"a": "Azuma, Kiyohiko",
+"pts": 1.585,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 104,
+"en": "Yotsuba&!"
+},
+{
+"t": "Jumyou wo Kaitotte Moratta. Ichinen ni Tsuki, Ichimanen de.",
+"y": "2016",
+"a": "Taguchi, Shouichi, Miaki, Sugaru",
+"pts": 1.575,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 100448,
+"en": "Three Days of Happiness"
+},
+{
+"t": "Shingeki no Kyojin",
+"y": "2009",
+"a": "Isayama, Hajime",
+"pts": 1.5550000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 23390,
+"en": "Attack on Titan"
+},
+{
+"t": "Sousou no Frieren",
+"y": "2020",
+"a": "Yamada, Kanehito, Abe, Tsukasa",
+"pts": 1.55,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 126287,
+"en": "Frieren: Beyond Journey's End"
+},
+{
+"t": "Tokyo Ghoul",
+"y": "2011",
+"a": "Ishida, Sui",
+"pts": 1.54,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 33327,
+"en": "Tokyo Ghoul"
+},
+{
+"t": "Dorohedoro",
+"y": "2000",
+"a": "Hayashida, Q",
+"pts": 1.5350000000000001,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 1133,
+"en": "Dorohedoro"
+},
+{
+"t": "Nana",
+"y": "2000",
+"a": "Yazawa, Ai",
+"pts": 1.52,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 28,
+"en": "Nana"
+},
+{
+"t": "Made in Abyss",
+"y": "2012",
+"a": "Tsukushi, Akihito",
+"pts": 1.475,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 91941,
+"en": "Made in Abyss"
+},
+{
+"t": "Kokou no Hito",
+"y": "2007",
+"a": "Sakamoto, Shinichi",
+"pts": 1.4649999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 7375,
+"en": "The Climber"
+},
+{
+"t": "Akatsuki no Yona",
+"y": "2009",
+"a": "Kusanagi, Mizuho",
+"pts": 1.4300000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 21525,
+"en": "Yona of the Dawn"
+},
+{
+"t": "Tongari Boushi no Atelier",
+"y": "2016",
+"a": "Shirahama, Kamome",
+"pts": 1.385,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 100035,
+"en": "Witch Hat Atelier"
+},
+{
+"t": "Kaoru Hana wa Rin to Saku",
+"y": "2021",
+"a": "Mikami, Saka",
+"pts": 1.33,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 144267,
+"en": "The Fragrant Flower Blooms with Dignity"
+},
+{
+"t": "ReLIFE",
+"y": "2013",
+"a": "Yayoi, Sou",
+"pts": 1.32,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 78523,
+"en": "ReLIFE"
+},
+{
+"t": "Pandora Hearts",
+"y": "2006",
+"a": "Mochizuki, Jun",
+"pts": 1.3050000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 3031,
+"en": "Pandora Hearts"
+},
+{
+"t": "Sayonara Eri",
+"y": "2022",
+"a": "Fujimoto, Tatsuki",
+"pts": 1.3050000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 145863,
+"en": "Goodbye, Eri"
+},
+{
+"t": "Spy x Family",
+"y": "2019",
+"a": "Endou, Tatsuya",
+"pts": 1.25,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 119161,
+"en": "Spy x Family"
+},
+{
+"t": "Real",
+"y": "1999",
+"a": "Inoue, Takehiko",
+"pts": 1.2349999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 657,
+"en": "Real"
+},
+{
+"t": "Akira",
+"y": "1982",
+"a": "Otomo, Katsuhiro",
+"pts": 1.2200000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 664,
+"en": "Akira"
+},
+{
+"t": "Dungeon Meshi",
+"y": "2014",
+"a": "Kui, Ryouko",
+"pts": 1.2,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 85781,
+"en": "Delicious in Dungeon"
+},
+{
+"t": "Pluto",
+"y": "2003",
+"a": "Urasawa, Naoki, Tezuka, Osamu",
+"pts": 1.185,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 745,
+"en": "Pluto: Urasawa x Tezuka"
+},
+{
+"t": "Blue Period",
+"y": "2017",
+"a": "Yamaguchi, Tsubasa",
+"pts": 1.1600000000000001,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 107931,
+"en": "Blue Period"
+},
+{
+"t": "JoJo no Kimyou na Bouken Part 8: JoJolion",
+"y": "2011",
+"a": "Araki, Hirohiko",
+"pts": 1.155,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 25515,
+"en": ""
+},
+{
+"t": "Horimiya",
+"y": "2011",
+"a": "Hagiwara, Daisuke, HERO",
+"pts": 1.135,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 42451,
+"en": "Horimiya"
+},
+{
+"t": "Mob Psycho 100",
+"y": "2012",
+"a": "ONE",
+"pts": 1.125,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 60783,
+"en": "Mob Psycho 100"
+},
+{
+"t": "Yagate Kimi ni Naru",
+"y": "2015",
+"a": "Nakatani, Nio",
+"pts": 1.105,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 88660,
+"en": "Bloom into You"
+},
+{
+"t": "Shinseiki Evangelion",
+"y": "1994",
+"a": "Sadamoto, Yoshiyuki",
+"pts": 1.0750000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 698,
+"en": "Neon Genesis Evangelion"
+},
+{
+"t": "Dragon Ball",
+"y": "1984",
+"a": "Toriyama, Akira",
+"pts": 1.0550000000000002,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 42,
+"en": "Dragon Ball"
+},
+{
+"t": "Fruits Basket",
+"y": "1998",
+"a": "Takaya, Natsuki",
+"pts": 1.055,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 102,
+"en": "Fruits Basket"
+},
+{
+"t": "Hajime no Ippo",
+"y": "1989",
+"a": "Morikawa, George",
+"pts": 1.0299999999999998,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 7,
+"en": "Hajime no Ippo: Fighting Spirit!"
+},
+{
+"t": "Blue Lock",
+"y": "2018",
+"a": "Kaneshiro, Muneyuki, Nomura, Yuusuke",
+"pts": 1.025,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 114745,
+"en": "Blue Lock"
+},
+{
+"t": "Golden Kamuy",
+"y": "2014",
+"a": "Noda, Satoru",
+"pts": 1.0,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 85968,
+"en": "Golden Kamuy"
+},
+{
+"t": "Jibaku Shounen Hanako-kun",
+"y": "2014",
+"a": "Aida, Iro",
+"pts": 0.98,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 105084,
+"en": "Toilet-Bound Hanako-kun"
+},
+{
+"t": "Solo Leveling",
+"y": "2018",
+"a": "Chugong, Jang, Sung-rak",
+"pts": 0.98,
+"src": [
+"MyAnimeList readers"
+],
+"id": 121496,
+"en": "Solo Leveling"
+},
+{
+"t": "Tokyo Ghoul:re",
+"y": "2014",
+"a": "Ishida, Sui",
+"pts": 0.965,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 81117,
+"en": "Tokyo Ghoul:re"
+},
+{
+"t": "Jujutsu Kaisen",
+"y": "2018",
+"a": "Akutami, Gege",
+"pts": 0.96,
+"src": [
+"MyAnimeList readers"
+],
+"id": 113138,
+"en": "Jujutsu Kaisen"
+},
+{
+"t": "Ouran Koukou Host Club",
+"y": "2002",
+"a": "Hatori, Bisco",
+"pts": 0.96,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 30,
+"en": "Ouran High School Host Club"
+},
+{
+"t": "Kimetsu no Yaiba",
+"y": "2016",
+"a": "Gotouge, Koyoharu",
+"pts": 0.955,
+"src": [
+"MyAnimeList readers"
+],
+"id": 96792,
+"en": "Demon Slayer: Kimetsu no Yaiba"
+},
+{
+"t": "Boku no Hero Academia",
+"y": "2014",
+"a": "Horikoshi, Kouhei",
+"pts": 0.95,
+"src": [
+"MyAnimeList readers"
+],
+"id": 75989,
+"en": "My Hero Academia"
+},
+{
+"t": "Uma Musume Cinderella Gray",
+"y": "2020",
+"a": "Kuzumi, Taiyou",
+"pts": 0.945,
+"src": [
+"MyAnimeList score"
+],
+"id": 133431,
+"en": ""
+},
+{
+"t": "Naruto",
+"y": "1999",
+"a": "Kishimoto, Masashi",
+"pts": 0.94,
+"src": [
+"MyAnimeList readers"
+],
+"id": 11,
+"en": "Naruto"
+},
+{
+"t": "Gintama",
+"y": "2003",
+"a": "Sorachi, Hideaki",
+"pts": 0.935,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 44,
+"en": "Gin Tama"
+},
+{
+"t": "Umineko no Naku Koro ni Chiru - Episode 8: Twilight of the Golden Witch",
+"y": "2012",
+"a": "Natsumi, Kei, Ryukishi07",
+"pts": 0.935,
+"src": [
+"MyAnimeList score"
+],
+"id": 34053,
+"en": "Umineko When They Cry Episode 8: Twilight of the Golden Witch"
+},
+{
+"t": "Ashita no Joe",
+"y": "1968",
+"a": "Kajiwara, Ikki, Chiba, Tetsuya",
+"pts": 0.9299999999999999,
+"src": [
+"MyAnimeList score"
+],
+"id": 1303,
+"en": "Ashita no Joe: Fighting for Tomorrow"
+},
+{
+"t": "Bleach",
+"y": "2001",
+"a": "Kubo, Tite",
+"pts": 0.9299999999999999,
+"src": [
+"MyAnimeList readers"
+],
+"id": 12,
+"en": "Bleach"
+},
+{
+"t": "Mushishi",
+"y": "1999",
+"a": "Urushibara, Yuki",
+"pts": 0.925,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 418,
+"en": "Mushishi"
+},
+{
+"t": "Yakusoku no Neverland",
+"y": "2016",
+"a": "Demizu, Posuka, Shirai, Kaiu",
+"pts": 0.91,
+"src": [
+"MyAnimeList readers"
+],
+"id": 100128,
+"en": "The Promised Neverland"
+},
+{
+"t": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+"y": "1992",
+"a": "Araki, Hirohiko",
+"pts": 0.9099999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 3006,
+"en": "JoJo's Bizarre Adventure Part 4: Diamond Is Unbreakable"
+},
+{
+"t": "Shoujo Shuumatsu Ryokou",
+"y": "2014",
+"a": "Tsukumizu",
+"pts": 0.8949999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 72467,
+"en": "Girls' Last Tour"
+},
+{
+"t": "3-gatsu no Lion",
+"y": "2007",
+"a": "Umino, Chica",
+"pts": 0.89,
+"src": [
+"MyAnimeList score"
+],
+"id": 1224,
+"en": "March Comes in Like a Lion"
+},
+{
+"t": "Beck",
+"y": "2000",
+"a": "Sakuishi, Harold",
+"pts": 0.89,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 145,
+"en": "Beck: Mongolian Chop Squad"
+},
+{
+"t": "Kusuriya no Hitorigoto",
+"y": "2017",
+"a": "Hyuuga, Natsu, Nekokurage",
+"pts": 0.885,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 107562,
+"en": "The Apothecary Diaries"
+},
+{
+"t": "Fairy Tail",
+"y": "2006",
+"a": "Mashima, Hiro",
+"pts": 0.865,
+"src": [
+"MyAnimeList readers"
+],
+"id": 598,
+"en": "Fairy Tail"
+},
+{
+"t": "Kaze no Tani no Nausicaä",
+"y": "1982",
+"a": "Miyazaki, Hayao",
+"pts": 0.865,
+"src": [
+"MyAnimeList score"
+],
+"id": 651,
+"en": "Nausicaä of the Valley of the Wind"
+},
+{
+"t": "Komi-san wa, Comyushou desu.",
+"y": "2016",
+"a": "Oda, Tomohito",
+"pts": 0.86,
+"src": [
+"MyAnimeList readers"
+],
+"id": 99007,
+"en": "Komi Can't Communicate"
+},
+{
+"t": "Gantz",
+"y": "2000",
+"a": "Oku, Hiroya",
+"pts": 0.855,
+"src": [
+"MyAnimeList readers"
+],
+"id": 564,
+"en": "Gantz"
+},
+{
+"t": "Kuroshitsuji",
+"y": "2006",
+"a": "Toboso, Yana",
+"pts": 0.855,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 3866,
+"en": "Black Butler"
+},
+{
+"t": "Medalist",
+"y": "2020",
+"a": "Tsurumaikada",
+"pts": 0.855,
+"src": [
+"MyAnimeList score"
+],
+"id": 129621,
+"en": ""
+},
+{
+"t": "Uzumaki",
+"y": "1998",
+"a": "Itou, Junji",
+"pts": 0.85,
+"src": [
+"MyAnimeList readers"
+],
+"id": 436,
+"en": "Uzumaki: Spiral into Horror"
+},
+{
+"t": "Tokyo卍Revengers",
+"y": "2017",
+"a": "Wakui, Ken",
+"pts": 0.845,
+"src": [
+"MyAnimeList readers"
+],
+"id": 104565,
+"en": "Tokyo Revengers"
+},
+{
+"t": "Uchuu Kyoudai",
+"y": "2007",
+"a": "Koyama, Chuuya",
+"pts": 0.845,
+"src": [
+"MyAnimeList score"
+],
+"id": 14483,
+"en": "Space Brothers"
+},
+{
+"t": "Black Clover",
+"y": "2015",
+"a": "Tabata, Yuuki",
+"pts": 0.84,
+"src": [
+"MyAnimeList readers"
+],
+"id": 86337,
+"en": "Black Clover"
+},
+{
+"t": "Kono Oto Tomare!",
+"y": "2012",
+"a": "Sakura, Amyuu",
+"pts": 0.84,
+"src": [
+"MyAnimeList score"
+],
+"id": 45143,
+"en": ""
+},
+{
+"t": "Watashitachi no Shiawase na Jikan",
+"y": "2008",
+"a": "Yumeka, Sumomo",
+"pts": 0.84,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 11734,
+"en": ""
+},
+{
+"t": "Fire Punch",
+"y": "2016",
+"a": "Fujimoto, Tatsuki",
+"pts": 0.83,
+"src": [
+"MyAnimeList readers"
+],
+"id": 98270,
+"en": "Fire Punch"
+},
+{
+"t": "Veil",
+"y": "2019",
+"a": "Fukuda, Ikumi",
+"pts": 0.83,
+"src": [
+"MyAnimeList score"
+],
+"id": 132678,
+"en": "Veil"
+},
+{
+"t": "Dandadan",
+"y": "2021",
+"a": "Tatsu, Yukinobu",
+"pts": 0.8250000000000001,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 135496,
+"en": "Dandadan"
+},
+{
+"t": "Claymore",
+"y": "2001",
+"a": "Yagi, Norihiro",
+"pts": 0.825,
+"src": [
+"MyAnimeList readers"
+],
+"id": 583,
+"en": "Claymore"
+},
+{
+"t": "[Oshi no Ko]",
+"y": "2020",
+"a": "Akasaka, Aka, Yokoyari, Mengo",
+"pts": 0.815,
+"src": [
+"MyAnimeList readers"
+],
+"id": 126146,
+"en": "[Oshi no Ko]"
+},
+{
+"t": "Onanie Master Kurosawa",
+"y": "2007",
+"a": "Yokota, Takuma, Ise, Katsura",
+"pts": 0.805,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 8967,
+"en": "Onani Master Kurosawa"
+},
+{
+"t": "JoJo no Kimyou na Bouken Part 6: Stone Ocean",
+"y": "1999",
+"a": "Araki, Hirohiko",
+"pts": 0.8049999999999999,
+"src": [
+"MyAnimeList readers"
+],
+"id": 3009,
+"en": "JoJo's Bizarre Adventure Part 6: Stone Ocean"
+},
+{
+"t": "Kimi to Tsuzuru Utakata",
+"y": "2020",
+"a": "Yuama",
+"pts": 0.8049999999999999,
+"src": [
+"MyAnimeList score"
+],
+"id": 128365,
+"en": "The Summer You Were There"
+},
+{
+"t": "Soul Eater",
+"y": "2003",
+"a": "Ookubo, Atsushi",
+"pts": 0.8,
+"src": [
+"MyAnimeList readers"
+],
+"id": 908,
+"en": "Soul Eater"
+},
+{
+"t": "Dr. Stone",
+"y": "2017",
+"a": "Inagaki, Riichiro, Boichi",
+"pts": 0.795,
+"src": [
+"MyAnimeList readers"
+],
+"id": 103897,
+"en": "Dr. Stone"
+},
+{
+"t": "Look Back",
+"y": "2021",
+"a": "Fujimoto, Tatsuki",
+"pts": 0.7949999999999999,
+"src": [
+"MyAnimeList score",
+"MyAnimeList readers"
+],
+"id": 138673,
+"en": "Look Back"
+},
+{
+"t": "Tower of God",
+"y": "2010",
+"a": "SIU",
+"pts": 0.79,
+"src": [
+"MyAnimeList readers"
+],
+"id": 122663,
+"en": "Tower of God"
+},
+{
+"t": "Usogui",
+"y": "2006",
+"a": "Sako, Toshio",
+"pts": 0.79,
+"src": [
+"MyAnimeList score"
+],
+"id": 9982,
+"en": ""
+},
+{
+"t": "Deadman Wonderland",
+"y": "2007",
+"a": "Kondou, Kazuma, Kataoka, Jinsei",
+"pts": 0.785,
+"src": [
+"MyAnimeList readers"
+],
+"id": 3986,
+"en": "Deadman Wonderland"
+},
+{
+"t": "Umineko no Naku Koro ni Chiru - Episode 7: Requiem of the Golden Witch",
+"y": "2011",
+"a": "Mizuno, Eita, Ryukishi07",
+"pts": 0.785,
+"src": [
+"MyAnimeList score"
+],
+"id": 23900,
+"en": "Umineko WHEN THEY CRY Episode 7: Requiem of the Golden Witch"
+},
+{
+"t": "Ikoku Nikki",
+"y": "2017",
+"a": "Yamashita, Tomoko",
+"pts": 0.775,
+"src": [
+"MyAnimeList score"
+],
+"id": 118804,
+"en": "Journal with Witch"
+}
+]
+}

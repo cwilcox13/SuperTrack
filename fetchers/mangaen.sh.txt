@@ -1,0 +1,21 @@
+cd ./best; timeout 400 python3 -I - <<'EOF'
+import json,time,re,glob,urllib.parse
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+WM=json.load(open(D+'wdmanga.json'));ids=list(WM);EN={}
+for i in range(0,len(ids),300):
+    vals=' '.join('"'+x+'"' for x in ids[i:i+300])
+    for b in sparql(f'SELECT ?mal ?a WHERE {{ VALUES ?mal {{ {vals} }} ?b wdt:P4087 ?mal . ?a schema:about ?b ; schema:isPartOf <https://en.wikipedia.org/> }}') or []:
+        EN[b['mal']['value']]=urllib.parse.unquote(b['a']['value'].rsplit('/',1)[1]).replace('_',' ')
+    time.sleep(1)
+json.dump(EN,open(D+'mangaen.json','w'),ensure_ascii=False);print('enwiki',len(EN))
+AW={}
+for f in glob.glob(D+'raw/m_*.wiki'):
+    name=f.rsplit('/m_',1)[1][:12];s=open(f,encoding='utf8').read()
+    for r in re.split(r'\n\|-|\n\*',s):
+        for m in re.finditer(r"('''''|'')\[\[([^\]|]+)(?:\|[^\]]*)?\]\]",r):
+            art=m.group(2).strip();win=m.group(1)=="'''''" or bool(re.search(r'[Ww]inner|FAEB86|lightyellow|B0C4DE|\{\{yes',r))
+            d=AW.setdefault(art,{});d[name]=max(d.get(name,0),2 if win else 1)
+json.dump(AW,open(D+'mangaaw.json','w'),ensure_ascii=False)
+inv=set(EN.values());print('award titles',len(AW),'matched to manga',sum(1 for a in AW if a in inv))
+EOF

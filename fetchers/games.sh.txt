@@ -1,0 +1,18 @@
+cd data/raw; python3 -I - <<'EOF'
+import re,json
+s=open('games.wiki',encoding='utf8').read()
+rows=s.split('\n|-');out=[];yr=None
+for r in rows:
+    m=re.search(r'(?:rowspan="?\d+"?\s*\|\s*|^\s*\|\s*|!\s*)(?:\[\[[^\]|]*\|)?((?:19|20)\d\d)(?:\]\])?\s*$',r,re.M)
+    if m:yr=int(m.group(1))
+    t=re.search(r"^\|\s*(?:[^|\n]*\|)?''\[\[([^\]|]+)(?:\|([^\]]+))?\]\]''",r,re.M)
+    if not t:continue
+    refs=len(re.findall(r'<ref name',r))
+    cells=[c.strip() for c in re.findall(r'^\|(.*)$',r,re.M)]
+    dev=re.findall(r'\[\[(?:[^\]|]*\|)?([^\]]+)\]\]',cells[2] if len(cells)>2 else '')
+    out.append(dict(t=(t.group(2) or t.group(1)).strip(),art=t.group(1),y=yr,refs=refs,dev=dev[:2]))
+print(len(out),out[:2])
+early=[x for x in out if x['y'] and 1990<=x['y']<=1995];early.sort(key=lambda x:-x['refs'])
+print(len(early));print([(x['t'],x['y'],x['refs']) for x in early[:60]])
+json.dump(out,open('wikigames.json','w'),ensure_ascii=False)
+EOF

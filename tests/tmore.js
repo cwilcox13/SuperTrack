@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 17 Pro Max']});await c.route(/^https:/,r=>r.abort());
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+const now=Date.now();const seed=[['Pinocchio','done'],['Fantasia','want'],['The Grapes of Wrath','doing'],['Rebecca','drop']].map(([t,st],n)=>({id:'dddddddd-'+n,t,type:'film',st,up:now,at:now}));
+await p.evaluate(items=>new Promise(res=>{const r=indexedDB.open('media-log');r.onsuccess=()=>{const tx=r.result.transaction(['items','meta'],'readwrite');items.forEach(i=>tx.objectStore('items').put(i));const m=tx.objectStore('meta');m.put(Date.now(),'lastBackup');m.put(99,'bkCount');m.put(false,'newsOn');tx.oncomplete=res}}),seed);
+await p.reload();await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+await p.click('.chip[data-t="film"]');await p.waitForTimeout(200);await p.click('#best');await p.waitForSelector('#glist .gb');
+const info=async()=>p.evaluate(()=>{const g=[...document.querySelectorAll('#glist .gb')];return {n:g.length,onlist:g.filter(x=>x.classList.contains('onlist')).length,first:g.slice(0,3).map(x=>x.querySelector('h3').textContent),more:g.filter(x=>/Ranked #(5\d\d|6\d\d)/.test(x.textContent)).map(x=>x.querySelector('h3').textContent+' '+x.querySelector('.src').textContent).slice(0,6),sum:document.getElementById('gsum').textContent}});
+console.log('hidden',JSON.stringify(await info()));
+const mb=await p.$('#glist [data-i^="m"][data-g="add"]');await mb.click();await p.waitForTimeout(300);console.log('after adding a reserve',JSON.stringify(await info()));
+await p.uncheck('#ghide');await p.waitForTimeout(200);console.log('all',JSON.stringify(await info()));
+console.log('errors',errs);await b.close()})();

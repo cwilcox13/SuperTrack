@@ -1,0 +1,36 @@
+cd ./best; python3 -I - <<'EOF'
+import json,subprocess,time,re
+D='data/'
+M=json.load(open(D+'mcfilms.json'));W=json.load(open(D+'wd.json'));DT=json.load(open(D+'detail.json'))
+def sparql(q):
+    for a in range(3):
+        r=subprocess.run(['curl','-s','-A','SuperTrackListBuilder/1.0 (personal, low-volume)','--max-time','120','-G','--data-urlencode','query='+q,'-H','Accept: application/sparql-results+json','https://query.wikidata.org/sparql'],capture_output=True).stdout
+        try:return json.loads(r)['results']['bindings']
+        except Exception:time.sleep(15)
+    return []
+SEL='?mc ?itemLabel (MIN(YEAR(?d)) AS ?y) (SAMPLE(?dirLabel) AS ?dir) (SAMPLE(?imdb) AS ?im) (MAX(?n) AS ?links)'
+OPT='OPTIONAL { ?item wdt:P577 ?d } OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P57 ?di . ?di rdfs:label ?dirLabel FILTER(LANG(?dirLabel)="en") } ?item wikibase:sitelinks ?n . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }'
+def put(b,slug=None):
+    v=lambda k:b.get(k,{}).get('value','');s=slug or v('mc')[6:]
+    W[s]=dict(label=v('itemLabel'),y=v('y'),dir=v('dir'),gen='',imdb=v('im'),links=int(v('links') or 0))
+# 3) slugs with a year suffix that Wikidata stores without it
+miss=[x['slug'] for x in M['critic']+M['user'] if x['slug'] not in W and re.search(r'-\d{4}$',x['slug'])];miss=list(dict.fromkeys(miss))
+for i in range(0,len(miss),120):
+    m={'"movie/'+re.sub(r'-\d{4}$','',s)+'"':s for s in miss[i:i+120]}
+    for b in sparql(f'SELECT {SEL} WHERE {{ VALUES ?mc {{ {" ".join(m)} }} ?item wdt:P1712 ?mc . {OPT} }} GROUP BY ?mc ?itemLabel'):
+        s=m.get('"'+b['mc']['value']+'"');yr=re.search(r'-(\d{4})$',s).group(1)
+        if b.get('y',{}).get('value') in (yr,str(int(yr)+1),str(int(yr)-1)):put(b,s)
+    time.sleep(2)
+print('matched without year suffix:',sum(1 for s in miss if s in W),'of',len(miss))
+# 4) widely known films (50+ Wikipedia languages) since 1940 with a Metacritic page
+B=sparql(f'SELECT {SEL} WHERE {{ ?item wdt:P31 wd:Q11424 ; wdt:P1712 ?mc ; wikibase:sitelinks ?n . FILTER(?n >= 50) FILTER(STRSTARTS(?mc,"movie/")) {OPT.replace("?item wikibase:sitelinks ?n . ","")} }} GROUP BY ?mc ?itemLabel')
+new=0
+for b in B:
+    s=b['mc']['value'][6:]
+    if b.get('y',{}).get('value') and int(b['y']['value'])>=1940 and s not in W:put(b);new+=1
+print('popular films found',len(B),'new',new)
+json.dump(W,open(D+'wd.json','w'),ensure_ascii=False)
+known=set(x['slug'] for x in M['critic']+M['user'])
+need=[s for s in set(list(known)+[s for s in W if W[s].get('links',0)>=50 and W[s].get('y') and int(W[s]['y'])>=1940]) if s not in DT or DT[s].get('nu') in (None,'')]
+json.dump(need,open(D+'need.json','w'));print('pages to fetch',len(need))
+EOF

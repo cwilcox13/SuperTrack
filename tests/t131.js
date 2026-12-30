@@ -1,0 +1,17 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],acceptDownloads:true});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await c.route(/wikipedia|wikimedia|tvmaze|themoviedb|wikidata|openlibrary|anilist|googleapis/,r=>r.abort());
+await p.goto('http://localhost:8765/');await p.waitForSelector('#add:not([disabled])');
+const meta=(k,v)=>p.evaluate(([k,v])=>new Promise(r=>{const q=indexedDB.open('media-log');q.onsuccess=()=>{const t=q.result.transaction('meta','readwrite');t.objectStore('meta').put(v,k);t.oncomplete=r}}),[k,v]);
+console.log('empty app dialog?',await p.waitForSelector('#bdlg[open]',{timeout:5000}).then(()=>true).catch(()=>false));
+await p.evaluate(()=>new Promise(r=>{const q=indexedDB.open('media-log');q.onsuccess=()=>{const t=q.result.transaction('items','readwrite');const n={none:1,at:Date.now()};for(let i=0;i<5;i++)t.objectStore('items').put({id:'m'+i,t:'Movie '+i,type:'film',st:'done',s:7,up:Date.now()-20*864e5,pi:n,sm:n,bn:n,sr:n,mr:n});t.oncomplete=r}}));
+await p.reload();await p.waitForSelector('#bdlg[open]',{timeout:8000});console.log('never backed up:',await p.textContent('#bdtxt'));
+await p.click('#bdlater');await p.waitForTimeout(400);await p.reload();console.log('after snooze shown?',await p.waitForSelector('#bdlg[open]',{timeout:5000}).then(()=>true).catch(()=>false));
+await meta('bkSnooze',0);await meta('lastBackup',Date.now()-30*864e5);await p.reload();await p.waitForSelector('#bdlg[open]',{timeout:8000});console.log('old backup:',await p.textContent('#bdtxt'));
+const [dl]=await Promise.all([p.waitForEvent('download',{timeout:5000}).catch(()=>null),p.click('#bdgo')]);await p.waitForTimeout(500);
+console.log('downloaded',dl&&dl.suggestedFilename(),'closed',!(await p.evaluate(()=>document.getElementById('bdlg').open)));
+await p.reload();console.log('right after backup shown?',await p.waitForSelector('#bdlg[open]',{timeout:5000}).then(()=>true).catch(()=>false));
+await meta('lastBackup',Date.now()-9*864e5);await p.reload();console.log('old backup but no changes shown?',await p.waitForSelector('#bdlg[open]',{timeout:5000}).then(()=>true).catch(()=>false));
+await meta('bkFreq',0);await meta('lastBackup',1);await p.reload();console.log('freq never shown?',await p.waitForSelector('#bdlg[open]',{timeout:5000}).then(()=>true).catch(()=>false));
+await p.click('#set');console.log('select',await p.$eval('#bkfreq',e=>e.value));
+console.log('errors',errs);await b.close()})();

@@ -1,0 +1,19 @@
+cd ./best; timeout 300 python3 -I - <<'EOF'
+import json,time
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+rows=json.load(open(D+'malanime.json'))
+qs=sorted({w['q'] for r in rows for w in (r['wd'] or [])})
+r=sparql('SELECT ?s ?p WHERE { VALUES ?s { '+' '.join('wd:'+q for q in qs)+' } ?s wdt:P179 ?p }')
+print('par rows',None if r is None else len(r))
+PAR={}
+for x in r or []:PAR.setdefault(x['s']['value'].rsplit('/',1)[1],x['p']['value'].rsplit('/',1)[1])
+allq=sorted(set(qs)|set(PAR.values()));time.sleep(2)
+r=sparql('SELECT ?p ?lab ?n (MIN(YEAR(?d)) AS ?y) (GROUP_CONCAT(DISTINCT ?cl;separator="|") AS ?cr) (GROUP_CONCAT(DISTINCT ?tl;separator="|") AS ?ty) WHERE { VALUES ?p { '+' '.join('wd:'+q for q in allq)+' } ?p wikibase:sitelinks ?n . OPTIONAL { ?p rdfs:label ?lab FILTER(LANG(?lab)="en") } OPTIONAL { ?p wdt:P580 ?d } OPTIONAL { ?p wdt:P170 ?c . ?c rdfs:label ?cl FILTER(LANG(?cl)="en") } OPTIONAL { ?p wdt:P31 ?t . ?t rdfs:label ?tl FILTER(LANG(?tl)="en") } } GROUP BY ?p ?lab ?n')
+print('det rows',None if r is None else len(r))
+DET={}
+for x in r or []:
+    v=lambda k:x.get(k,{}).get('value','')
+    DET[v('p').rsplit('/',1)[1]]=dict(lab=v('lab'),n=int(v('n')),y=v('y'),cr=v('cr'),ty=v('ty'))
+json.dump(dict(PAR=PAR,DET=DET),open(D+'malpar.json','w'),ensure_ascii=False)
+EOF

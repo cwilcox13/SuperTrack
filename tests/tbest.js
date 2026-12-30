@@ -1,0 +1,14 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices[process.argv[3]||'iPhone 13'],deviceScaleFactor:2});await c.route(/^https:/,r=>r.abort());
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+const now=Date.now();const seed=[{id:'aaaaaaaa-0005',t:'Pinocchio',type:'film',st:'done',s:8,up:now,at:now},{id:'aaaaaaaa-0001',t:'Citizen Kane',type:'film',st:'done',s:9,up:now,at:now},{id:'aaaaaaaa-0002',t:'Vertigo',type:'film',st:'want',up:now,at:now},{id:'aaaaaaaa-0003',t:'Goodnight Punpun',type:'manga',st:'doing',up:now,at:now},{id:'aaaaaaaa-0004',t:'The Wire',type:'show',st:'done',s:5,s5:1,up:now,at:now,w:{},sl:{}}];
+await p.evaluate(items=>new Promise(res=>{const r=indexedDB.open('media-log');r.onsuccess=()=>{const tx=r.result.transaction(['items','meta'],'readwrite');items.forEach(i=>tx.objectStore('items').put(i));const m=tx.objectStore('meta');m.put(Date.now(),'lastBackup');m.put(99,'bkCount');m.put(false,'newsOn');tx.oncomplete=res}}),seed);
+await p.reload();await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+await p.click('.chip[data-t="film"]');await p.waitForTimeout(200);await p.screenshot({path:process.argv[2]+'/best-row.png',clip:{x:0,y:380,width:390,height:200}});
+await p.click('#best');await p.waitForSelector('#gdlg[open]');await p.waitForTimeout(300);
+console.log('films:',await p.$eval('#gsum',e=>e.textContent),'| first rows:',await p.$$eval('#glist .gb',l=>l.slice(0,3).map(g=>g.querySelector('h3').textContent+' ['+(g.querySelector('.onl')||g.querySelector('.recb>p.src:last-child')).textContent+']').join(' ; ')));
+await p.screenshot({path:process.argv[2]+'/best.png'});
+await p.click('#glist [data-g="add"]');await p.waitForTimeout(400);console.log('after +Up next:',await p.$eval('#gsum',e=>e.textContent),'|',await p.$eval('#tm',e=>e.textContent));
+await p.check('#ghide');await p.waitForTimeout(200);console.log('hide finished → first row:',await p.$eval('#glist .gb h3',e=>e.textContent));
+await p.uncheck('#ghide');await p.waitForTimeout(200);await p.click('#glist [data-g="open"]');await p.waitForTimeout(400);console.log('tap status opens entry:',await p.evaluate(()=>[...document.querySelectorAll('dialog[open]')].map(d=>d.id)));await p.keyboard.press('Escape');await p.waitForTimeout(200);
+for(const t of ['show','book','game','manga']){await p.click(`.chip[data-t="${t}"]`);await p.waitForTimeout(150);await p.click('#best');await p.waitForSelector('#gdlg[open]');console.log(t+':',await p.$eval('#gsum',e=>e.textContent),'| #1',await p.$eval('#glist .gb h3',e=>e.textContent));await p.click('#gdone');await p.waitForTimeout(150)}
+console.log('errors',errs);await b.close()})();

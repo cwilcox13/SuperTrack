@@ -1,0 +1,28 @@
+cd ./best; timeout 400 python3 -I - <<'EOF'
+import json,time,collections
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+F=json.load(open(D+'films500.json'));slugs=[r['slug'] for r in F];X={}
+for i in range(0,len(slugs),100):
+    vals=' '.join('"movie/'+s+'"' for s in slugs[i:i+100])
+    q=f'''SELECT ?mc ?b (SAMPLE(?lab) AS ?t) (GROUP_CONCAT(DISTINCT ?tl;separator="|") AS ?ty) (MIN(YEAR(?d)) AS ?y) (MAX(?dur) AS ?mins) (GROUP_CONCAT(DISTINCT ?dl;separator="|") AS ?dir) (GROUP_CONCAT(DISTINCT ?gl;separator="|") AS ?g) WHERE {{ VALUES ?mc {{ {vals} }} ?b wdt:P1712 ?mc .
+ OPTIONAL {{ ?b rdfs:label ?lab FILTER(LANG(?lab)="en") }} OPTIONAL {{ ?b wdt:P31 ?t0 . ?t0 rdfs:label ?tl FILTER(LANG(?tl)="en") }} OPTIONAL {{ ?b wdt:P577 ?d }} OPTIONAL {{ ?b wdt:P2047 ?dur }}
+ OPTIONAL {{ ?b wdt:P57 ?d0 . ?d0 rdfs:label ?dl FILTER(LANG(?dl)="en") }} OPTIONAL {{ ?b wdt:P136 ?g0 . ?g0 rdfs:label ?gl FILTER(LANG(?gl)="en") }} }} GROUP BY ?mc ?b'''
+    for b in sparql(q) or []:
+        v=lambda k:b.get(k,{}).get('value','')
+        X.setdefault(v('mc')[6:],[]).append(dict(q=v('b').rsplit('/',1)[1],t=v('t'),ty=v('ty'),y=v('y'),mins=v('mins'),dir=v('dir'),g=v('g')))
+    time.sleep(1)
+json.dump(X,open(D+'filmcheck.json','w'),ensure_ascii=False)
+print('found',len(X),'of',len(slugs))
+print('missing:',[r['t'] for r in F if r['slug'] not in X])
+print('two Wikidata items:',[(s,[x['t'] for x in v]) for s,v in X.items() if len(v)>1])
+for r in F:
+    for x in X.get(r['slug'],[]):
+        flags=[]
+        if not any(w in x['ty'] for w in ['film','movie']) or any(w in x['ty'] for w in ['television series','miniseries','episode']):flags.append('type='+x['ty'])
+        if x['mins'] and float(x['mins'])<45:flags.append('short '+x['mins']+'min')
+        if x['y'] and abs(int(x['y'])-r['y'])>1:flags.append(f"year WD {x['y']} vs {r['y']}")
+        if 'documentary' in x['g']:flags.append('documentary')
+        if 'concert' in x['g'] or 'concert' in x['ty']:flags.append('concert')
+        if flags:print(r['t'],r['y'],'|',', '.join(flags))
+EOF

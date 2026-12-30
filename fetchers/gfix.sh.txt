@@ -1,0 +1,17 @@
+cd ./best; timeout 400 python3 -I - <<'EOF'
+import json,glob,re,subprocess,time,html
+D='data/';DT={}
+for f in glob.glob(D+'gdet[0-9].json'):DT.update(json.load(open(f)))
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+bad=[s for s,d in DT.items() if d.get('ms') and not d.get('nu')]
+new=['terraria','rocket-league','alan-wake-2','pokemon-legends-arceus','tetris-99','fortnite','league-of-legends','pokemon-red-version','pokemon-gold-version','pokemon-red','pokemon-gold','alan-wake-ii','minecraft','street-fighter-ii-the-world-warrior','super-street-fighter-ii-turbo','pokemon-yellow-version','pokemon-crystal-version','pokemon-ruby-version','pokemon-emerald-version','counter-strike','counter-strike-global-offensive','overwatch-2016','world-of-warcraft','starcraft','diablo-ii','the-sims','half-life','team-fortress-2','left-4-dead-2','apex-legends','the-legend-of-zelda-echoes-of-wisdom','mario-kart-world','pokemon-scarlet','animal-crossing-new-horizons']
+out={}
+for s in bad+new:
+    h=subprocess.run(['curl','-sL','-A',UA,'--max-time','30',f'https://www.metacritic.com/game/{s}/'],capture_output=True).stdout.decode('utf8','ignore')
+    g=lambda p:(re.search(p,h) or [None,None])[1]
+    i=h.find('hero-summary-developer');dev=re.findall(r'(?:href="/company/[^"]+/"[^>]*>|<span class="text-gray-800">)(?:<!--\[-->)?([^<]+)<',h[i:h.find('</p>',i)]) if i>=0 else []
+    us_all=re.findall(r'aria-label="User score ([\d.]+|tbd) out of 10"',h)
+    out[s]=dict(ms=g(r'aria-label="Metascore (\d+) out of 100"'),us=g(r'aria-label="User score ([\d.]+) out of 10"'),nc=g(r'Based on ([\d,]+) Critic Review'),nu=g(r'Based on ([\d,]+) User Rating'),dev=[html.unescape(x).strip() for x in dev][:3],t=html.unescape(g(r'data-testid="hero-title"><h1[^>]*>([^<]+)</h1>') or ''),date=g(r'Initial Release Date:.{0,300}?([A-Z][a-z]{2} \d{1,2}, \d{4})') or g(r'Release Date:.{0,300}?([A-Z][a-z]{2} \d{1,2}, \d{4})'),genre=g(r'"genre":"([^"]+)"'),usall=us_all[:3],ulabel=g(r'(User Score[^<]{0,80})'))
+    print(s,{k:v for k,v in out[s].items() if k not in ('dev',)},flush=True);time.sleep(0.3)
+json.dump(out,open(D+'gfix.json','w'),ensure_ascii=False)
+EOF

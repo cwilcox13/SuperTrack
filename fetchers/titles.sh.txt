@@ -1,0 +1,18 @@
+cd ./best; python3 -I - <<'EOF'
+import json,re,subprocess,html,time,os
+D='data/'
+exec(open(D+'films500.py').read().split("rows.sort(key=lambda r:-r['score'])")[0].replace("print(","(lambda *a,**k:None)("))
+rows.sort(key=lambda r:-r['score'])
+T=json.load(open(D+'titles.json')) if os.path.exists(D+'titles.json') else {}
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+for r in rows[:650]:
+    s=r['slug']
+    if s in T:continue
+    if r['slug'].replace('-',' ').title()==r['t'] or re.match(r'Q\d+$',r['t']):
+        h=subprocess.run(['curl','-sL','-A',UA,'--max-time','30',f'https://www.metacritic.com/movie/{s}/'],capture_output=True).stdout.decode('utf8','ignore')
+        m=re.search(r'<h1[^>]*>\s*([^<]+?)\s*</h1>',h) or re.search(r'<title>([^<|]+?)(?: Reviews)? - Metacritic',h)
+        if m:T[s]=html.unescape(m.group(1)).strip()
+        time.sleep(0.4)
+json.dump(T,open(D+'titles.json','w'),ensure_ascii=False)
+print(len(T),list(T.items())[:8])
+EOF

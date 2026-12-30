@@ -1,0 +1,17 @@
+while [ $(ls data/raw/mct | wc -l) -lt 120 ] && pgrep -f "browse/tv/all" >/dev/null; do sleep 10; done; sleep 3; cd ./best; python3 -I - <<'EOF'
+import re,html,json
+D='data/'
+def parse(kind):
+    out=[];seen=set()
+    for i in range(1,61):
+        try:s=open(D+f'raw/mct/{kind}{i}.html',encoding='utf8').read()
+        except FileNotFoundError:continue
+        for m in re.finditer(r'data-testid="product-title"[^>]*><span>(\d+)\. </span><span>([^<]+)</span>',s):
+            sl=re.findall(r'href="/tv/([^"/]+)/"',s[max(0,m.start()-4000):m.start()])
+            if not sl or sl[-1] in seen:continue
+            seg=s[m.end():m.end()+5000];d=re.search(r'uppercase[^"]*"><span>([^<]*)</span>',seg);ms=re.search(r'aria-label="Metascore (\d+) out of 100"',seg);us=re.search(r'aria-label="User score ([\d.]+) out of 10"',seg)
+            seen.add(sl[-1]);out.append(dict(slug=sl[-1],t=html.unescape(m.group(2)).strip(),date=d.group(1) if d else '',ms=int(ms.group(1)) if ms else None,us=float(us.group(1)) if us else None))
+    return out
+C=parse('metascore');U=parse('userscore');print(len(C),len(U),C[-1]['ms'],U[-1]['us'])
+json.dump(dict(critic=C,user=U),open(D+'mctv.json','w'),ensure_ascii=False)
+EOF

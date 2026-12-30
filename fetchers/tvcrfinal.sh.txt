@@ -1,0 +1,18 @@
+cd ./best; python3 -I - <<'EOF'
+import json,re,unicodedata,glob
+D='data/'
+R=json.load(open(D+'tvcrfinal.json'))
+R.update({"Lemony Snicket's A Series of Unfortunate Events":'Mark Hudis and Barry Sonnenfeld','Wolf Hall':'Peter Straughan','Bleak House':'Andrew Davies','Fallout':'Geneva Robertson-Dworet and Graham Wagner','Death Note':'Tsugumi Ohba and Takeshi Obata','Abbott Elementary':'Quinta Brunson','The Venture Brothers':'Jackson Publick','The Plot Against America':'David Simon and Ed Burns','Alice in Borderland':'Haro Aso','Code Geass: Lelouch of the Rebellion':'Gorō Taniguchi and Ichirō Ōkouchi'})
+json.dump(R,open(D+'tvcrfinal.json','w'),ensure_ascii=False);print('blank left',[t for t,v in R.items() if not v])
+CUR=json.load(open('./tv_now.json'))
+def k(t):t=unicodedata.normalize('NFKD',t).encode('ascii','ignore').decode().lower();t=re.sub(r'^(the|a|an) ','',t);return re.sub(r'[^a-z0-9]','',t)
+have={k(r[0]) for r in CUR}
+names=["The Boys","Euphoria","Squid Game","Bob's Burgers","Family Guy","House of the Dragon","Yellowstone","Bluey","Attack on Titan","Fullmetal Alchemist: Brotherhood","Cowboy Bebop","Neon Genesis Evangelion","Dragon Ball Z","The Sopranos","24","The Crown","Ted Lasso","Wednesday","The Witcher","Peaky Blinders","Mad Men","The Mandalorian","The Last of Us","Succession","The White Lotus","Fargo","True Detective","Black Mirror","Hunter x Hunter","Jujutsu Kaisen","Demon Slayer","My Hero Academia","One Punch Man","Mob Psycho 100","Steins;Gate","Frieren: Beyond Journey's End","Gravity Falls","Over the Garden Wall","Steven Universe","Futurama","The Office","Brooklyn Nine-Nine","The Good Place","Schitt's Creek","Lost","House of Cards","Outlander","Shameless","Ozark","Mindhunter","Narcos","The Expanse","Westworld","Better Call Saul","Daredevil","Twin Peaks","Columbo","Prime Suspect","Cracker","Blackadder","Fawlty Towers","Only Fools and Horses","The Twilight Zone","Star Trek: The Next Generation","Babylon 5","Cowboy Bebop","Monster","Death Note","Code Geass","Gurren Lagann"]
+miss=[n for n in dict.fromkeys(names) if k(n) not in have];print('missing',len(miss),miss)
+W=json.load(open(D+'wdtv.json'));M=json.load(open(D+'mctv.json'));DT={}
+for f in glob.glob(D+'tvdet*[0-9].json'):DT.update(json.load(open(f)))
+for n in miss:
+    sl=[s for s,w in W.items() if k(w.get('label',''))==k(n)]+[x['slug'] for x in M['critic']+M['user'] if k(x['t'])==k(n)]
+    sl=list(dict.fromkeys(sl))[:2]
+    print(n,'|',[(s,W.get(s,{}).get('y'),W.get(s,{}).get('gen','')[:60],DT.get(s,{}).get('ms'),DT.get(s,{}).get('us'),DT.get(s,{}).get('nc'),DT.get(s,{}).get('nu')) for s in sl] or 'NOT IN POOL')
+EOF

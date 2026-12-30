@@ -1,0 +1,23 @@
+cd ./best; python3 - <<'EOF'
+import json
+D='data/'
+d=json.load(open(D+'gdlc.json'))
+d+=['metal-gear-solid-3-subsistence','super-mario-advance-4-super-mario-bros-3','super-mario-64-ds','the-legend-of-zelda-a-link-to-the-past-four-swords','the-legend-of-zelda-ocarina-of-time-master-quest','shin-megami-tensei-persona-3-fes','shin-megami-tensei-persona-3-portable','shin-megami-tensei-persona-4','final-fantasy-vii-remake-intergrade','cyberpunk-2077-phantom-liberty','cuphead-in-the-delicious-last-course','final-fantasy-xiv-endwalker','final-fantasy-xiv-shadowbringers','warcraft-iii-the-frozen-throne','starcraft-ii-legacy-of-the-void','age-of-empires-ii-the-conquerors-expansion','warhammer-40000-dawn-of-war---dark-crusade','age-of-empires-ii-definitive-edition','dragon-quest-xi-s-echoes-of-an-elusive-age---definitive-edition','pokemon-soulsilver-version','pokemon-white-version']
+json.dump(d,open(D+'gdlc.json','w'))
+p=D+'g500.py';s=open(p).read()
+s=s.replace("rows.sort(key=lambda r:-r['score']);out=[];seen=set()\nfor r in rows:","""rows.sort(key=lambda r:-r['score']);out=[];seen=set()
+REN={'Cyberpunk 2077: Ultimate Edition':('Cyberpunk 2077',2020),'Diablo III: Ultimate Evil Edition':('Diablo III',2012),'Rise of the Tomb Raider: 20 Year Celebration':('Rise of the Tomb Raider',2015),'The Witcher: Enhanced Edition':('The Witcher',2007),'Pokemon HeartGold Version':('Pokémon HeartGold and SoulSilver',2009),'Pokemon Black Version':('Pokémon Black and White',2010),'Pokemon Platinum Version':('Pokémon Platinum',2008),'Pokemon Pokopia':('Pokémon Pokopia',None),'INSIDE':('Inside',None),'LIMBO':('Limbo',None),'DOOM Eternal':('Doom Eternal',None),'DAVE THE DIVER':('Dave the Diver',None),'PRAGMATA':('Pragmata',None),'CONTROL Resonant':('Control Resonant',None),'Starcraft II: Wings of Liberty':('StarCraft II: Wings of Liberty',None),'Death Stranding 2: On The Beach':('Death Stranding 2: On the Beach',None),'Resident Evil (Remake)':('Resident Evil',None),'God of War: Ragnarok':('God of War Ragnarök',None)}
+WY={}
+for g in WG:
+    if g['y']:WY.setdefault(k(g['t']),g['y'])
+for r in rows:
+    if r['t'] in REN:
+        t,y=REN[r['t']];r['t']=t;r['y']=y or r['y']
+    wy=WY.get(k(r['t']))
+    if wy and wy<r['y']-1 and not r['slug'].startswith('wiki:') and r['t'] not in ('Resident Evil','Silent Hill 2','Shadow of the Colossus','Demon\\'s Souls','Resident Evil 2','Resident Evil 4','Dead Space','Tomb Raider','The Legend of Zelda: Link\\'s Awakening','Final Fantasy VII Remake'):r['y']=wy
+    if r['y']<1990:continue""")
+open(p,'w').write(s)
+EOF
+python3 -I g500.py | sed -n '1,2p;/^\[/p'; python3 -I -c "
+import json;T=json.load(open('data/g500.json'))
+for n in ['Chrono Trigger','Final Fantasy VI','Castlevania: Symphony of the Night','Final Fantasy Tactics','Cyberpunk 2077','Pokémon Black and White','Persona 3 Reload','Persona 4 Golden','Minecraft','Tetris','Doom','Street Fighter II']:print(n,[(i+1,r['y']) for i,r in enumerate(T) if r['t']==n])"

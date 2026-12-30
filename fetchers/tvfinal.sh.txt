@@ -1,0 +1,37 @@
+cd ./best; timeout 200 python3 -I - <<'EOF'
+import json,math,re,unicodedata,os
+D='data/'
+exec(open(D+'wdbook.py').read().split("ROOTS=")[0])
+r=sparql('SELECT ?n WHERE { ?b wdt:P1712 "tv/the-office-uk" ; wikibase:sitelinks ?n }');ofn=int(r[0]['n']['value']) if r else 60;print('office uk links',ofn)
+T=json.load(open(D+'tv500.json'));G=json.load(open(D+'malgroups.json'));CR=json.load(open(D+'tvcrfinal.json'))
+CUR=json.load(open('./tv_now.json'))
+def k(t):t=unicodedata.normalize('NFKD',t).encode('ascii','ignore').decode().lower();t=re.sub(r'^(the|a|an) ','',t);return re.sub(r'[^a-z0-9]','',t)
+have={k(r['t']) for r in T}|{'dandadan','codegeasslelouchoftherebellion','narutoshippuden'}
+AN={'Fullmetal Alchemist: Brotherhood':'Hiromu Arakawa','Steins;Gate':'Chiyomaru Shikura','Hunter × Hunter':'Yoshihiro Togashi','Gintama':'Hideaki Sorachi','Clannad':'Jun Maeda','Vinland Saga':'Makoto Yukimura','Cowboy Bebop':'Shinichirō Watanabe','One Piece':'Eiichiro Oda','Attack on Titan':'Hajime Isayama','Violet Evergarden':'Kana Akatsuki','Gurren Lagann':'Hiroyuki Imaishi and Kazuki Nakashima','Your Lie in April':'Naoshi Arakawa','Mob Psycho 100':'ONE','Made in Abyss':'Akihito Tsukushi','Kaguya-sama: Love is War':'Aka Akasaka','Jujutsu Kaisen':'Gege Akutami',"JoJo's Bizarre Adventure":'Hirohiko Araki','Haikyu!!':'Haruichi Furudate','Oshi no Ko':'Aka Akasaka and Mengo Yokoyari','Frieren':'Kanehito Yamada and Tsukasa Abe','Monster':'Naoki Urasawa','86':'Asato Asato','One-Punch Man':'ONE and Yusuke Murata','Demon Slayer: Kimetsu no Yaiba':'Koyoharu Gotouge','Neon Genesis Evangelion':'Hideaki Anno','Puella Magi Madoka Magica':'Gen Urobuchi','Dragon Ball Z':'Akira Toriyama'}
+REN={'Frieren':"Frieren: Beyond Journey's End",'Kaguya-sama: Love is War':'Kaguya-sama: Love Is War','Hunter × Hunter':'Hunter x Hunter','One Piece':'One Piece (anime)'}
+add=[]
+for q,g in G.items():
+    if g['y']<1980 or 'season' in g['ty'] or 'program block' in g['ty'] or 'manga series' in g['ty'] or k(g['t']) in have:continue
+    ok=(g['sc']>=8.5 and g['mem']>=1e6) or g['mem']>=3e6 or (g['n']>=30 and g['sc']>=8.2 and g['mem']>=1e6)
+    if not ok:continue
+    if g['t'] not in AN:print('NO CREATOR',g['t']);continue
+    nu=g['mem']/2000;A=(nu*g['sc']*10+100*65)/(nu+100);C=69
+    R=0.5*min(1,math.log1p(g['n'])/math.log1p(140))+0.5*min(1,math.log1p(nu)/math.log1p(5000))
+    add.append(dict(t=REN.get(g['t'],g['t']),y=g['y'],cr=AN[g['t']],score=0.4*(C-50)/50+0.4*(A-50)/50+0.2*R,src='mal'))
+nu=524;C=(47*97+5*65)/52;A=(nu*82+100*65)/(nu+100);R=0.5*min(1,math.log1p(ofn)/math.log1p(140))+0.5*min(1,math.log1p(nu)/math.log1p(5000))
+add.append(dict(t='The Office (UK)',y=2001,cr='Ricky Gervais and Stephen Merchant',score=0.4*(C-50)/50+0.4*(A-50)/50+0.2*R,src='mc'))
+crb={r[4]:r[2] for r in CUR}
+base=[]
+for i,r in enumerate(T):
+    t=CUR[[c[4] for c in CUR].index(i+1)][0];cr=CR.get(t) or crb[i+1]
+    if t=='The Office':t='The Office (US)'
+    base.append(dict(t=t,y=r['y'],cr=cr,score=r['score'],src='old'))
+allr=sorted(base+add,key=lambda r:-r['score'])[:500]
+new=[r for r in allr if r['src']!='old'];gone=[r for r in base if r not in allr]
+print('added',len(new),'; '.join(f"{r['t']} #{allr.index(r)+1}" for r in new))
+print('dropped',len(gone),'; '.join(f"{r['t']} ({r['y']})" for r in gone))
+rows=[[r['t'],r['y'],r['cr'],'',i+1] for i,r in enumerate(allr)]
+rows.sort(key=lambda x:(x[1],x[4]))
+print('blank cr',[r[0] for r in rows if not r[2]])
+json.dump(rows,open(D+'tvfinal.json','w'),ensure_ascii=False)
+EOF
