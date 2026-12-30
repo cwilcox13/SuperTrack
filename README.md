@@ -65,6 +65,14 @@ Keep these when you refresh.
    - **Books:** `scripts/wdbook.py`, then `fetchers/bfame.sh.txt` and `fetchers/bookform.sh.txt` for new items.
    - **Manga:** the MyAnimeList ranking (`fetchers/malrank.sh.txt`), then `fetchers/wdmanga.sh.txt` and `scripts/mlinks.py` for new entries.
    - **How to send requests:** use the User-Agent `SuperTrackListBuilder/1.0 (personal, low-volume)`. Wait 2–3 seconds between requests. Wikipedia's API often refuses with "too many requests", so don't depend on it.
+   - **Shortcut scripts** (they pace requests and use the right User-Agent, and only fetch detail pages for titles that could reach the spares):
+     ```
+     cp -r data ../olddata; export LB_WORK=/tmp/lbwork/
+     python3 -I scripts/refresh_mc.py browse YEAR1 YEAR2 && python3 -I scripts/refresh_mc.py detail
+     python3 -I scripts/refresh_merge.py mc
+     python3 -I scripts/refresh_mal.py 2500 500 && python3 -I scripts/refresh_merge.py manga ../olddata/malrank.json
+     python3 -I scripts/wdbook.py && python3 -I scripts/refresh_merge.py books ../olddata/wdbook.json
+     ```
    - If a source fails, keep its cached data, carry on, and say so in the summary.
 3. **Score.** From this folder, run each of these:
    ```
@@ -75,7 +83,7 @@ Keep these when you refresh.
    python3 -I scripts/m_res.py
    ```
 4. **Rewrite the spares.** In the app checkout, run `LB_DATA=<this folder>/data/ node <this folder>/scripts/reswrite.js`.
-5. **Review the new spares.** Compare old and new `BEST_MORE`. For every title that's new, check it against the rules above. Look in particular for TV films, specials, anthologies, documentaries, short films, spin-offs, erotica, and rows with no creator.
+5. **Review the new spares.** Compare old and new `BEST_MORE`. `node scripts/compare.js OLD_best.js NEW_best.js` lists the changes and confirms the main lists are untouched. For every title that's new, check it against the rules above. Look in particular for TV films, specials, anthologies, documentaries, short films, spin-offs, erotica, and rows with no creator.
    - Fix problems by adding to `DROP`, `TF` or `AU` in `reswrite.js` and rerunning step 4.
    - Never change `BEST` (the main lists) or `BEST_FROM` in a refresh.
 6. **Release.** In the app:
