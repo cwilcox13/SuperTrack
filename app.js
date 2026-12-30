@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="189";
+const VERSION="190";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -336,6 +336,7 @@ function recMatch(t,r){const nk=nameKey(r.n),ks=new Set([looseKey(r.n),r.on?loos
 /* on the Best of all time lists (main or spares): a small nudge for acclaim */
 const bestSet={};const bestHas=(t,e)=>{if(typeof BEST!=="object"||!BEST[t])return false;if(!bestSet[t])bestSet[t]=new Set(BEST[t].concat((typeof BEST_MORE==="object"&&BEST_MORE[t])||[]).map(r=>looseKey(r[0])+"|"+String(r[1]).slice(0,4)));
   const y=String(e.y||"").slice(0,4);return [e.n,e.on].some(n=>n&&[0,-1,1].some(d=>bestSet[t].has(looseKey(n)+"|"+(+y+d))))};
+const GM_REREL=/\b(remaster(ed)?|definitive|special|gold|complete|deluxe|anniversary|game of the year|goty|enhanced|legendary|ultimate) edition\b|\bremaster(ed)?\b|\bHD\b(?!-2D)|\bdirector'?s cut\b|\b(collection|trilogy|bundle|compilation|expansion|dlc|soundtrack)\b|: (the )?(complete|definitive)/i;
 const RNICHE={show:new Set([10764,10767,10763,10762,10766,99]),film:new Set([99,10770])};
 const tmdbImg=p=>/^\/[\w.-]{1,80}$/.test(p||"")?"https://image.tmdb.org/t/p/w185"+p:"";
 const RIMG=/^https:\/\/(image\.tmdb\.org|s4\.anilist\.co|covers\.openlibrary\.org|cdn\.akamai\.steamstatic\.com)\/[^\s"'<>]{1,300}$/;
@@ -427,7 +428,10 @@ function bkFeat(subs,auth){const kw=[],cr=[];
   for(const [k,n] of auth)if(/^OL\d+A$/.test(k||"")){const h=hid(k);cr.push(h);tmNames.set("book:a"+h,k);if(n)tmNames.set("book:p"+h,String(n).slice(0,60))}
   return {kw,cr:cr.slice(0,3),nw:[]}}
 const BK_F="&fields=key,title,author_name,author_key,first_publish_year,cover_i,ratings_average,ratings_count,subject";
-const bkCand=(d,g)=>d&&d.title&&/^\/works\/OL\d+W$/.test(d.key||"")?{k:d.key,n:cut(d.title,200),y:d.first_publish_year?String(d.first_publish_year):"",img:+d.cover_i>0?"https://covers.openlibrary.org/b/id/"+Math.floor(+d.cover_i)+"-M.jpg":"",o:(d.author_name&&d.author_name[0]?"by "+cut(d.author_name[0],100):""),c:cut((d.author_name||[])[0],120),g,l:"",
+/* books you'd want: novels in the genres of your Best list (fantasy, sci-fi, mystery, thriller, suspense, horror), not collections */
+const BK_OK=/fantas|science fiction|sci-fi|mystery|detective|thriller|suspense|horror|crime|dystopia|ghost|supernatural|vampire|magic|space|time travel|espionage|spy/i,BK_NO=/short stories|antholog|collection|essays|poetry|juvenile|picture book|comic|graphic novel/i;
+const bkBad=d=>{const sj=(d.subject||[]).slice(0,40).join("|");return !BK_OK.test(sj)||BK_NO.test(sj+"|"+(d.title||""))};
+const bkCand=(d,g)=>d&&d.title&&/^\/works\/OL\d+W$/.test(d.key||"")?{k:d.key,bad:bkBad(d)?1:0,n:cut(d.title,200),y:d.first_publish_year?String(d.first_publish_year):"",img:+d.cover_i>0?"https://covers.openlibrary.org/b/id/"+Math.floor(+d.cover_i)+"-M.jpg":"",o:(d.author_name&&d.author_name[0]?"by "+cut(d.author_name[0],100):""),c:cut((d.author_name||[])[0],120),g,l:"",
   q:(+d.ratings_count||0)<5?.45:clampQ(((+d.ratings_average||0)-3)/1.1),...bkFeat(bkSubs(d.subject,15),(d.author_key||[]).slice(0,2).map((k,i)=>[k,(d.author_name||[])[i]]))}:null;
 /* AniList: themes are its tags (only ones central to the story, no spoilers), makers are the story and art authors */
 const AL_FEAT="tags{id name rank isMediaSpoiler isAdult} staff(perPage:6,sort:RELEVANCE){edges{role node{id name{full}}}}";
@@ -514,13 +518,15 @@ async function buildRecs(t){
       const niche=NI&&e.g.some(g=>NI.has(g)&&!gW.has(g));
       /* the kinds you left out of your Best lists (reality, talk, news, soaps, kids' shows, documentaries, TV movies) are never suggested */
       if(NI&&e.g.some(g=>NI.has(g))){e.score=0;continue}
+      /* and the same for the other lists: genre books only, Japanese manga only, no game re-releases, remasters or expansions */
+      if(e.bad||(t==="manga"&&e.l&&e.l!=="JP")||(t==="game"&&GM_REREL.test(e.n))){e.score=0;continue}
       const lang=(t==="show"||t==="film"||t==="manga")&&e.l&&!langs.has(e.l)?.55:1;
       /* each genre none of your favourites has, or that the ones you disliked share, counts against it */
-      const gs=(e.g||[]).slice(0,4);let off=1;for(const g of gs){if(!(gW.get(g)>0))off*=TMT(t)?.65:.8;else if((gNeg.get(g)||0)>=2&&(gW.get(g)||0)/gTot<.15)off*=.75}
+      const gs=(e.g||[]).slice(0,4);let off=1;for(const g of gs){if(!(gW.get(g)>0))off*=.65;else if((gNeg.get(g)||0)>=2&&(gW.get(g)||0)/gTot<.15)off*=.75}
       e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.5*(e.hits-1))*(niche?.15:1)*Math.max(.3,off)*(bestHas(t,e)?1.3:1)}
     if(DEEP(t)){
       /* look closer at the best 30: keywords, creators and networks they share with your favourites, and with what you turned down */
-      const top=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,TMT(t)?60:30),topK=new Set(top.map(e=>e.k));
+      const top=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60),topK=new Set(top.map(e=>e.k));
       const kwTot=[...kwW.values()].filter(v=>v>0).reduce((a,b)=>a+b,0)||1,crMax=Math.max(1,...crW.values()),nwMax=Math.max(1,...nwW.values());
       if(t==="game"){await gmDetails(top);await gmLabels([...kwW.keys()].filter(k=>kwW.get(k)>0).sort((a,b)=>kwW.get(b)-kwW.get(a)).slice(0,60).concat([...crW.keys()].filter(k=>crW.get(k)>0).slice(0,30)))}
       const no=(recNo[t]||[]).concat(negF.map(d=>({g:d.g,kw:d.kw,cr:d.cr,nw:d.nw})));
