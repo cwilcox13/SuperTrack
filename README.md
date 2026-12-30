@@ -93,3 +93,7 @@ Keep these when you refresh.
    - Commit to `main` and push.
 7. **Save the builder.** Commit the updated `data/` and any script changes to `list-builder` and push.
 8. **Report.** Write a short summary: how many spares changed per category, the notable new titles, anything dropped and why, and any source that failed.
+
+## Publish guard
+
+`scripts/guard.sh APP_CHECKOUT` must pass before anything is pushed to `main`. It refuses unless the new commit changes only the `BEST_MORE` line of `best.js`, the `VERSION` line of `app.js` and the cache name in `sw.js`, and every spare row is plain text with a 4-digit year and a whole-number rank. The scheduled refresh runs the copy from `origin/list-builder` as fetched, never an edited one, and never changes `scripts/guard.sh` or `tests/`.
