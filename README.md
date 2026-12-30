@@ -28,7 +28,7 @@ Keep these when you refresh.
 - Animated films and anime count. Documentaries and concert films don't.
 
 **TV**
-- First aired 1990 on.
+- First aired 1990 on. Exceptions on the main list, at the owner's request: Seinfeld and The Simpsons (1989).
 - Genres: drama, comedy, sci-fi/fantasy, crime/thriller, horror and animation only.
 - Never include reality, documentary, soap opera, talk, game or news shows, anthologies, TV films or specials.
 - Sketch comedies stay; the owner asked for that.
