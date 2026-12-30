@@ -358,4 +358,4 @@ header.mini .tools{margin-top:8px}
 .row:has(>#best){flex-wrap:nowrap}.row:has(>#best)>select{min-width:0;flex:1 1 0}
 .row:has(>#best)>.btn{padding-left:12px;padding-right:12px}
 .grk.gyr{flex-basis:46px;font-size:19px;padding-top:2px}
-.gb .btns{gap:8px;flex-wrap:nowrap}.gb .btns .btn{padding:0 12px;white-space:nowrap}
+.gb{flex-wrap:wrap}.gb .recb{flex:1;min-width:0}.gbt{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gbt .btn{padding:0 4px;min-width:0;font-size:15px;line-height:1.15}
