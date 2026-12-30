@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 17 Pro Max']});await c.route(/^https:/,r=>r.abort());
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+const now=Date.now();const seed=[{id:'eeeeeeee-1',t:'Hades',type:'game',st:'want',gm:{id:'hades',at:1},up:now,at:now},{id:'eeeeeeee-2',t:'Dune',type:'book',st:'want',up:now,at:now}];
+await p.evaluate(items=>new Promise(res=>{const r=indexedDB.open('media-log');r.onsuccess=()=>{const tx=r.result.transaction(['items','meta'],'readwrite');items.forEach(i=>tx.objectStore('items').put(i));const m=tx.objectStore('meta');m.put(Date.now(),'lastBackup');m.put(99,'bkCount');m.put(false,'newsOn');tx.oncomplete=res}}),seed);
+await p.reload();await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});await p.click('.chip[data-t="game"]');await p.waitForTimeout(200);
+await p.click('#list .item .meta');await p.waitForTimeout(300);await p.click('#fdel');await p.waitForTimeout(300);
+console.log('toast',await p.textContent('#toast'),'| tn visible',await p.isVisible('#tn'));await p.screenshot({path:process.argv[2]+'/gone.png'});
+await p.click('#tn');await p.waitForTimeout(300);console.log('toast2',await p.textContent('#tm'),'| tn visible',await p.isVisible('#tn'));
+const g=await p.evaluate(()=>new Promise(res=>{const r=indexedDB.open('media-log');r.onsuccess=()=>{const q=r.result.transaction('meta').objectStore('meta').get('recGone');q.onsuccess=()=>res(q.result)}}));console.log('stored',JSON.stringify(g));
+await p.reload();await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});await p.waitForTimeout(300);
+console.log('errors',errs);await b.close()})();
