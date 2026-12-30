@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="179";
+const VERSION="180";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -577,20 +577,25 @@ function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$
   let fin=0,on=0,dr=0;const rows=L.map((row,i)=>{const id=bestMatch(t,row),x=id&&items.get(id);if(x){if(x.st==="done")fin++;else if(x.st==="drop")dr++;else on++}return {row,i,id,x}});
   const verb=t==="book"||t==="manga"?"read":t==="game"?"played":"watched";
   $("gsum").textContent=`You've ${verb} ${fin} of these ${L.length}`+(dr?` · ${dr} didn’t like`:"")+(on?` · ${on} more on your lists`:"");
-  $("glist").innerHTML=rows.filter(r=>!(hide&&r.x&&(r.x.st==="done"||r.x.st==="drop"))).map(({row,i,id,x})=>{
+  const bd=typeof BEST_BYDATE==="object"&&BEST_BYDATE[t];let vis=rows;
+  /* titles already on your lists step aside, and the next-best ones (ranked past the top list) fill their places */
+  if(hide){vis=rows.filter(r=>!r.x);const M=typeof BEST_MORE==="object"&&BEST_MORE[t]||[];
+    for(let j=0;j<M.length&&vis.length<L.length;j++){if(!bestMatch(t,M[j]))vis.push({row:M[j],i:"m"+j,id:null,x:null})}
+    vis.sort(bd?(a,b)=>(+a.row[1]||0)-(+b.row[1]||0)||a.row[4]-b.row[4]:(a,b)=>a.row[4]-b.row[4])}
+  $("glist").innerHTML=vis.map(({row,i,id,x})=>{
     const st=x?(x.st==="done"?"✓ Finished"+(x.s?" · "+score(x.s)+"/"+(x.s5?5:10):""):x.st==="drop"?"✗ Tried it, didn’t like it":x.st==="doing"?"In progress":"On Up next"):"";
-    const bd=typeof BEST_BYDATE==="object"&&BEST_BYDATE[t],meta=[bd&&row[4]?"Ranked #"+row[4]:"",row[2],row[3]].filter(Boolean).join(" · ");
-    return `<div class="gb${x?" onlist":""}"><div class="grk${bd?" gyr":""}">${bd?esc(row[1]):i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]&&!bd?` <small>${esc(row[1])}</small>`:""}</h3>
+    const meta=[bd&&row[4]?"Ranked #"+row[4]:"",row[2],row[3]].filter(Boolean).join(" · ");
+    return `<div class="gb${x?" onlist":""}"><div class="grk${bd?" gyr":""}">${bd?esc(row[1]):row[4]||i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]&&!bd?` <small>${esc(row[1])}</small>`:""}</h3>
       ${meta?`<p class="src">${esc(meta)}</p>`:""}
-      ${x?`<p><button class="onl gopen" type="button" data-g="open" data-id="${esc(id)}">${esc(st)}</button></p>`:`<p class="src">Not in your list</p>`}</div>${x?"":`<div class="gbt"><button class="btn pri" type="button" data-g="add" data-i="${i}">+ Up next</button><button class="btn" type="button" data-g="go" data-i="${i}">In progress</button><button class="btn" type="button" data-g="fin" data-i="${i}">Finished</button><button class="btn" type="button" data-g="nope" data-i="${i}">Didn’t like</button></div>`}</div>`}).join("")||`<p class="src">You've ${verb} all of them.</p>`;
-  $("gnote").textContent="Combined from "+BEST_FROM[t]+". Built in "+BEST_AT+"; nothing is looked up.";}
+      ${x?`<p><button class="onl gopen" type="button" data-g="open" data-id="${esc(id)}">${esc(st)}</button></p>`:`<p class="src">Not in your list</p>`}</div>${x?"":`<div class="gbt"><button class="btn pri" type="button" data-g="add" data-i="${i}">+ Up next</button><button class="btn" type="button" data-g="go" data-i="${i}">In progress</button><button class="btn" type="button" data-g="fin" data-i="${i}">Finished</button><button class="btn" type="button" data-g="nope" data-i="${i}">Didn’t like</button></div>`}</div>`}).join("")||`<p class="src">They're all on your lists.</p>`;
+  $("gnote").textContent=(hide?"Titles already on your lists are hidden, and the next-best titles (ranked past "+L.length+") fill their places. ":"")+"Combined from "+BEST_FROM[t]+". Built in "+BEST_AT+"; nothing is looked up.";}
 $("best").onclick=()=>{bestT=BEST[ftype]?ftype:"film";$("gdlg").showModal();drawBest();$("glist").scrollTop=0};
 $("gdone").onclick=()=>$("gdlg").close();
 $("ghide").onchange=drawBest;$("rdlg").addEventListener("close",drawBest);$("pdlg").addEventListener("close",drawBest);
 $("gdlg").addEventListener("click",async e=>{if(e.target===$("gdlg")){$("gdlg").close();return}
   const b=e.target.closest("[data-g]");if(!b)return;const t=bestT;
   if(b.dataset.g==="open"){const id=b.dataset.id;if(!items.get(id))return;$("gdlg").close();openItem(id);return}
-  const row=(BEST[t]||[])[+b.dataset.i];if(!row||bestMatch(t,row))return;const id=newId();
+  const ix=String(b.dataset.i),row=ix[0]==="m"?((typeof BEST_MORE==="object"&&BEST_MORE[t])||[])[+ix.slice(1)]:(BEST[t]||[])[+ix];if(!row||bestMatch(t,row))return;const id=newId();
   const nope=b.dataset.g==="nope",fin=b.dataset.g==="fin",x=clean({t:row[0],type:t,st:nope?"drop":fin?"done":"want",rd:String(row[1]||""),c:row[2]||"",up:Date.now(),at:Date.now()});
   items.set(id,x);render();await put(id,x);showBackup();if(t==="show")queueTv([id],true);else queuePosters([id]);drawBest();if(b.dataset.g==="go"){startItem(id);drawBest();return}haptic("tick");if(fin)openRate(id);
   toast((nope?"Marked “"+row[0].slice(0,30)+"” as tried and not liked":fin?"Logged “"+row[0].slice(0,30)+"” as finished":"Added “"+row[0].slice(0,30)+"” to Up next"),()=>{items.delete(id);render();dbDel(id).catch(()=>{});drawBest()})});
