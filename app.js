@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="187";
+const VERSION="188";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -594,7 +594,7 @@ function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$
   $("glist").innerHTML=vis.map(({row,i,id,x})=>{
     const st=x?(x.st==="done"?"✓ Finished"+(x.s?" · "+score(x.s)+"/"+(x.s5?5:10):""):x.st==="drop"?"✗ Tried it, didn’t like it":x.st==="doing"?"In progress":"On Up next"):"";
     const meta=[bd&&row[4]?"Ranked #"+row[4]:"",row[2],row[3]].filter(Boolean).join(" · ");
-    return `<div class="gb${x?" onlist":""}"><div class="grk${bd?" gyr":""}">${bd?esc(row[1]):row[4]||i+1}</div><div class="recb"><h3>${esc(row[0])}${row[1]&&!bd?` <small>${esc(row[1])}</small>`:""}</h3>
+    return `<div class="gb${x?" onlist":""}"><div class="grk${bd?" gyr":""}">${bd?esc(row[1]):(Math.trunc(+row[4])||i+1)}</div><div class="recb"><h3>${esc(row[0])}${row[1]&&!bd?` <small>${esc(row[1])}</small>`:""}</h3>
       ${meta?`<p class="src">${esc(meta)}</p>`:""}
       ${x?`<p><button class="onl gopen" type="button" data-g="open" data-id="${esc(id)}">${esc(st)}</button></p>`:`<p class="src">Not in your list</p>`}</div>${x?"":`<div class="gbt"><button class="btn pri" type="button" data-g="add" data-i="${i}">+ Up next</button><button class="btn" type="button" data-g="go" data-i="${i}">In progress</button><button class="btn" type="button" data-g="fin" data-i="${i}">Finished</button><button class="btn" type="button" data-g="nope" data-i="${i}">Didn’t like</button></div>`}</div>`}).join("")||`<p class="src">They're all on your lists.</p>`;
   $("gnote").textContent=(hide?"Titles already on your lists are hidden, and the next-best titles (ranked past "+L.length+") fill their places. ":"")+"Combined from "+BEST_FROM[t]+". Built in "+BEST_AT+"; nothing is looked up.";}
