@@ -45,7 +45,7 @@ Keep these when you refresh.
 - At most 10 books per author.
 
 **Manga**
-- Japanese manga series only.
+- Japanese manga, Korean manhwa and Chinese manhua series (MyAnimeList types Manga, Manhwa, Manhua). No light novels, novels, one-shots or doujinshi. For Korean and Chinese series Wikidata often has no author: take it from the MyAnimeList page (`fetchers/manhwa.sh.txt`).
 - No erotica and no spin-offs of a series already listed.
 - A few older classics are kept in on purpose (the `MUST` set in `m500.py`).
 

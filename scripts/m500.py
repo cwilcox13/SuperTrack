@@ -9,7 +9,7 @@ for i,(t,y,sc,mem,au,en,l) in EXTRA.items():
     M[i]={'t':t,'ty':'Manga','mem':mem,'sc':sc,'y':y};WM[i]={'t':en,'links':l,'au':au,'won':'','nom':''}
 rows=[];why=collections.Counter();LK=json.load(open(D+'mlinks.json'));DROPM={'115710','6036','58007','21419','12471'}
 for i,m in M.items():
-    if m['ty']!='Manga':why['type']+=1;continue
+    if m['ty'] not in ('Manga','Manhwa','Manhua'):why['type']+=1;continue
     if i in DROPM or re.search(r'21st Century Boys|Umineko no Naku Koro ni|Higurashi no Naku Koro ni',m['t']):why['manual']+=1;continue
     if m['sc'] is None or not m['y']:why['noscore']+=1;continue
     if re.search(r'\b(Full Colou?r|Colou?red|Digital Colou?red|Kanzenban|Shinsouban|Aizouban|Bunkoban|Perfect Edition)\b',m['t'],re.I):why['edition']+=1;continue

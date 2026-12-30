@@ -1,0 +1,26 @@
+# Wikidata facts for the Korean (manhwa) and Chinese (manhua) entries in malrank.json, merged into wdmanga.json and mlinks.json
+cd <list-builder>; LB_DATA=data/ timeout 500 python3 -I - <<'EOF'
+import json,time,sys,subprocess,os
+D=os.environ.get('LB_DATA','data/')
+exec(open('scripts/wdbook.py').read().split("ROOTS=")[0])
+M=json.load(open(D+'malrank.json'));ids=[k for k,v in M.items() if v['ty'] in('Manhwa','Manhua')]
+WM=json.load(open(D+'wdmanga.json'));L=json.load(open(D+'mlinks.json'));n0=len(WM)
+for i in range(0,len(ids),150):
+    vals=' '.join('"'+x+'"' for x in ids[i:i+150])
+    q=f'''SELECT ?mal (SAMPLE(?lab) AS ?t) (MAX(?n) AS ?links) (GROUP_CONCAT(DISTINCT ?al;separator="|") AS ?au) (GROUP_CONCAT(DISTINCT ?wl;separator="|") AS ?won) (GROUP_CONCAT(DISTINCT ?nl;separator="|") AS ?nom) WHERE {{ VALUES ?mal {{ {vals} }} ?b wdt:P4087 ?mal ; wikibase:sitelinks ?n .
+ OPTIONAL {{ ?b rdfs:label ?lab FILTER(LANG(?lab)="en") }} OPTIONAL {{ ?b wdt:P50|wdt:P170 ?a . ?a rdfs:label ?al FILTER(LANG(?al)="en") }}
+ OPTIONAL {{ ?b wdt:P166 ?w . ?w rdfs:label ?wl FILTER(LANG(?wl)="en") }} OPTIONAL {{ ?b wdt:P1411 ?nn . ?nn rdfs:label ?nl FILTER(LANG(?nl)="en") }} }} GROUP BY ?mal'''
+    for b in sparql(q) or []:
+        v=lambda k:b.get(k,{}).get('value','')
+        WM[v('mal')]=dict(t=v('t'),links=int(v('links') or 0),au=v('au'),won=v('won'),nom=v('nom'))
+    time.sleep(2)
+    q='''SELECT ?mal (MAX(?l) AS ?L) WHERE { VALUES ?mal {%s} ?it wdt:P4087 ?mal .
+    { ?it wikibase:sitelinks ?l } UNION { ?it wdt:P8345 ?f . ?f wikibase:sitelinks ?l } UNION { ?it wdt:P179 ?f . ?f wikibase:sitelinks ?l } UNION { ?x wdt:P144 ?it . ?x wikibase:sitelinks ?l } UNION { ?it wdt:P4969 ?x . ?x wikibase:sitelinks ?l } } GROUP BY ?mal'''%vals
+    for b in sparql(q) or []:L[b['mal']['value']]=int(b['L']['value'])
+    print(i,len(WM)-n0,flush=True);time.sleep(2)
+json.dump(WM,open(D+'wdmanga.json','w'),ensure_ascii=False);json.dump(L,open(D+'mlinks.json','w'))
+print('found',sum(1 for i in ids if i in WM),'of',len(ids),'with author',sum(1 for i in ids if WM.get(i,{}).get('au')))
+EOF
+
+# Authors for the Korean and Chinese entries Wikidata has none for, from their MyAnimeList pages ("Authors:" line), added to wdmanga.json's au field
+# for each MAL id: curl -sL -A "SuperTrackListBuilder/1.0 (personal, low-volume)" https://myanimelist.net/manga/<id>/x ; sleep 2.5

@@ -17,5 +17,5 @@ for mode,N in (('bypopularity',int(sys.argv[1])),('manga',int(sys.argv[2]))):
         if not n:
             print('no rows',mode,lim,'HTTP',c);bad+=1
             if bad>=3:raise SystemExit('refused')
-new=[i for i in M if i not in old];print('total',len(M),'new',len(new),[M[i]['t'] for i in new if M[i]['ty']=='Manga'][:60])
+new=[i for i in M if i not in old];print('total',len(M),'new',len(new),[M[i]['t'] for i in new if M[i]['ty'] in ('Manga','Manhwa','Manhua')][:60])
 json.dump(M,open(D+'malrank.json','w'),ensure_ascii=False)

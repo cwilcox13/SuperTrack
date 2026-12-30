@@ -56,7 +56,7 @@ def mc():
             W=L('wdgame.json');G=wdgame.by_slugs(list(N));W.update(G);S(W,'wdgame.json');print('game wikidata',len(G))
 def manga():
     M=L('malrank.json');WM=L('wdmanga.json');LK=L('mlinks.json');EN=L('mangaen.json');seen=set(json.load(open(sys.argv[2])))
-    ids=[i for i,m in M.items() if m['ty']=='Manga' and (i not in seen or (i not in WM and (m['y'] or 0)>=2020))];print('look up',len(ids))
+    ids=[i for i,m in M.items() if m['ty'] in ('Manga','Manhwa','Manhua') and (i not in seen or (i not in WM and (m['y'] or 0)>=2020))];print('look up',len(ids))
     for v in q_(f'SELECT ?mal (SAMPLE(?lab) AS ?t) (MAX(?n) AS ?links) (SAMPLE(?a) AS ?en) {gc("au")} {gc("won")} {gc("nom")} WHERE {{ VALUES ?mal {{ %s }} ?b wdt:P4087 ?mal ; wikibase:sitelinks ?n . OPTIONAL {{ {LAB} }} OPTIONAL {{ ?a schema:about ?b ; schema:isPartOf <https://en.wikipedia.org/> }} {lab("P50","au")} {lab("P166","won")} {lab("P1411","nom")} }} GROUP BY ?mal',ids,'"%s"'):
         i=v('mal');WM[i]=dict(t=v('t'),links=int(v('links') or 0),au=v('au'),won=v('won'),nom=v('nom'))
         if v('en'):EN[i]=urllib.parse.unquote(v('en').rsplit('/',1)[1]).replace('_',' ')
