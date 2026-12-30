@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="182";
+const VERSION="183";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -313,7 +313,16 @@ const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0
   const top=r.filter(([,x])=>r5(x)>=4);let out=(top.length>=3?top:r.filter(([,x])=>r5(x)>=3)).slice(0,TMT(t)?20:12);
   const cap=TMT(t)?20:12;if(DEEP(t)&&out.length<cap)out=out.concat([...items.entries()].filter(([,x])=>x.type===t&&!x.s&&x.st==="done").sort((a,b)=>b[1].up-a[1].up).slice(0,cap-out.length));
   return out};
-const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&((x.s>0&&r5(x)<=2)||(DEEP(t)&&x.st==="drop"))).slice(0,8);
+/* entries you deleted and marked "Not for me": never suggested again, and they count against similar titles */
+let recGone={};
+const goneOf=t=>recGone[t]||[];
+const goneHit=(t,r)=>goneOf(t).some(g=>String((g.wp&&g.wp.id)||(g.ml&&g.ml.id)||(g.bk&&g.bk.key)||(g.gm&&g.gm.id)||"")===String(r.k)||nameKey(g.t)===nameKey(r.n)||(r.on&&nameKey(g.t)===nameKey(r.on)));
+const recNeg=t=>[...items.entries()].filter(([,x])=>x.type===t&&((x.s>0&&r5(x)<=2)||(DEEP(t)&&x.st==="drop"))).slice(0,8).concat(goneOf(t).slice(-6).map((g,i)=>["gone:"+i,g])).slice(-12);
+function markGone(x){const t=x.type;if(!(t in recSrc))return false;
+  const g=clean({t:x.t,type:t,st:"drop",rd:x.rd||"",c:x.c||"",...(x.wp?{wp:x.wp}:{}),...(x.ml?{ml:x.ml}:{}),...(x.bk?{bk:x.bk}:{}),...(x.gm?{gm:x.gm}:{}),up:Date.now(),at:Date.now()});
+  recGone[t]=goneOf(t).filter(o=>nameKey(o.t)!==nameKey(g.t)).concat([g]).slice(-40);metaSet("recGone",recGone).catch(()=>{});
+  if(recsBy[t]){recsBy[t].at=1;metaSet("recs:"+t,recsBy[t]).catch(()=>{})}return true}
+function unGone(x){const t=x.type;recGone[t]=goneOf(t).filter(o=>nameKey(o.t)!==nameKey(x.t));metaSet("recGone",recGone).catch(()=>{})}
 const recKey=(t,k)=>t+":"+k;
 /* the log entry a recommendation already is, matched by id or title */
 const looseKey=s=>nameKey(String(s||"").replace(/\s*\((?:us|uk|au|ca|nz|jp|kr|\d{4})\)\s*$/i,"")).replace(/^(the|a|an) /,"").replace(/ (and|the|of) /g," ").replace(/\s+/g,"");
@@ -531,7 +540,7 @@ function drawRecs(){if(!$("xdlg").open)return;const t=recT,el=$("xlist"),word=RE
   const busy=recBusyT.has(t),rerr=recErrT[t],err=rerr==="badkey"?"TMDB didn't accept your key.":rerr==="offline"?"You're offline.":rerr?"Couldn't reach "+src+".":"",recs=recsBy[t];
   if(!recs){$("xnote").textContent=busy?"Finding "+word+" like the ones you rated highest…":"";el.innerHTML="";if(!busy&&err)$("xnote").innerHTML=esc(err)+' <button class="lnk" type="button" data-x="refresh">Try again</button>';return}
   /* in progress, finished or dropped ones are left out; ones already on Up next stay, marked */
-  const rows=recs.l.filter(r=>!recHide.has(recKey(t,r.k))).map(r=>{const id=recMatch(t,r),x=id&&items.get(id);return {r,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
+  const rows=recs.l.filter(r=>!recHide.has(recKey(t,r.k))&&!goneHit(t,r)).map(r=>{const id=recMatch(t,r),x=id&&items.get(id);return {r,x}}).filter(o=>!o.x||o.x.st==="want").slice(0,40);
   $("xnote").innerHTML=`Based on the ${recs.seeds} ${recs.seeds===1?word.replace(/s$/,"").replace(/^tv show$/,"TV show"):word.replace(/^tv shows$/,"TV shows")} you ${TMT(t)?"rated or watched":t==="manga"||t==="book"?"rated or read":t==="game"?"rated or played":"rated highest"}${recs.used&&recs.used.length?` (<button class="lnk" type="button" data-x="seeds">which?</button>)`:""}<span class="hide" id="xseeds">: ${esc((recs.used||[]).join(", "))}</span> · from ${src} · updated ${esc(nice(new Date(recs.at).toISOString().slice(0,10)))}${busy?" · refreshing…":""}${!busy&&linkBusy.has(t)&&linkLeft[t]?` · checking ${linkLeft[t]} more of your ${word} against TMDB`:""} ${err?esc(err)+" ":""}<button class="lnk" type="button" data-x="refresh">Refresh</button>`;
   el.innerHTML=rows.length?rows.map(({r,x})=>`<div class="rec${x?" onlist":""}">
     ${r.img?`<img class="fp" src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="fp tag">${RTAG[t]}</div>`}
@@ -1443,8 +1452,10 @@ window.addEventListener("unhandledrejection",e=>toast("Error: "+((e.reason&&e.re
 /* a toast shown while a window is open has to live inside that window, or the window blocks its Undo button */
 function toastHost(){const c=document.elementFromPoint(innerWidth/2,innerHeight/2);const d=c&&c.closest("dialog[open]");return d||[...document.querySelectorAll("dialog[open]")].pop()||document.body}
 document.addEventListener("close",e=>{if(e.target.tagName==="DIALOG"&&e.target.contains($("toast")))document.body.appendChild($("toast"))},true);
-function toast(m,fn,ms){const h=toastHost();if($("toast").parentNode!==h)h.appendChild($("toast"));$("tm").textContent=m;undo=fn;$("tu").classList.toggle("hide",!fn);$("toast").style.display="flex";clearTimeout(toast.t);toast.t=setTimeout(()=>{$("toast").style.display="none"},ms||5000)}
-$("tu").onclick=()=>{if(undo)undo();undo=null;$("toast").style.display="none"};
+let notFor=null;
+function toast(m,fn,ms,nf){const h=toastHost();if($("toast").parentNode!==h)h.appendChild($("toast"));$("tm").textContent=m;undo=fn;$("tu").classList.toggle("hide",!fn);notFor=nf||null;$("tn").classList.toggle("hide",!nf);$("toast").style.display="flex";clearTimeout(toast.t);toast.t=setTimeout(()=>{$("toast").style.display="none"},ms||5000)}
+$("tu").onclick=()=>{if(undo)undo();undo=null;notFor=null;$("toast").style.display="none"};
+$("tn").onclick=()=>{const f=notFor;notFor=null;undo=null;$("toast").style.display="none";if(f)f()};
 
 const saveErr=e=>e&&e.name==="QuotaExceededError"?"Could not save: this phone's storage is full":"Could not save on this device. Close SuperTrack completely and open it again";
 async function put(id,x){try{await dbPut(id,x)}catch(e){toast(saveErr(e),null,8000)}}
@@ -1471,7 +1482,8 @@ async function deleteEntry(id){
   const x=items.get(id);if(!x)return;items.delete(id);render();
   try{await dbDel(id)}catch(e){items.set(id,x);render();toast("Could not delete");return}
   showBackup();
-  toast("Deleted “"+x.t.slice(0,30)+"”",()=>{items.set(id,x);render();put(id,x)},8000);
+  toast("Deleted “"+x.t.slice(0,30)+"”",()=>{items.set(id,x);render();put(id,x)},8000,x.type in recSrc?()=>{markGone(x);
+    toast("Got it. “"+x.t.slice(0,30)+"” won't be suggested, and similar titles will rank lower in For you",()=>unGone(x),6000)}:null);
 }
 $("fdel").onclick=()=>{const id=edit;$("dlg").close();deleteEntry(id)};
 
@@ -2403,6 +2415,7 @@ $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut(
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(bkCheck,2500)});setTimeout(queueMangaTotals,4000);
     finishCaughtUp();queueStale();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()}});window.addEventListener("online",()=>{if(!tvBusy)queueStale();if(!pBusy)queueAllPosters()});
     loadPosters().then(()=>{render();queueAllPosters()});
+    metaGet("recGone").then(v=>{if(v&&typeof v==="object")for(const t of ["show","film","manga","book","game"])if(Array.isArray(v[t]))recGone[t]=v[t].slice(-40).filter(g=>g&&typeof g==="object").map(g=>clean({...g,type:t,st:"drop"}))}).catch(()=>{});
     metaGet("recNo").then(v=>{if(v&&typeof v==="object")for(const t of ["show","film","manga","book","game"])if(Array.isArray(v[t]))recNo[t]=v[t].slice(-40).map(n=>({k:String(n&&n.k||"").slice(0,40),...(cleanRF(n)||{g:[],kw:[],cr:[],nw:[]})}))}).catch(()=>{});
     for(const t of Object.keys(RECT))metaGet("recs:"+t).then(v=>{const r=cleanRecs(v,t);if(r)recsBy[t]=r}).catch(()=>{});
     metaGet("recHide").then(v=>{if(Array.isArray(v))recHide=new Set(v.map(k=>typeof k==="number"&&k>0?"show:"+k:typeof k==="string"&&/^(show|film|book|game|manga):/.test(k)?k:"").filter(Boolean))}).catch(()=>{});
