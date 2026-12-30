@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="188";
+const VERSION="189";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -306,7 +306,7 @@ const RTAG={show:"TV",film:"MOV",book:"BK",game:"GM",manga:"MG"};
 let recsBy={},recBusyT=new Set(),recErrT={},recT="show",recHide=new Set();
 const r5=x=>x.s5?x.s:x.s/2;            /* every rating on a 1–5 scale */
 const rMax=x=>x.s5?5:10;
-const seedR=x=>x.s>0?r5(x):3.5;   /* finished but not rated: a mild favourite */
+const seedR=x=>x.s>0?r5(x):3.2;   /* finished but not rated: a mild favourite */
 const TMT=t=>t==="show"||t==="film";
 const DEEP=t=>t in RECT;   /* suggestions that weigh themes and makers, and learn from "Not interested" */
 const recSeeds=t=>{const r=[...items.entries()].filter(([,x])=>x.type===t&&x.s>0).sort((a,b)=>r5(b[1])-r5(a[1])||b[1].up-a[1].up);
@@ -333,7 +333,10 @@ function recMatch(t,r){const nk=nameKey(r.n),ks=new Set([looseKey(r.n),r.on?loos
   if(t==="manga"&&x.ml&&String(x.ml.id)===r.k)return id;
   if(t==="book"&&x.bk&&x.bk.key===r.k)return id;
   if(t==="game"&&x.gm&&x.gm.id===r.k)return id}return null}
-const RNICHE={show:new Set([10764,10767,10763,10762,10766]),film:new Set([99,10770])};
+/* on the Best of all time lists (main or spares): a small nudge for acclaim */
+const bestSet={};const bestHas=(t,e)=>{if(typeof BEST!=="object"||!BEST[t])return false;if(!bestSet[t])bestSet[t]=new Set(BEST[t].concat((typeof BEST_MORE==="object"&&BEST_MORE[t])||[]).map(r=>looseKey(r[0])+"|"+String(r[1]).slice(0,4)));
+  const y=String(e.y||"").slice(0,4);return [e.n,e.on].some(n=>n&&[0,-1,1].some(d=>bestSet[t].has(looseKey(n)+"|"+(+y+d))))};
+const RNICHE={show:new Set([10764,10767,10763,10762,10766,99]),film:new Set([99,10770])};
 const tmdbImg=p=>/^\/[\w.-]{1,80}$/.test(p||"")?"https://image.tmdb.org/t/p/w185"+p:"";
 const RIMG=/^https:\/\/(image\.tmdb\.org|s4\.anilist\.co|covers\.openlibrary\.org|cdn\.akamai\.steamstatic\.com)\/[^\s"'<>]{1,300}$/;
 const clampQ=v=>Math.min(1.15,Math.max(.5,v));
@@ -467,6 +470,8 @@ async function buildRecs(t){
     const kwW=new Map(),crW=new Map(),nwW=new Map(),bump=(m,a,w)=>{for(const v of a||[])m.set(v,(m.get(v)||0)+w)};
     for(const [x,d] of data){const w=seedR(x)-2;bump(kwW,d.kw,w);bump(crW,d.cr,w);bump(nwW,d.nw,w)}
     const gTot=[...gW.values()].reduce((a,b)=>a+b,0)||1;
+    /* genres of titles you rated low or dropped count against a suggestion (filled in below) */
+    const gNeg=new Map();
     const add=(x,r,i,base,why)=>{if(!r||!r.k||!r.n)return;const e=pool.get(r.k)||{...r,sc:0,hits:0,why:[]};
       e.sc+=base*(1-i/(TMT(t)?45:30));if(why){e.hits++;if(e.why.length<3&&!e.why.some(w=>w[0]===x.t))e.why.push([x.t,x.s||0,rMax(x)])}pool.set(r.k,e)};
     for(const [x,d] of data){const w=Math.pow(seedR(x)-1,2);d.rec.forEach((r,i)=>add(x,r,i,w,1));d.sim.forEach((r,i)=>add(x,r,i,w*.4,t==="book"?1:0))}
@@ -502,34 +507,41 @@ async function buildRecs(t){
         l.slice(0,15).forEach((r,i)=>add(sd[0],r,i,w,1))}}
     /* things you rated low pull their recommendations down */
     const negF=[];
-    for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d){d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});if(DEEP(t))negF.push(d)}await sleep(t==="manga"?700:150)}
+    for(const [id,x] of recNeg(t)){const d=await recSrc[t](id,x).catch(()=>null);if(d){d.rec.forEach((r,i)=>{const e=r&&pool.get(r.k);if(e)e.sc-=4*(1-i/30)});for(const g of d.g||[])gNeg.set(g,(gNeg.get(g)||0)+1);if(DEEP(t))negF.push(d)}await sleep(t==="manga"?700:150)}
     const NI=RNICHE[t];
     for(const e of pool.values()){
       const gm=e.g&&e.g.length?e.g.reduce((a,g)=>a+(gW.get(g)||0),0)/gTot:0;
       const niche=NI&&e.g.some(g=>NI.has(g)&&!gW.has(g));
+      /* the kinds you left out of your Best lists (reality, talk, news, soaps, kids' shows, documentaries, TV movies) are never suggested */
+      if(NI&&e.g.some(g=>NI.has(g))){e.score=0;continue}
       const lang=(t==="show"||t==="film"||t==="manga")&&e.l&&!langs.has(e.l)?.55:1;
-      e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.35*(e.hits-1))*(niche?.15:1)}
+      /* each genre none of your favourites has, or that the ones you disliked share, counts against it */
+      const gs=(e.g||[]).slice(0,4);let off=1;for(const g of gs){if(!(gW.get(g)>0))off*=TMT(t)?.65:.8;else if((gNeg.get(g)||0)>=2&&(gW.get(g)||0)/gTot<.15)off*=.75}
+      e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.5*(e.hits-1))*(niche?.15:1)*Math.max(.3,off)*(bestHas(t,e)?1.3:1)}
     if(DEEP(t)){
       /* look closer at the best 30: keywords, creators and networks they share with your favourites, and with what you turned down */
-      const top=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,30),topK=new Set(top.map(e=>e.k));
+      const top=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,TMT(t)?60:30),topK=new Set(top.map(e=>e.k));
       const kwTot=[...kwW.values()].filter(v=>v>0).reduce((a,b)=>a+b,0)||1,crMax=Math.max(1,...crW.values()),nwMax=Math.max(1,...nwW.values());
       if(t==="game"){await gmDetails(top);await gmLabels([...kwW.keys()].filter(k=>kwW.get(k)>0).sort((a,b)=>kwW.get(b)-kwW.get(a)).slice(0,60).concat([...crW.keys()].filter(k=>crW.get(k)>0).slice(0,30)))}
       const no=(recNo[t]||[]).concat(negF.map(d=>({g:d.g,kw:d.kw,cr:d.cr,nw:d.nw})));
+      const kmOf=f=>f.kw.reduce((a,k)=>a+Math.max(0,kwW.get(k)||0),0)/kwTot;
       for(const e of top){const f=Array.isArray(e.kw)?{kw:e.kw,cr:e.cr||[],nw:e.nw||[]}:TMT(t)?await tmDetail(t,e.k).catch(()=>null):null;if(!Array.isArray(e.kw)&&TMT(t))await sleep(110);if(!f)continue;Object.assign(e,{kw:f.kw,cr:f.cr,nw:f.nw});
-        const km=f.kw.reduce((a,k)=>a+Math.max(0,kwW.get(k)||0),0)/kwTot;          /* share of your favourites' keywords it has */
+        e.km=kmOf(f);          /* how much of your favourites' themes it shares */
         const cm=f.cr.reduce((a,k)=>Math.max(a,(crW.get(k)||0)/crMax),0),nm=f.nw.reduce((a,k)=>Math.max(a,(nwW.get(k)||0)/nwMax),0);
         let neg=1;for(const n of no){const sk=f.kw.filter(k=>(n.kw||[]).includes(k)).length,sc=f.cr.some(k=>(n.cr||[]).includes(k));
           if(sc)neg*=.45;else if(sk>=4)neg*=.6;else if(sk>=2)neg*=.85}
-        e.score*=(.65+Math.min(1,km*6)*.9)*(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg);
+        e.score*=(1+.8*cm)*(1+.25*nm)*Math.max(.25,neg);
         e.th=f.kw.filter(k=>(kwW.get(k)||0)>0).sort((a,b)=>kwW.get(b)-kwW.get(a)).map(k=>tmNames.get(t+(t==="game"?":n":":k")+k)).filter(Boolean).slice(0,3);
         e.by=f.cr.filter(k=>(crW.get(k)||0)>0).map(k=>tmNames.get(t+(t==="game"?":n":":p")+k)).filter(Boolean).slice(0,2)}
-      for(const e of pool.values())if(!topK.has(e.k))e.score*=.6}
+      /* themes weigh most: scaled so the closest match among these gets the full boost */
+      const kmMax=Math.max(1e-9,...top.map(e=>e.km||0));for(const e of top)if(e.km!==undefined)e.score*=.4+1.2*Math.sqrt((e.km||0)/kmMax);
+      for(const e of pool.values())if(!topK.has(e.k))e.score*=.5}
     const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,on,y,img,o,c,why,g,kw,cr,nw,th,by})=>({k,n,on:on||"",y,img,o,c:c||"",why,th:th||[],by:by||[],f:DEEP(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
-    recsBy[t]={ver:5,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
+    recsBy[t]={ver:6,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
-const cleanRecs=(v,t)=>v&&+v.seeds>0&&(v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:5,at:+v.at,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
+const cleanRecs=(v,t)=>v&&+v.seeds>0&&(v.ver===6||v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:6,at:v.ver===6?+v.at:1,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
   l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f),
     th:(Array.isArray(r.th)?r.th:[]).slice(0,3).map(v=>String(v).slice(0,60)),by:(Array.isArray(r.by)?r.by:[]).slice(0,2).map(v=>String(v).slice(0,60))}))}:null;
 const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
