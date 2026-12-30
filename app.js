@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="191";
+const VERSION="192";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -518,9 +518,9 @@ async function buildRecs(t){
       const niche=NI&&e.g.some(g=>NI.has(g)&&!gW.has(g));
       /* the kinds you left out of your Best lists (reality, talk, news, soaps, kids' shows, documentaries, TV movies) are never suggested */
       if(NI&&e.g.some(g=>NI.has(g))){e.score=0;continue}
-      /* and the same for the other lists: genre books only, Japanese manga only, no game re-releases, remasters or expansions */
-      if(e.bad||(t==="manga"&&e.l&&e.l!=="JP")||(t==="game"&&GM_REREL.test(e.n))){e.score=0;continue}
-      const lang=(t==="show"||t==="film"||t==="manga")&&e.l&&!langs.has(e.l)?.55:1;
+      /* and the same for the other lists: genre books only, no game re-releases, remasters or expansions */
+      if(e.bad||(t==="game"&&GM_REREL.test(e.n))){e.score=0;continue}
+      const lang=(t==="show"||t==="film")&&e.l&&!langs.has(e.l)?.55:t==="manga"&&e.l&&!langs.has(e.l)?.85:1;   /* Korean and Chinese comics compete on how well they match */
       /* each genre none of your favourites has, or that the ones you disliked share, counts against it */
       const gs=(e.g||[]).slice(0,4);let off=1;for(const g of gs){if(!(gW.get(g)>0))off*=.65;else if((gNeg.get(g)||0)>=2&&(gW.get(g)||0)/gTot<.15)off*=.75}
       e.score=e.sc*(.45+Math.min(1,gm*1.6))*lang*e.q*(1+.5*(e.hits-1))*(niche?.15:1)*Math.max(.3,off)*(bestHas(t,e)?1.3:1)}
@@ -543,11 +543,11 @@ async function buildRecs(t){
       const kmMax=Math.max(1e-9,...top.map(e=>e.km||0));for(const e of top)if(e.km!==undefined)e.score*=.4+1.2*Math.sqrt((e.km||0)/kmMax);
       for(const e of pool.values())if(!topK.has(e.k))e.score*=.5}
     const l=[...pool.values()].filter(e=>e.score>0&&e.why.length).sort((a,b)=>b.score-a.score).slice(0,60).map(({k,n,on,y,img,o,c,why,g,kw,cr,nw,th,by})=>({k,n,on:on||"",y,img,o,c:c||"",why,th:th||[],by:by||[],f:DEEP(t)?{g:(g||[]).slice(0,8),kw:(kw||[]).slice(0,25),cr:(cr||[]).slice(0,4),nw:(nw||[]).slice(0,3)}:null}));
-    recsBy[t]={ver:7,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
+    recsBy[t]={ver:8,at:Date.now(),seeds:data.length,used:used.slice(0,20),l};
     await metaSet("recs:"+t,recsBy[t]).catch(()=>{})}
   catch(e){recErrT[t]=e.message==="badkey"?"badkey":navigator.onLine?"failed":"offline"}
   finally{recBusyT.delete(t);drawRecs()}}
-const cleanRecs=(v,t)=>v&&+v.seeds>0&&(v.ver===7||v.ver===6||v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:7,at:v.ver===7?+v.at:1,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
+const cleanRecs=(v,t)=>v&&+v.seeds>0&&(v.ver===8||v.ver===7||v.ver===6||v.ver===5||(v.ver===4&&t!=="game"))&&Array.isArray(v.l)&&+v.at>0?{ver:8,at:v.ver===8?+v.at:1,seeds:+v.seeds||0,used:(Array.isArray(v.used)?v.used:[]).slice(0,20).map(t=>String(t).slice(0,200)),
   l:v.l.filter(r=>r&&r.k&&r.n).slice(0,60).map(r=>({k:String(r.k).slice(0,40),n:String(r.n).slice(0,200),on:String(r.on||"").slice(0,200),y:/^\d{4}(-\d{2}-\d{2})?$/.test(r.y||"")?r.y:"",img:RIMG.test(r.img||"")?r.img:"",o:String(r.o||"").slice(0,400),c:String(r.c||"").slice(0,120),why:(Array.isArray(r.why)?r.why:[]).slice(0,3).map(w=>[String(w[0]).slice(0,200),+w[1]||0,+w[2]===5?5:10]),f:cleanRF(r.f),
     th:(Array.isArray(r.th)?r.th:[]).slice(0,3).map(v=>String(v).slice(0,60)),by:(Array.isArray(r.by)?r.by:[]).slice(0,2).map(v=>String(v).slice(0,60))}))}:null;
 const cleanRF=f=>{if(!f||typeof f!=="object")return null;const n=(a,m)=>(Array.isArray(a)?a:[]).map(Number).filter(v=>v>0&&v<1e9).slice(0,m);return {g:n(f.g,8),kw:n(f.kw,25),cr:n(f.cr,4),nw:n(f.nw,3)}};
