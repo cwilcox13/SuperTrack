@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="181";
+const VERSION="182";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -2384,7 +2384,11 @@ const afterSplashQ=[];
 function afterSplash(f){if($("splash"))afterSplashQ.push(f);else f()}
 function splashOut(){const s=$("splash");if(!s||s.classList.contains("out"))return;s.classList.add("out");setTimeout(()=>{s.remove();for(const f of afterSplashQ.splice(0))try{f()}catch(e){}},450)}
 /* waits for the swoop to finish (unless motion is reduced); a tap skips it once the list is ready */
-function hideSplash(){splashReady=true;const min=matchMedia("(prefers-reduced-motion: reduce)").matches?500:4300;setTimeout(splashOut,Math.max(0,min-performance.now()))}
+/* the full swoop plays when you haven't opened the app for a while; if iPhone closed it in the background a moment ago, it just fades */
+let lastSeen=0;try{lastSeen=+localStorage.getItem("seen")||0}catch(e){}
+const markSeen=()=>{try{localStorage.setItem("seen",String(Date.now()))}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")markSeen()});addEventListener("pagehide",markSeen);
+function hideSplash(){splashReady=true;markSeen();const min=Date.now()-lastSeen<30*60e3?0:matchMedia("(prefers-reduced-motion: reduce)").matches?500:4300;setTimeout(splashOut,Math.max(0,min-performance.now()))}
 $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut()});
 (async()=>{
   try{
@@ -2418,7 +2422,9 @@ $("splash")&&$("splash").addEventListener("click",()=>{if(splashReady)splashOut(
 })();
 /* ---- updates: check whenever the app is opened or brought back, reload once a new version is ready ---- */
 let updateReady=false;
-function maybeReload(){if(updateReady&&!writing&&!$("dlg").open&&!$("idlg").open&&!$("sdlg").open&&!$("cdlg").open&&!$("edlg").open&&!$("rdlg").open&&!$("ddlg").open&&!tvBusy&&!pBusy){updateReady=false;location.reload()}}
+/* a new version is only swapped in right as the app is opened or brought back, never while you're using it */
+let resumedAt=Date.now();
+function maybeReload(){if(updateReady&&Date.now()-resumedAt<5000&&!writing&&!document.querySelector("dialog[open]")&&!tvBusy&&!pBusy){updateReady=false;location.reload()}}
 /* the app's address changed: this copy runs from the phone's saved files */
 const NEWURL="https://cwilcox13.github.io/SuperTrack/";
 if(window.caches)caches.match("moved").then(r=>{if(!r)return;const w=$("warn");w.dataset.moved=1;
@@ -2429,7 +2435,7 @@ if("serviceWorker" in navigator){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadController){hadController=true;return}updateReady=true;maybeReload()});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     const check=()=>reg.update().catch(()=>{});
-    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){resumedAt=Date.now();maybeReload();check()}});
     addEventListener("pageshow",check);addEventListener("focus",check);
   }).catch(()=>{});
   $("dlg").addEventListener("close",()=>setTimeout(maybeReload,0));
