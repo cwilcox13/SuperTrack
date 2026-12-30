@@ -24,7 +24,7 @@ for s,d in DT.items():
     y=int(w['y']) if w.get('y') else None
     if y is None:
         m=re.search(r'(\d{4})',d.get('date') or '');y=int(m.group(1)) if m else None
-    if y is None or y<1980:why['year']+=1;continue
+    if y is None or y<1990:why['year']+=1;continue
     ms,us,nc,nu=num(d.get('ms')),num(d.get('us')),num(d.get('nc')),num(d.get('nu')) or 20
     if nc is None and ms is not None:ms=min(ms,80);nc=2
     nc=nc or 4
