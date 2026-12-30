@@ -1,0 +1,13 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 17 Pro Max']});
+const cand=(id,en,co,genres,score,tags)=>({id,type:'MANGA',isAdult:false,title:{english:en,romaji:en},startDate:{year:2010},coverImage:{medium:''},description:'',averageScore:score,popularity:50000,genres,countryOfOrigin:co,tags:tags.map(t=>({id:t,name:'t'+t,rank:80,isMediaSpoiler:false,isAdult:false})),staff:{edges:[]}});
+const C=[cand(11,'Japanese Match','JP',['Action','Drama'],85,[1,2,3]),cand(12,'Korean Webtoon','KR',['Action','Drama'],90,[1,2,3]),cand(13,'Romance Off','JP',['Romance'],88,[50]),cand(14,'Japanese Ok','JP',['Action'],80,[1])];
+await c.route('https://graphql.anilist.co/**',async r=>{const body=JSON.parse(r.request().postData());
+  if(/Media\(id/.test(body.query))return r.fulfill({json:{data:{Media:{id:body.variables.id||1,genres:['Action','Drama'],countryOfOrigin:'JP',tags:[1,2,3].map(t=>({id:t,name:'t'+t,rank:90,isMediaSpoiler:false,isAdult:false})),staff:{edges:[]},recommendations:{nodes:C.map(m=>({rating:10,mediaRecommendation:m}))}}}}});
+  return r.fulfill({json:{data:{Page:{media:[]},Staff:{staffMedia:{nodes:[]}}}}})});
+await c.route(/^https:\/\/(?!graphql\.anilist).*/,r=>r.abort());
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+const now=Date.now();const it=n=>({id:'cccccccc-'+n,t:'Seed manga '+n,type:'manga',st:'done',s:5,s5:1,ml:{id:100+n},up:now,at:now});
+await p.evaluate(items=>new Promise(res=>{const r=indexedDB.open('media-log');r.onsuccess=()=>{const tx=r.result.transaction(['items','meta'],'readwrite');items.forEach(i=>tx.objectStore('items').put(i));const m=tx.objectStore('meta');m.put(Date.now(),'lastBackup');m.put(99,'bkCount');tx.oncomplete=res}}),[it(1),it(2),it(3)]);
+await p.reload();await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:15000});
+await p.click('.chip[data-t="manga"]');await p.click('#recs');await p.waitForFunction(()=>document.querySelectorAll('#xlist .rec').length>0,null,{timeout:60000});await p.waitForTimeout(500);
+console.log((await p.$$eval('#xlist .rec h3',a=>a.map(e=>e.textContent.trim()))).join(' > '));console.log('errors',errs);await b.close()})();
