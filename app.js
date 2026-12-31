@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="194";
+const VERSION="195";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -598,7 +598,9 @@ $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").
 
 /* ---- best of all time: rankings combined from published lists, built into best.js; your entries are matched here on the phone ---- */
 let bestT="film";
-function bestMatch(t,row){const ks=new Set([row[0],row[3]].filter(Boolean).map(looseKey)),nk=new Set([row[0],row[3]].filter(Boolean).map(nameKey));
+/* one Best-list entry that stands for several titles you might have logged separately */
+const BEST_ALIAS={"JoJo's Bizarre Adventure":["Phantom Blood","Battle Tendency","Stardust Crusaders","Diamond Is Unbreakable","Golden Wind","Vento Aureo","Stone Ocean","Steel Ball Run","JoJolion","The JOJOLands","JoJo's Bizarre Adventure: Phantom Blood","JoJo's Bizarre Adventure: Battle Tendency","JoJo's Bizarre Adventure: Stardust Crusaders","JoJo's Bizarre Adventure: Diamond Is Unbreakable","JoJo's Bizarre Adventure: Golden Wind","JoJo's Bizarre Adventure: Stone Ocean","JoJo's Bizarre Adventure: Steel Ball Run","JoJo's Bizarre Adventure: JoJolion","JoJo's Bizarre Adventure: The JOJOLands"]};
+function bestMatch(t,row){const names=[row[0],row[3]].concat(BEST_ALIAS[row[0]]||[]).filter(Boolean),ks=new Set(names.map(looseKey)),nk=new Set(names.map(nameKey));
   for(const [id,x] of items){if(x.type!==t)continue;if(nk.has(nameKey(x.t))||ks.has(looseKey(x.t))||(x.tv&&(nk.has(nameKey(x.tv.name))||ks.has(looseKey(x.tv.name)))))return id}return null}
 function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$("ghide").checked;$("gtype").textContent=RECT[t];
   let fin=0,on=0,dr=0;const rows=L.map((row,i)=>{const id=bestMatch(t,row),x=id&&items.get(id);if(x){if(x.st==="done")fin++;else if(x.st==="drop")dr++;else on++}return {row,i,id,x}});
