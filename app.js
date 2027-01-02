@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="200";
+const VERSION="201";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -605,8 +605,15 @@ $("xdlg").addEventListener("click",async e=>{if(e.target===$("xdlg")){$("xdlg").
 let bestT="film";
 /* one Best-list entry that stands for several titles you might have logged separately */
 const BEST_ALIAS={"JoJo's Bizarre Adventure":["Phantom Blood","Battle Tendency","Stardust Crusaders","Diamond Is Unbreakable","Golden Wind","Vento Aureo","Stone Ocean","Steel Ball Run","JoJolion","The JOJOLands","JoJo's Bizarre Adventure: Phantom Blood","JoJo's Bizarre Adventure: Battle Tendency","JoJo's Bizarre Adventure: Stardust Crusaders","JoJo's Bizarre Adventure: Diamond Is Unbreakable","JoJo's Bizarre Adventure: Golden Wind","JoJo's Bizarre Adventure: Stone Ocean","JoJo's Bizarre Adventure: Steel Ball Run","JoJo's Bizarre Adventure: JoJolion","JoJo's Bizarre Adventure: The JOJOLands"]};
-function bestMatch(t,row){const names=[row[0],row[3]].concat(BEST_ALIAS[row[0]]||[]).filter(Boolean),ks=new Set(names.map(looseKey)),nk=new Set(names.map(nameKey));
-  for(const [id,x] of items){if(x.type!==t)continue;if(nk.has(nameKey(x.t))||ks.has(looseKey(x.t))||(x.tv&&(nk.has(nameKey(x.tv.name))||ks.has(looseKey(x.tv.name)))))return id}return null}
+/* titles that appear more than once in a Best list (different series with one name): those are matched by year too */
+const bestDup={};const bestTwice=(t,n)=>{if(!bestDup[t]){const c={};for(const r of BEST[t]||[]){const k=nameKey(r[0]);c[k]=(c[k]||0)+1}bestDup[t]=c}return bestDup[t][nameKey(n)]>1};
+function bestMatch(t,row){const names=[row[0],row[3]].concat(BEST_ALIAS[row[0]]||[]).filter(Boolean),ks=new Set(names.map(looseKey)),nk=new Set(names.map(nameKey)),twice=bestTwice(t,row[0]);
+  const hit=[];for(const [id,x] of items){if(x.type!==t)continue;if(nk.has(nameKey(x.t))||ks.has(looseKey(x.t))||(x.tv&&(nk.has(nameKey(x.tv.name))||ks.has(looseKey(x.tv.name)))))hit.push(id)}
+  if(!twice||!hit.length)return hit[0]||null;
+  const yr=x=>+String(x.rd||(x.tv&&x.tv.pr)||"").slice(0,4)||0,same=(BEST[t]||[]).filter(r=>nameKey(r[0])===nameKey(row[0]));
+  /* an entry with a year goes to the row closest to it; one with no year to the best-ranked row */
+  for(const id of hit){const y=yr(items.get(id));const best=y?same.reduce((a,b)=>Math.abs(+b[1]-y)<Math.abs(+a[1]-y)?b:a):same.reduce((a,b)=>+b[4]<+a[4]?b:a);if(best===row)return id}
+  return null}
 function drawBest(){if(!$("gdlg").open)return;const t=bestT,L=BEST[t]||[],hide=$("ghide").checked;$("gtype").textContent=RECT[t];
   let fin=0,on=0,dr=0;const rows=L.map((row,i)=>{const id=bestMatch(t,row),x=id&&items.get(id);if(x){if(x.st==="done")fin++;else if(x.st==="drop")dr++;else on++}return {row,i,id,x}});
   const verb=t==="book"||t==="manga"?"read":t==="game"?"played":"watched";
@@ -2569,7 +2576,8 @@ async function frMembers(f){
   await frClassify(rows.flatMap(r=>r.cs));
   const l=[];for(const r of rows){const ks=r.cs.map(kindOf);if(ks.includes("x"))continue;const k=FRK.find(v=>ks.includes(v));if(k)l.push({q:r.q,t:r.t,k,y:r.y,f1:r.f1,f2:r.f2})}
   /* titles in the built-in story order that Wikidata doesn't link to the franchise */
-  const T=TL[f];if(T){const ty=new Map(T.l.map(([k,t,y])=>[k+"|"+nameKey(t),String(y)]));for(const m of l)if(!m.y){const y=ty.get(m.k+"|"+nameKey(m.t));if(y)m.y=y}
+  const T=TL[f];if(T){const byQ=new Map(T.l.filter(e=>e[3]).map(e=>[e[3],e]));for(const m of l){const e=byQ.get(m.q);if(e){m.k=e[0];if(nameKey(e[1])!==nameKey(m.t))m.alt=e[1];if(!m.y)m.y=String(e[2])}}
+    const ty=new Map(T.l.map(([k,t,y])=>[k+"|"+nameKey(t),String(y)]));for(const m of l)if(!m.y){const y=ty.get(m.k+"|"+nameKey(m.t));if(y)m.y=y}
     const have=new Set(l.map(m=>m.q)),hk=new Set(l.map(m=>m.k+"|"+nameKey(m.t)));
     T.l.forEach(([k,t,y,q],i)=>{if(q?have.has(q):hk.has(k+"|"+nameKey(t)))return;if(!q&&hk.has(k+"|"+nameKey(t)))return;l.push({q:q||"tl"+i,t,k,y:String(y),f1:"",f2:""})})}
   frMem.set(f,{at:Date.now(),l});if(frMem.size>12)frMem.delete(frMem.keys().next().value);
@@ -2606,7 +2614,8 @@ async function ensureFr(id,force){const x=items.get(id);if(!x||!FRK.includes(x.t
   finally{frBusy.delete(id);drawFr(id)}}
 
 const frEl=id=>$("dlg").open&&edit===id?$("ffr"):$("edlg").open&&eid===id?$("efr"):null;
-function frRow(m,me,i,tag,note){const o=me?null:srFind(m.t,m.k),ox=o&&items.get(o),soon=m.y&&+m.y>new Date().getFullYear();
+function frOwn(m){const o=srFind(m.t,m.k);if(o)return o;if(FRQ.test(m.q))for(const [id,x] of items)if(x.type===m.k&&x.fr&&x.fr.q===m.q)return id;return m.alt?srFind(m.alt,m.k):null}
+function frRow(m,me,i,tag,note){const o=me?null:frOwn(m),ox=o&&items.get(o),soon=m.y&&+m.y>new Date().getFullYear();
   return `<li class="${me?"me":""}"><span class="fry">${esc(m.y||"TBA")}</span><span class="srt">${esc(m.t)}${tag||soon||note?`<small>${[tag?FR1[m.k]:"",soon?"Upcoming":"",note||""].filter(Boolean).map(esc).join(" · ")}</small>`:""}</span>`
     +(me?'<span class="src">This one</span>':ox?`<button class="lnk" type="button" data-fro="${esc(o)}">${esc(TABN[tabOf(ox)])}</button>`:`<button class="btn" type="button" data-fra="${i}">+ Up next</button>`)+"</li>"}
 function drawFr(id){const el=frEl(id);if(!el)return;const x=items.get(id);
@@ -2632,7 +2641,7 @@ function frClick(e){const id=frView&&frView.id,x=id&&items.get(id);
   const ob=e.target.closest("[data-frord]");if(ob){frOrder=ob.dataset.frord==="tl"?"tl":"rel";try{localStorage.setItem("frOrder",frOrder)}catch(er){}drawFr(id);return}
   const mb=e.target.closest("[data-frmore]");if(mb){frOpen.add(mb.dataset.frmore);drawFr(id);return}
   const o=e.target.closest("[data-fro]");if(o){const to=o.dataset.fro;if(!items.has(to))return;for(const d of ["dlg","edlg"])if($(d).open)$(d).close();setTimeout(()=>openItem(to),50);return}
-  const a=e.target.closest("[data-fra]");if(!a)return;const m=frView.view[+a.dataset.fra];if(!m||srFind(m.t,m.k)||!OFFER.some(v=>v[0]===m.k))return;
+  const a=e.target.closest("[data-fra]");if(!a)return;const m=frView.view[+a.dataset.fra];if(!m||frOwn(m)||!OFFER.some(v=>v[0]===m.k))return;
   const nid=newId(),y=clean({t:m.t,type:m.k,st:"want",rd:m.y,up:Date.now(),at:Date.now()});
   items.set(nid,y);render();put(nid,y);showBackup();queuePosters([nid]);haptic("tick");drawFr(id);
   toast("Added “"+m.t.slice(0,30)+"” to Up next",()=>{items.delete(nid);render();dbDel(nid).catch(()=>{});drawFr(id)})}
