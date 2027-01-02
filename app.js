@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="199";
+const VERSION="200";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -1776,7 +1776,9 @@ $("bdgo").onclick=async()=>{if(await doExport())$("bdlg").close()};
 $("bkfreq").onchange=async()=>{bkFreq=+$("bkfreq").value||0;await metaSet("bkFreq",bkFreq).catch(()=>{})};
 $("exp").onclick=()=>doExport();
 async function doExport(){
-  const data=JSON.stringify({app:"media-log",v:2,exported:new Date().toISOString(),items:[...items.entries()].map(([id,x])=>({id,...x}))},null,1);
+  const data=JSON.stringify({app:"media-log",v:2,exported:new Date().toISOString(),items:[...items.entries()].map(([id,x])=>({id,...x})),
+    /* titles you marked "Not for me" when deleting them, so For you keeps leaving them out */
+    notForMe:Object.fromEntries(Object.entries(recGone).map(([t,a])=>[t,a.map(g=>({t:g.t,rd:g.rd,c:g.c,...(g.wp?{wp:g.wp}:{}),...(g.ml?{ml:g.ml}:{}),...(g.bk?{bk:g.bk}:{}),...(g.gm?{gm:g.gm}:{}),up:g.up}))]))},null,1);
   const name="supertrack-"+today()+".json";
   const file=new File([data],name,{type:"application/json"});
   try{
@@ -1854,7 +1856,7 @@ function toTable(text,name){
   if(/\.json$/i.test(name||"")&&tt[0]!=="{"&&tt[0]!=="["){let ok=true;try{JSON.parse(tt)}catch(e){ok=false}throw new Error(ok?"Couldn't find a list of entries in that file.":"That file isn't valid JSON.")}
   if(tt[0]==="{"||tt[0]==="["){
     let j;try{j=JSON.parse(tt)}catch(e){throw new Error("That file isn't valid JSON.")}
-    if(j&&j.app==="media-log"&&Array.isArray(j.items))return {backup:j.items};
+    if(j&&j.app==="media-log"&&Array.isArray(j.items))return {backup:j.items,gone:j.notForMe};
     const lists=Array.isArray(j)?[["",j]]:Object.entries(j||{}).filter(([,v])=>Array.isArray(v));
     if(lists.some(([,a])=>a.slice(0,50).some(o=>o&&typeof o==="object"&&typeof o.title==="string"&&(Array.isArray(o.seasons)||/^(tv|movie)$/.test(o.type)&&("tmdb" in o||"imdb" in o)))))return sofaTable(lists,name);
     const arr=Array.isArray(j)?j:Object.values(j||{}).find(Array.isArray);
@@ -2051,19 +2053,29 @@ async function readImport(text,name){
   $("ierr").classList.add("hide");
   try{
     const t=toTable(text,name);
-    if(t.backup){await restoreBackup(t.backup);return}
+    if(t.backup){await restoreBackup(t.backup,t.gone);return}
     if(!t.rows.length)throw new Error("No rows found under the header.");
     imp=t;showMapping();
   }catch(e){$("ierr").textContent=e.message||"Couldn't read that.";$("ierr").classList.remove("hide")}
 }
-async function restoreBackup(arr){
+/* the backup's "Not for me" titles join the ones on this phone (the 40 latest per category); a title you have in your log is left out */
+function restoreGone(v){let n=0;if(!v||typeof v!=="object"||Array.isArray(v))return 0;
+  for(const t of ["show","film","manga","book","game"]){if(!Array.isArray(v[t]))continue;
+    const have=new Set([...items.values()].filter(x=>x.type===t).map(x=>nameKey(x.t)));
+    const add=v[t].slice(-40).filter(g=>g&&typeof g==="object"&&!Array.isArray(g)).map(g=>clean({...g,type:t,st:"drop",up:+g.up||Date.now(),at:Date.now()})).filter(g=>g.t&&!have.has(nameKey(g.t)));
+    if(!add.length)continue;const keys=new Set(add.map(g=>nameKey(g.t)));
+    recGone[t]=goneOf(t).filter(o=>!keys.has(nameKey(o.t))).concat(add).sort((a,b)=>a.up-b.up).slice(-40);n+=add.length;
+    if(recsBy[t]){recsBy[t].at=1;metaSet("recs:"+t,recsBy[t]).catch(()=>{})}}
+  if(n)metaSet("recGone",recGone).catch(()=>{});return n}
+async function restoreBackup(arr,gone){
   const rows=[];
   for(const r of arr.slice(0,MAXROWS)){if(!r||typeof r!=="object"||Array.isArray(r))continue;   /* blank or broken entries are skipped */
     const id=typeof r.id==="string"&&/^[\w-]{8,64}$/.test(r.id)?r.id:newId();const x=clean(r);if(x.t)rows.push({id,...x})}
   if(!rows.length)throw new Error("That backup has no entries in it.");
   try{await dbPutMany(rows)}catch(e){toast(saveErr(e),null,8000);return}
   for(const r of rows){const{id,...x}=r;items.set(id,x)}
-  $("idlg").close();render();showBackup();toast("Restored "+rows.length+(rows.length===1?" entry":" entries")+" from backup");
+  const ng=restoreGone(gone);
+  $("idlg").close();render();showBackup();toast("Restored "+rows.length+(rows.length===1?" entry":" entries")+(ng?" and "+ng+" “Not for me” "+(ng===1?"title":"titles"):"")+" from backup");
 }
 /* ---- past imports: list them and delete everything one created ---- */
 let importLog=[],groups=[],pendingDel=null;
