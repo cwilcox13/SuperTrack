@@ -94,6 +94,15 @@ Keep these when you refresh.
 7. **Save the builder.** Commit the updated `data/` and any script changes to `list-builder` and push.
 8. **Report.** Write a short summary: how many spares changed per category, the notable new titles, anything dropped and why, and any source that failed.
 
+## Story orders (tl.js)
+
+`tl.js` in the app holds the built-in story ("timeline") orders: `TL` maps a Wikidata franchise id to its name, a one-line note on what the order follows, the latest release year it covers (`y`), and its titles in story order as `[kind, title, year, Wikidata id]`. `WD_KIND` maps Wikidata classes to the five kinds so the app rarely needs to ask. The app shows everything Wikidata links to the franchise; titles in the story order are placed there, a newer title goes next to the one Wikidata says it follows or leads into, else at the end, and older titles the order leaves out are listed after it.
+
+- **Source of truth:** `scripts/timelines/timelines.py` (hand-written: the order and years). Only well-established placements go in; a title whose place is disputed is left out rather than guessed.
+- **Rebuild:** `python3 -I scripts/timelines/tl_build.py` resolves every title to its Wikidata item and picks each franchise (`data/tl2.json`, `data/classmap.json`; `resume NAME...` redoes only the named ones). Review any franchise whose Wikidata name differs from ours and fix `F` in `data/tl2.json`. Then `python3 -I scripts/timelines/tl_write.py YYYY-MM APP_CHECKOUT` writes `tl.js`.
+- **Refresh step (quarterly):** for each franchise, list what Wikidata now links to it that was released after its `y`; add each new title to `timelines.py` at its place in the story when that place is clear from the release's own description, then rebuild. Never remove titles, and never change `WD_KIND`.
+- **Tests:** `tests/tfrm.js` (canned Wikidata answers) must end with `errors []`; `tests/tfr.js` tries the live services.
+
 ## Publish guard
 
-`scripts/guard.sh APP_CHECKOUT` must pass before anything is pushed to `main`. It refuses unless the new commit changes only the `BEST_MORE` line of `best.js`, the `VERSION` line of `app.js` and the cache name in `sw.js`, and every spare row is plain text with a 4-digit year and a whole-number rank. The scheduled refresh runs the copy from `origin/list-builder` as fetched, never an edited one, and never changes `scripts/guard.sh` or `tests/`.
+`scripts/guard.sh APP_CHECKOUT` must pass before anything is pushed to `main`. It refuses unless the new commit changes only the `BEST_MORE` line of `best.js`, the `TL` and `TL_AT` lines of `tl.js`, the `VERSION` line of `app.js` and the cache name in `sw.js`; every spare row is plain text with a 4-digit year and a whole-number rank; and every story-order row is a known kind, plain-text title, year and Wikidata id, with no franchise or title removed and the class data unchanged. The scheduled refresh runs the copy from `origin/list-builder` as fetched, never an edited one, and never changes `scripts/guard.sh` or `tests/`.
