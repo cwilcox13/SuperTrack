@@ -366,3 +366,7 @@ header.mini .tools{margin-top:8px}
 /* bigger list posters */
 .tag{width:68px;height:68px;border-radius:12px}
 .tag.poster{width:68px;height:100px;border-radius:10px}
+
+/* franchise */
+.fry{width:40px;flex:none;text-align:center;color:var(--mut);font-weight:700;font-size:13px}.fr .srt small{display:block;color:var(--mut);font-size:12px}
+.frh{margin:10px 0 6px;font-size:15px;color:#d8d8e0}.frseg{margin:0 0 8px}

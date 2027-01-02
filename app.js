@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="195";
+const VERSION="196";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -42,6 +42,9 @@ const cleanWp=v=>{if(!v||typeof v!=="object"||!/^[A-Z]{2}$/.test(v.c||""))return
   if(v.none)return {...o,none:1};if(!(+v.id>0))return null;
   const L=a=>(Array.isArray(a)?a:[]).slice(0,30).filter(p=>Array.isArray(p)&&p[0]).map(p=>[String(p[0]).slice(0,60),LOGO.test(p[1]||"")?p[1]:""]);
   return {...o,id:Math.floor(+v.id),link:/^https:\/\/www\.themoviedb\.org\/[^\s"'<>]{1,300}$/.test(v.link||"")?v.link:"",f:L(v.f),fr:L(v.fr),r:L(v.r),b:L(v.b)}};
+/* its franchise (Wikidata): the entry's own item, the franchise item and name; none when it has no franchise */
+const cleanFr=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date.now()},Q=/^Q\d{1,12}$/;if(v.none)return {...o,none:1,...(Q.test(v.q||"")?{q:v.q}:{})};
+  if(!Q.test(v.q||"")||!Q.test(v.f||""))return null;return {...o,q:v.q,f:v.f,n:String(v.n||"").slice(0,200)}};
 /* where to read (AniList): id, when, page, matched title, links [site, url, language, kind R=read / I=official info] */
 const cleanMl=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date.now()};if(v.none)return {...o,none:1};if(!(+v.id>0))return null;
   const U=u=>/^https:\/\/[^\s"'<>]{3,400}$/.test(u||"")?u:"";
@@ -96,6 +99,7 @@ const clean=o=>({
   rl:["game","book","manga"].includes(o.type)?cleanRl(o.rl):null,
   tv:cleanTv(o.tv),
   pi:cleanPi(o.pi),
+  fr:cleanFr(o.fr),
   at:+o.at||Date.now(),
   up:+o.up||Date.now()
 });
@@ -242,7 +246,7 @@ function openForm(id){$("fmc").dataset.for="-";
   const x=id?items.get(id):clean({type:OFFER.some(o=>o[0]===ftype)?ftype:last?last.type:"film",st:"want",d:""}); /* new entries always start on Up next */
   $("dt").textContent=id?x.t:"Add entry";typeSetByHand=false;
   $("ft").value=x.t;$("fy").innerHTML=typeOpts(x.type);$("fy").value=x.type;$("fst").value=x.st;$("fst").closest("label").classList.toggle("hide",!id); /* new entries start on Up next; status shows only when editing */$("fc").value=x.c;$("fse").value=x.se;$("fpf").value=x.pf||"";$("fsn").value=x.sn;$("fd").value=x.d;$("frd").value=x.rd||(x.type==="show"&&x.tv&&x.tv.pr?x.tv.pr.slice(0,4):"");$("fn").value=x.n;rating=x.s;rType=x.type;drawRate();
-  $("fdel").classList.toggle("hide",!id);syncSeries();formPoster=null;pickedPoster=null;pickedSm=null;pickedSr=null;drawFormPoster();drawBn(id,$("fbn"));if(id)$("dt").tabIndex=-1;else $("dt").removeAttribute("tabindex");$("dt").toggleAttribute("autofocus",!!id);$("ft").toggleAttribute("autofocus",!id);$("dlg").showModal();drawSm(id);if(id){$("dt").focus({preventScroll:true})}if(id){ensureBn(id);ensureSm(id);drawSr(id);ensureSr(id)}else $("fsr").innerHTML="";if(id&&items.get(id).type==="manga"){drawMl(id);ensureMl(id)}else if(id&&items.get(id).type==="book"){drawBk(id);ensureBk(id)}else if(id&&items.get(id).type==="game"){drawGm(id);ensureGm(id)}else if(id){drawTm(id,$("ftm"));ensureWp(id)}else $("ftm").innerHTML="";
+  $("fdel").classList.toggle("hide",!id);syncSeries();formPoster=null;pickedPoster=null;pickedSm=null;pickedSr=null;drawFormPoster();drawBn(id,$("fbn"));if(id)$("dt").tabIndex=-1;else $("dt").removeAttribute("tabindex");$("dt").toggleAttribute("autofocus",!!id);$("ft").toggleAttribute("autofocus",!id);$("dlg").showModal();drawSm(id);if(id){$("dt").focus({preventScroll:true})}if(id){ensureBn(id);ensureSm(id);drawSr(id);ensureSr(id);drawFr(id);ensureFr(id)}else{$("fsr").innerHTML="";$("ffr").innerHTML=""}if(id&&items.get(id).type==="manga"){drawMl(id);ensureMl(id)}else if(id&&items.get(id).type==="book"){drawBk(id);ensureBk(id)}else if(id&&items.get(id).type==="game"){drawGm(id);ensureGm(id)}else if(id){drawTm(id,$("ftm"));ensureWp(id)}else $("ftm").innerHTML="";
 }
 $("add").onclick=()=>openForm(null);
 /* closing a window hands focus back to the row you tapped, which then shows a focus ring: drop it unless you're using a keyboard */
@@ -382,7 +386,7 @@ const recSrc={
  ?g wdt:P31 wd:Q7889 ; wikibase:sitelinks ?sl . FILTER(?sl >= 15 && ?g != wd:${q})
  FILTER NOT EXISTS { ?g wdt:P179 ?ser . wd:${q} wdt:P179 ?ser }
  OPTIONAL { ?g wdt:P577 ?d } OPTIONAL { ?g wdt:P1733 ?st }
- SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
 } GROUP BY ?g ?gLabel ORDER BY DESC(?nd) DESC(?ng) DESC(?links) LIMIT 40`;
     const j=await wdq(sparql);
     const ej=await wd("action=wbgetentities&props=claims&ids="+q).catch(()=>null),cl=(ej&&ej.entities&&ej.entities[q]&&ej.entities[q].claims)||{};
@@ -406,7 +410,7 @@ async function gmDetails(list){for(let i=0;i<list.length;i+=50){const part=list.
   for(const e of part){const cl=j&&j.entities&&j.entities[e.k]&&j.entities[e.k].claims;if(!cl)continue;Object.assign(e,gmFeat(cl));
     if(!(e.g&&e.g.length))e.g=(cl.P136||[]).map(wdVal).filter(v=>v&&v.id).map(v=>v.id)}await sleep(150)}}
 async function gmLabels(ids){ids=[...new Set(ids)].filter(n=>!tmNames.has("game:n"+n));
-  for(let i=0;i<ids.length&&i<100;i+=50){const j=await wd("action=wbgetentities&props=labels&languages=en&ids="+ids.slice(i,i+50).map(n=>"Q"+n).join("|")).catch(()=>null);
+  for(let i=0;i<ids.length&&i<100;i+=50){const j=await wd("action=wbgetentities&props=labels&languages=en|mul&ids="+ids.slice(i,i+50).map(n=>"Q"+n).join("|")).catch(()=>null);
     for(const [k,v] of Object.entries((j&&j.entities)||{})){const l=v&&v.labels&&v.labels.en&&v.labels.en.value;if(l)tmNames.set("game:n"+k.slice(1),String(l).slice(0,60))}await sleep(150)}}
 /* the finer details TMDB knows: keywords ("time loop", "heist"), who made it (creators, or a movie's director)
    and where (networks, or studios) */
@@ -490,7 +494,7 @@ async function buildRecs(t){
         /* well-known games with at least two of your favourites' themes, or by developers/directors you've liked */
         const V=a=>a.map(n=>"wd:Q"+n).join(" "),sel=`SELECT ?g ?gLabel (MIN(?d) AS ?date) (MAX(?sl) AS ?links) (SAMPLE(?st) AS ?steam) (COUNT(DISTINCT ?k) AS ?nk) WHERE {`,tail=`
  ?g wdt:P31 wd:Q7889 ; wikibase:sitelinks ?sl . FILTER(?sl >= 15) OPTIONAL { ?g wdt:P577 ?d } OPTIONAL { ?g wdt:P1733 ?st }
- SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } GROUP BY ?g ?gLabel`;
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } } GROUP BY ?g ?gLabel`;
         const qs=[];
         if(topKw.length>=2)qs.push(["kw",sel+` VALUES ?k { ${V(topKw)} } ?g wdt:P136|wdt:P921|wdt:P840 ?k .`+tail+` HAVING(COUNT(DISTINCT ?k) >= 2) ORDER BY DESC(?nk) DESC(?links) LIMIT 30`]);
         if(topCr.length)qs.push(["cr",sel+` VALUES ?k { ${V(topCr)} } ?g wdt:P178|wdt:P57 ?k .`+tail+` ORDER BY DESC(?links) LIMIT 30`]);
@@ -719,10 +723,10 @@ $("fsr").addEventListener("click",async e=>{const id=edit,x=id&&items.get(id);if
 
 /* ---- adding a whole series: a series picked from the title suggestions opens its entries ---- */
 async function wdParts(sid,me){if(!/^Q\d{1,12}$/.test(sid||""))return {n:"",l:[]};
-  const sj=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+sid),se=sj&&sj.entities&&sj.entities[sid];
+  const sj=await wd("action=wbgetentities&props=labels|claims&languages=en|mul&ids="+sid),se=sj&&sj.entities&&sj.entities[sid];
   const parts=((se&&se.claims&&se.claims.P527)||[]).filter(c=>{const v=wdVal(c);return v&&v.id}).slice(0,50);
   let l=[];
-  if(parts.length){const ids=parts.map(c=>wdVal(c).id).filter(v=>WDID.test(v||""));const pj=ids.length?await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+wdIds(ids)):null,pe=(pj&&pj.entities)||{};
+  if(parts.length){const ids=parts.map(c=>wdVal(c).id).filter(v=>WDID.test(v||""));const pj=ids.length?await wd("action=wbgetentities&props=labels|claims&languages=en|mul&ids="+wdIds(ids)):null,pe=(pj&&pj.entities)||{};
     l=parts.map((c,k)=>{const pid=wdVal(c).id,e=pe[pid];return {t:wdl(e),y:wdYear(e&&e.claims),os:wdOrd(c),o:parseFloat(wdOrd(c))||(1000+k),me:pid===me}}).filter(p=>p.t)
       .sort((a,b)=>a.o-b.o||a.y.localeCompare(b.y)).map(p=>[p.t,p.y,p.me?1:0,p.os])}
   /* many series only show up the other way round: each game or book says which series it's part of */
@@ -733,7 +737,7 @@ async function wdSeriesMembers(sid,me){if(!/^Q\d{1,12}$/.test(sid))return null;
  { wd:${sid} p:P527 ?st. ?st ps:P527 ?item. OPTIONAL{?st pq:P1545 ?ord} } UNION { ?item p:P179 ?st2. ?st2 ps:P179 wd:${sid}. OPTIONAL{?st2 pq:P1545 ?ord} }
  OPTIONAL{?item wdt:P577 ?d}
  FILTER NOT EXISTS{?item wdt:P31 wd:Q209163} FILTER NOT EXISTS{?item wdt:P31 wd:Q1066707} FILTER NOT EXISTS{?item wdt:P31 wd:Q7058673}
- SERVICE wikibase:label{bd:serviceParam wikibase:language "en".}
+ SERVICE wikibase:label{bd:serviceParam wikibase:language "en,mul".}
 } GROUP BY ?item ?itemLabel ?ord LIMIT 300`;
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
   try{const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(sparql),{signal:ctl.signal,headers:{Accept:"application/sparql-results+json"},credentials:"omit",referrerPolicy:"no-referrer"});
@@ -1338,7 +1342,7 @@ async function applyFormPoster(id,x,old){
 /* -- Episodes screen -- */
 let eid=null,openS=new Set(),eSearch=null;
 function openEps(id){eid=id;eSearch=null;const x=items.get(id),p=progress(x);openS=new Set([p.next?p.next[0]:p.up?p.up[0]:p.ss.length?p.ss[p.ss.length-1][0]:1]);drawEps();$("edlg").showModal();
-  if(stale(x))queueTv([id],true);ensureWp(id);ensureBn(id)}
+  if(stale(x))queueTv([id],true);ensureWp(id);ensureBn(id);drawFr(id);ensureFr(id)}
 function epRows(x,a,n,tv){const eps=[];
   for(let e=1;e<=n;e++){const k=epKey(a,e),on=k in x.w,inf=epInfo(x,k),ok=aired(x,k);
     const when=on?(x.w[k]?"Watched "+nice(x.w[k]):"Watched"):inf&&inf[1]?(ok?"Aired ":"Airs ")+nice(inf[1]):inf?"Date not announced":"";
@@ -2367,7 +2371,7 @@ async function wd(params){
   finally{clearTimeout(tm)}}
 /* only well-formed Wikidata ids (Q123 items, P123 properties) go into a request */
 const WDID=/^[PQ]\d{1,12}$/,wdIds=a=>[...new Set(a)].filter(v=>WDID.test(v||"")).slice(0,50).join("|");
-const wdl=e=>(e&&e.labels&&e.labels.en&&e.labels.en.value)||"";
+const wdl=e=>(e&&e.labels&&((e.labels.en&&e.labels.en.value)||(e.labels.mul&&e.labels.mul.value)))||"";
 const gmStale=x=>!x.gm||Date.now()-x.gm.at>30*864e5;
 async function ensureGm(id,force){
   const x=items.get(id);if(!x||x.type!=="game"||gBusy.has(id))return;
@@ -2379,12 +2383,12 @@ async function ensureGm(id,force){
     const isGame=r=>/video game|computer game|mobile game/i.test(r.description||"")&&!/series|franchise|character|genre|company|developer|engine|soundtrack|film|novel/i.test(r.description||"");
     const want=nameKey(x.t),hits=((sr&&sr.search)||[]).filter(isGame);
     const hit=hits.find(r=>nameKey(r.label)===want)||hits[0];
-    if(hit&&WDID.test(hit.id||"")){const ej=await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+hit.id),e=ej&&ej.entities&&ej.entities[hit.id];
+    if(hit&&WDID.test(hit.id||"")){const ej=await wd("action=wbgetentities&props=labels|claims&languages=en|mul&ids="+hit.id),e=ej&&ej.entities&&ej.entities[hit.id];
       const cl=(e&&e.claims)||{},val=c=>c&&c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value;
       const plats=(cl.P400||[]).map(val).filter(v=>v&&v.id).map(v=>v.id);
       const ext=Object.keys(cl).filter(k=>cl[k].some(c=>c.mainsnak&&c.mainsnak.datatype==="external-id")).slice(0,45);
       const ids=[...new Set(plats.concat(ext))].slice(0,50);
-      const pj=wdIds(ids)?await wd("action=wbgetentities&props=labels|claims&languages=en&ids="+wdIds(ids)):{entities:{}},pe=(pj&&pj.entities)||{};
+      const pj=wdIds(ids)?await wd("action=wbgetentities&props=labels|claims&languages=en|mul&ids="+wdIds(ids)):{entities:{}},pe=(pj&&pj.entities)||{};
       const st=[];
       for(const [name,re] of GSTORE){const pid=ext.find(k=>pe[k]&&re.test(wdl(pe[k])));if(!pid)continue;
         const fmt=val(((pe[pid].claims||{}).P1630||[])[0]),v=val(cl[pid][0]);
@@ -2474,5 +2478,145 @@ if("serviceWorker" in navigator){
   $("dlg").addEventListener("close",()=>setTimeout(maybeReload,0));
   $("idlg").addEventListener("close",()=>setTimeout(maybeReload,0));
 }
+/* ---- Franchise: every movie, show, game, manga and book of the franchise an entry belongs to (from Wikidata),
+   in release order, and in story order for the franchises whose order is built into tl.js.
+   Only Wikidata ids and the entry's title leave the phone; your log never does. ---- */
+const FRK=["film","show","game","manga","book"],FRN={film:"Movies",show:"TV",game:"Games",manga:"Manga",book:"Books"},FR1={film:"Movie",show:"TV",game:"Game",manga:"Manga",book:"Book"};
+const FRQ=/^Q\d{1,12}$/,frQ=v=>((String(v||"").match(/(Q\d{1,12})$/)||[])[1])||"";
+const frBusy=new Set(),frErr=new Set(),frMem=new Map(),frOpen=new Set();
+let frOrder=localStorage.getItem("frOrder")==="tl"?"tl":"rel",frView=null;
+/* Wikidata classes already sorted into a kind: built in (tl.js), plus the ones learned on this phone */
+let frKind={};try{const v=JSON.parse(localStorage.getItem("wdKind")||"{}");if(v&&typeof v==="object")for(const k of Object.keys(v).slice(0,6000))if(FRQ.test(k)&&/^(film|show|game|manga|book|x|)$/.test(v[k]))frKind[k]=v[k]}catch(e){}
+const kindOf=c=>c in WD_KIND?WD_KIND[c]:frKind[c];
+const frStale=x=>!x.fr||Date.now()-x.fr.at>(x.fr.none?(x.fr.q?14:2):30)*864e5;
+const frYear=x=>String(x.rd||(x.tv&&x.tv.pr)||"").slice(0,4);
+
+/* 1. which Wikidata item the entry is: by the ids SuperTrack already found for it, else by its title */
+const FRDESC={film:/\b(film|movie)\b/i,show:/television|\btv\b|web series|anime|miniseries|animated series|sitcom|drama series/i,game:/video game|computer game|mobile game/i,manga:/manga|manhwa|manhua|webtoon|comic/i,book:/novel|book|novella|literary work/i};
+async function frItemQ(x){
+  if(x.type==="game"&&x.gm&&FRQ.test(x.gm.id||""))return x.gm.id;
+  const ids=[];
+  if(x.type==="film"&&x.tm>0)ids.push(["P4947",String(x.tm)]);
+  if(x.type==="show"){if(x.tv&&x.tv.id>0)ids.push(["P8600",String(x.tv.id)]);if(x.tm>0)ids.push(["P4983",String(x.tm)])}
+  const im=x.im||(x.tv&&x.tv.imdb)||"";if((x.type==="film"||x.type==="show")&&/^tt\d{5,10}$/.test(im))ids.push(["P345",im]);
+  if(x.type==="manga"&&x.ml&&x.ml.id>0)ids.push(["P8731",String(x.ml.id)]);
+  if(x.type==="book"&&x.bk&&/^\/works\/OL\d+W$/.test(x.bk.key||""))ids.push(["P648",x.bk.key.slice(7)]);
+  /* every value above is a number, tt-id or OL-id, checked, so nothing typed goes into the query */
+  if(ids.length){const j=await wdq(`SELECT ?it WHERE { ${ids.map(([p,v])=>`{ ?it wdt:${p} "${v}" }`).join(" UNION ")} } LIMIT 1`);
+    const b=j&&j.results&&j.results.bindings&&j.results.bindings[0],q=b&&frQ(b.it&&b.it.value);if(q)return q}
+  const want=nameKey(x.t),y=frYear(x);
+  let sr=null;try{sr=await wd("action=wbsearchentities&type=item&language=en&uselang=en&limit=10&search="+encodeURIComponent(x.t))}catch(e){}
+  if(!sr){/* search unavailable: the query service, by exact title (quoted and escaped, so it stays a plain string) */
+    const lit='"'+String(x.t).slice(0,200).replace(/[\u0000-\u001f]/g," ").replace(/[\\"]/g,"\\$&")+'"';
+    const j=await wdq(`SELECT ?it (SAMPLE(?ds) AS ?d) (MIN(?dt) AS ?date) WHERE { VALUES ?l { ${lit}@en ${lit}@mul } ?it rdfs:label ?l . ?it wikibase:sitelinks ?n FILTER(?n>=2) OPTIONAL { ?it schema:description ?ds FILTER(LANG(?ds)="en") } OPTIONAL { ?it wdt:P577|wdt:P580 ?dt } } GROUP BY ?it LIMIT 20`);
+    if(!j)throw new Error("net");
+    sr={search:(j.results.bindings||[]).map(b=>({id:frQ(b.it&&b.it.value),label:x.t,description:((b.d&&b.d.value)||"")+" "+String((b.date&&b.date.value)||"").slice(0,4)}))}}
+  const hits=((sr&&sr.search)||[]).filter(r=>FRQ.test(r.id||"")&&nameKey(r.label)===want&&FRDESC[x.type].test(r.description||"")&&!/\b(franchise|episode|season|character|soundtrack|(film|book|novel|game|video game) series|series of)\b/i.test(r.description||""));
+  const h=(y&&hits.find(r=>String(r.description||"").includes(y)))||(hits.length===1?hits[0]:null);
+  return h?h.id:""}
+
+/* 2. its franchise: a built-in story order that lists it wins, then the franchise it (or its series) belongs to.
+   A plain series counts only for TV and manga: movies, books and games have their own Series section */
+async function frFind(q,type){
+  for(const f of Object.keys(TL))if(TL[f].l.some(e=>e[3]===q))return {f,n:TL[f].n};
+  const j=await wdq(`SELECT ?f ?w ?le ?lm WHERE { { wd:${q} wdt:P8345 ?f BIND(1 AS ?w) } UNION { wd:${q} wdt:P179 ?s . ?s wdt:P8345 ?f BIND(2 AS ?w) }
+ UNION { wd:${q} wdt:P179 ?f BIND(3 AS ?w) } UNION { wd:${q} wdt:P179 ?s2 . ?s2 wdt:P179 ?f BIND(4 AS ?w) }
+ OPTIONAL { ?f rdfs:label ?le FILTER(LANG(?le)="en") } OPTIONAL { ?f rdfs:label ?lm FILTER(LANG(?lm)="mul") } }`);
+  if(!j)throw new Error("net");
+  const c=[];for(const b of j.results.bindings||[]){const f=frQ(b.f&&b.f.value);if(f)c.push({f,w:+((b.w&&b.w.value)||9),n:cut((b.le||b.lm||{}).value,200)})}
+  const tl=c.find(v=>TL[v.f]);if(tl)return {f:tl.f,n:TL[tl.f].n};
+  const best=c.filter(v=>v.n&&(v.w<=2||!SRT.includes(type))).sort((a,b)=>a.w-b.w)[0];
+  return best?{f:best.f,n:best.n}:null}
+
+/* 3. everything in the franchise: items that name it as their franchise or series, or whose series does */
+async function frClassify(cs){
+  const need=[...new Set(cs)].filter(c=>FRQ.test(c)&&kindOf(c)===undefined).slice(0,600);
+  for(let i=0;i<need.length;i+=150){const part=need.slice(i,i+150);
+    const j=await wdq(`SELECT ?c ?k WHERE { VALUES ?c { ${part.map(c=>"wd:"+c).join(" ")} } ?c wdt:P279* ?root . VALUES (?root ?k) { ${WD_ROOTS} } }`);
+    if(!j)continue;for(const c of part)frKind[c]="";
+    const got={};for(const b of j.results.bindings||[]){const c=frQ(b.c&&b.c.value),k=b.k&&b.k.value;if(c)(got[c]=got[c]||[]).push(k)}
+    for(const c in got)frKind[c]=got[c].includes("x")?"x":FRK.find(k=>got[c].includes(k))||""}
+  try{const ks=Object.keys(frKind);if(ks.length>6000)for(const k of ks.slice(0,ks.length-6000))delete frKind[k];localStorage.setItem("wdKind",JSON.stringify(frKind))}catch(e){}}
+async function frMembers(f){
+  const c=frMem.get(f);if(c&&Date.now()-c.at<6*36e5)return c.l;
+  const j=await wdq(`SELECT ?it (SAMPLE(?le) AS ?te) (SAMPLE(?lm) AS ?tm) (GROUP_CONCAT(DISTINCT ?c) AS ?cs) (MIN(?d) AS ?date) (SAMPLE(?fo) AS ?f1) (SAMPLE(?fb) AS ?f2) WHERE {
+ { ?it wdt:P8345 wd:${f} } UNION { ?it wdt:P179 wd:${f} } UNION { ?it wdt:P179 ?s . ?s wdt:P8345 wd:${f} }
+ ?it wdt:P31 ?c . OPTIONAL { ?it rdfs:label ?le FILTER(LANG(?le)="en") } OPTIONAL { ?it rdfs:label ?lm FILTER(LANG(?lm)="mul") }
+ OPTIONAL { ?it wdt:P577|wdt:P580 ?d } OPTIONAL { ?it wdt:P155 ?fo } OPTIONAL { ?it wdt:P156 ?fb } } GROUP BY ?it LIMIT 3000`);
+  if(!j)throw new Error("net");
+  const rows=[];for(const b of j.results.bindings||[]){const q=frQ(b.it&&b.it.value),t=cut((b.te||b.tm||{}).value,200);
+    if(!q||!t||/^Q\d+$/.test(t)||/^untitled\b/i.test(t))continue;const y=String((b.date&&b.date.value)||"").slice(0,4);
+    rows.push({q,t,cs:String((b.cs&&b.cs.value)||"").split(" ").map(frQ).filter(Boolean),y:/^\d{4}$/.test(y)?y:"",f1:frQ(b.f1&&b.f1.value),f2:frQ(b.f2&&b.f2.value)})}
+  await frClassify(rows.flatMap(r=>r.cs));
+  const l=[];for(const r of rows){const ks=r.cs.map(kindOf);if(ks.includes("x"))continue;const k=FRK.find(v=>ks.includes(v));if(k)l.push({q:r.q,t:r.t,k,y:r.y,f1:r.f1,f2:r.f2})}
+  /* titles in the built-in story order that Wikidata doesn't link to the franchise */
+  const T=TL[f];if(T){const ty=new Map(T.l.map(([k,t,y])=>[k+"|"+nameKey(t),String(y)]));for(const m of l)if(!m.y){const y=ty.get(m.k+"|"+nameKey(m.t));if(y)m.y=y}
+    const have=new Set(l.map(m=>m.q)),hk=new Set(l.map(m=>m.k+"|"+nameKey(m.t)));
+    T.l.forEach(([k,t,y,q],i)=>{if(q?have.has(q):hk.has(k+"|"+nameKey(t)))return;if(!q&&hk.has(k+"|"+nameKey(t)))return;l.push({q:q||"tl"+i,t,k,y:String(y),f1:"",f2:""})})}
+  frMem.set(f,{at:Date.now(),l});if(frMem.size>12)frMem.delete(frMem.keys().next().value);
+  return l}
+
+/* story order: the built-in order first; a newer title goes next to the one Wikidata says it follows or leads into,
+   else at the end; older titles the built-in order leaves out are listed after it */
+function frStory(f,l){const T=TL[f];if(!T)return null;
+  const at=new Map(),nk=new Map();T.l.forEach(([k,t,y,q],i)=>{if(q)at.set(q,i);const key=k+"|"+nameKey(t);if(!nk.has(key))nk.set(key,[]);nk.get(key).push([i,+y])});
+  const placed=[],rest=[];
+  for(const m of l){let i=at.get(m.q);if(i===undefined&&/^tl\d+$/.test(m.q))i=+m.q.slice(2);
+    if(i===undefined){const c=(nk.get(m.k+"|"+nameKey(m.t))||[]).find(([,y])=>!m.y||Math.abs(+m.y-y)<=1);if(c&&!T.l[c[0]][3])i=c[0]}
+    if(i===undefined)rest.push(m);else placed.push([i,m])}
+  const seq=placed.sort((a,b)=>a[0]-b[0]||(a[1].y||"9999").localeCompare(b[1].y||"9999")).map(p=>p[1]);
+  const isNew=m=>!m.y||+m.y>T.y,fresh=rest.filter(isNew).sort((a,b)=>(a.y||"9999").localeCompare(b.y||"9999")||a.t.localeCompare(b.t)),old=rest.filter(m=>!isNew(m));
+  const tail=[];let left=fresh,moved=true;
+  while(moved&&left.length){moved=false;const next=[];
+    for(const m of left){let j=m.f1?seq.findIndex(o=>o.q===m.f1):-1;if(j>=0){seq.splice(j+1,0,m);moved=true;continue}
+      j=m.f2?seq.findIndex(o=>o.q===m.f2):-1;if(j>=0){seq.splice(j,0,m);moved=true;continue}next.push(m)}
+    left=next}
+  for(const m of left){seq.push(m);tail.push(m.q)}
+  return {seq,old:old.sort((a,b)=>(a.y||"9999").localeCompare(b.y||"9999")),tail:new Set(tail),fresh:new Set(fresh.map(m=>m.q))}}
+
+async function ensureFr(id,force){const x=items.get(id);if(!x||!FRK.includes(x.type)||frBusy.has(id))return;
+  if(!navigator.onLine){drawFr(id);return}
+  if(!force&&!frStale(x)&&(!x.fr||x.fr.none||frMem.has(x.fr.f)))return;
+  frBusy.add(id);frErr.delete(id);drawFr(id);
+  try{let fr=x.fr;
+    if(force||frStale(x)){const q=(fr&&fr.q)||await frItemQ(x),f=q?await frFind(q,x.type):null;
+      fr=f?{at:Date.now(),q,f:f.f,n:f.n}:{at:Date.now(),none:1,...(q?{q}:{})};
+      const cur=items.get(id);if(!cur)return;const y=clean({...cur,fr});items.set(id,y);await put(id,y)}
+    if(fr&&!fr.none)await frMembers(fr.f)}
+  catch(e){frErr.add(id)}
+  finally{frBusy.delete(id);drawFr(id)}}
+
+const frEl=id=>$("dlg").open&&edit===id?$("ffr"):$("edlg").open&&eid===id?$("efr"):null;
+function frRow(m,me,i,tag,note){const o=me?null:srFind(m.t,m.k),ox=o&&items.get(o),soon=m.y&&+m.y>new Date().getFullYear();
+  return `<li class="${me?"me":""}"><span class="fry">${esc(m.y||"TBA")}</span><span class="srt">${esc(m.t)}${tag||soon||note?`<small>${[tag?FR1[m.k]:"",soon?"Upcoming":"",note||""].filter(Boolean).map(esc).join(" · ")}</small>`:""}</span>`
+    +(me?'<span class="src">This one</span>':ox?`<button class="lnk" type="button" data-fro="${esc(o)}">${esc(TABN[tabOf(ox)])}</button>`:`<button class="btn" type="button" data-fra="${i}">+ Up next</button>`)+"</li>"}
+function drawFr(id){const el=frEl(id);if(!el)return;const x=items.get(id);
+  if(!x||!FRK.includes(x.type)){el.innerHTML="";return}
+  const fr=x.fr&&!x.fr.none?x.fr:null,c=fr&&frMem.get(fr.f);
+  if(!c){el.innerHTML=frBusy.has(id)?'<h3>Franchise</h3><p class="src">Looking for a franchise…</p>':fr&&frErr.has(id)?`<h3>Franchise</h3><p class="src">Couldn't load ${esc(fr.n)}. <button class="lnk" type="button" data-frretry>Try again</button></p>`:"";return}
+  const l=c.l,T=TL[fr.f],me=m=>m.q===fr.q||(!FRQ.test(m.q)&&m.k===x.type&&nameKey(m.t)===nameKey(x.t));
+  const n={};for(const m of l)n[m.k]=(n[m.k]||0)+1;
+  const view=[];const push=m=>{view.push(m);return view.length-1};
+  let body="";const st=T&&frOrder==="tl"?frStory(fr.f,l):null;
+  if(st){body=`<p class="src">${esc(T.why)}</p><ol class="srl fr">${st.seq.map(m=>frRow(m,me(m),push(m),1,st.tail.has(m.q)?"New, placed at the end for now":st.fresh.has(m.q)?"New":"")).join("")}</ol>`;
+    if(st.old.length){const open=frOpen.has("old");body+=`<h4 class="frh">Not in the story order · ${st.old.length}</h4>`+(open?`<ol class="srl fr">${st.old.map(m=>frRow(m,me(m),push(m),1)).join("")}</ol>`:`<div class="btns"><button class="btn" type="button" data-frmore="old">Show them</button></div>`)}}
+  else for(const k of FRK){const g=l.filter(m=>m.k===k).sort((a,b)=>(a.y||"9999").localeCompare(b.y||"9999")||a.t.localeCompare(b.t));if(!g.length)continue;
+    const open=frOpen.has(k)||g.length<=10,shown=open?g:g.slice(0,8);
+    body+=`<h4 class="frh">${FRN[k]} · ${g.length}</h4><ol class="srl fr">${shown.map(m=>frRow(m,me(m),push(m))).join("")}</ol>`+(open?"":`<div class="btns"><button class="btn" type="button" data-frmore="${k}">Show all ${g.length}</button></div>`)}
+  frView={id,view};
+  el.innerHTML=`<h3>Franchise</h3><p class="sline"><b>${esc(fr.n)}</b> · ${l.length} ${l.length===1?"title":"titles"}</p>`
+    +(T?`<div class="chips frseg" role="group" aria-label="Order"><button class="chip" type="button" data-frord="rel" aria-pressed="${frOrder!=="tl"}">Release order</button><button class="chip" type="button" data-frord="tl" aria-pressed="${frOrder==="tl"}">Story order</button></div>`:"")
+    +body+`<p class="src">From <a class="lnk" href="https://www.wikidata.org/wiki/${esc(fr.f)}" target="_blank" rel="noopener noreferrer">Wikidata</a>${T?" · story order built into SuperTrack":""}</p>`}
+function frClick(e){const id=frView&&frView.id,x=id&&items.get(id);
+  if(e.target.closest("[data-frretry]")){if(id)ensureFr(id,true);return}
+  if(!x)return;
+  const ob=e.target.closest("[data-frord]");if(ob){frOrder=ob.dataset.frord==="tl"?"tl":"rel";try{localStorage.setItem("frOrder",frOrder)}catch(er){}drawFr(id);return}
+  const mb=e.target.closest("[data-frmore]");if(mb){frOpen.add(mb.dataset.frmore);drawFr(id);return}
+  const o=e.target.closest("[data-fro]");if(o){const to=o.dataset.fro;if(!items.has(to))return;for(const d of ["dlg","edlg"])if($(d).open)$(d).close();setTimeout(()=>openItem(to),50);return}
+  const a=e.target.closest("[data-fra]");if(!a)return;const m=frView.view[+a.dataset.fra];if(!m||srFind(m.t,m.k)||!OFFER.some(v=>v[0]===m.k))return;
+  const nid=newId(),y=clean({t:m.t,type:m.k,st:"want",rd:m.y,up:Date.now(),at:Date.now()});
+  items.set(nid,y);render();put(nid,y);showBackup();queuePosters([nid]);haptic("tick");drawFr(id);
+  toast("Added “"+m.t.slice(0,30)+"” to Up next",()=>{items.delete(nid);render();dbDel(nid).catch(()=>{});drawFr(id)})}
+$("ffr").addEventListener("click",frClick);$("efr").addEventListener("click",frClick);
 render();
 }
