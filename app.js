@@ -3,7 +3,7 @@
    blank the page and stop, so it can't be shown invisibly to trick taps */
 if(window.top!==window.self){document.documentElement.replaceChildren();throw new Error("SuperTrack won't run inside a frame")}
 {
-const VERSION="198";
+const VERSION="199";
 const TYPES=[["show","TV show","TV"],["film","Movie","MOV"],["book","Book","BK"],["game","Game","GM"],["manga","Manga","MG"],["pod","Podcast","POD",1],["other","Other","…",1],["music","Album","ALB",1]];
 const RECT={show:"TV shows",film:"Movies",book:"Books",game:"Games",manga:"Manga"};
 /* entries with a retired type (4th field) still show, but the type is no longer offered */
@@ -43,8 +43,9 @@ const cleanWp=v=>{if(!v||typeof v!=="object"||!/^[A-Z]{2}$/.test(v.c||""))return
   const L=a=>(Array.isArray(a)?a:[]).slice(0,30).filter(p=>Array.isArray(p)&&p[0]).map(p=>[String(p[0]).slice(0,60),LOGO.test(p[1]||"")?p[1]:""]);
   return {...o,id:Math.floor(+v.id),link:/^https:\/\/www\.themoviedb\.org\/[^\s"'<>]{1,300}$/.test(v.link||"")?v.link:"",f:L(v.f),fr:L(v.fr),r:L(v.r),b:L(v.b)}};
 /* its franchise (Wikidata): the entry's own item, the franchise item and name; none when it has no franchise */
-const cleanFr=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date.now()},Q=/^Q\d{1,12}$/;if(v.none)return {...o,none:1,...(Q.test(v.q||"")?{q:v.q}:{})};
-  if(!Q.test(v.q||"")||!Q.test(v.f||""))return null;return {...o,q:v.q,f:v.f,n:String(v.n||"").slice(0,200)}};
+const cleanFr=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date.now()},Q=/^Q\d{1,12}$/;
+  const k=typeof v.k==="string"?{k:v.k.slice(0,400)}:{};if(v.none)return {...o,none:1,...k,...(Q.test(v.q||"")?{q:v.q}:{})};
+  if(!Q.test(v.q||"")||!Q.test(v.f||""))return null;return {...o,...k,q:v.q,f:v.f,n:String(v.n||"").slice(0,200)}};
 /* where to read (AniList): id, when, page, matched title, links [site, url, language, kind R=read / I=official info] */
 const cleanMl=v=>{if(!v||typeof v!=="object")return null;const o={at:+v.at||Date.now()};if(v.none)return {...o,none:1};if(!(+v.id>0))return null;
   const U=u=>/^https:\/\/[^\s"'<>]{3,400}$/.test(u||"")?u:"";
@@ -923,7 +924,7 @@ async function changeShow(id,fn){const x=items.get(id);if(!x)return null;const y
     haptic(y.st==="done"&&x.st!=="done"?"finish":x.st==="want"&&y.st==="doing"?"start":n1>n0?"tick":"")}items.set(id,y);render();if($("edlg").open&&eid===id)drawEps();await put(id,y);askRating(id,x);return x}
 /* watching the last episode of a show that has ended marks it Finished */
 /* an ended show you're caught up on is Finished, dated by the last episode you watched (or today if no dates are known) */
-function autoFinish(y){if(y.type==="show"&&y.tv&&y.tv.st==="Ended"&&y.st!=="done"&&y.st!=="drop"){const p=progress(y);if(p.tot&&!p.next&&!p.up){y.st="done";if(!y.d)y.d=Object.values(y.w).filter(Boolean).sort().pop()||today()}}}
+function autoFinish(y){if(y.type==="show"&&y.tv&&y.tv.st==="Ended"&&y.st!=="done"&&y.st!=="drop"){const p=progress(y);if(p.tot&&!p.next&&!p.up){y.st="done";const last=Object.values(y.w).filter(Boolean).sort().pop();if(!y.d||(last&&last>y.d))y.d=last||today()}}}
 /* shows already in the log that are caught up on and have ended */
 function finishCaughtUp(){const ch=[];for(const [id,x] of items){if(x.type!=="show")continue;const y=clean({...x,w:{...x.w}});autoFinish(y);if(y.st!==x.st){items.set(id,y);ch.push({id,...y,was:[x.st,x.d]})}}
   if(ch.length){render();dbPutMany(ch.map(({was,...r})=>r)).catch(()=>{});toast("Marked "+ch.length+(ch.length===1?" ended show":" ended shows")+" you're caught up on as Finished",async()=>{for(const r of ch){const x=items.get(r.id);if(!x)continue;const y=clean({...x,st:r.was[0],d:r.was[1]});items.set(r.id,y);await put(r.id,y)}render()},8000)}}
@@ -2492,7 +2493,9 @@ let frOrder=localStorage.getItem("frOrder")==="tl"?"tl":"rel",frView=null;
 /* Wikidata classes already sorted into a kind: built in (tl.js), plus the ones learned on this phone */
 let frKind={};try{const v=JSON.parse(localStorage.getItem("wdKind")||"{}");if(v&&typeof v==="object")for(const k of Object.keys(v).slice(0,6000))if(FRQ.test(k)&&/^(film|show|game|manga|book|x|)$/.test(v[k]))frKind[k]=v[k]}catch(e){}
 const kindOf=c=>c in WD_KIND?WD_KIND[c]:frKind[c];
-const frStale=x=>!x.fr||Date.now()-x.fr.at>(x.fr.none?(x.fr.q?14:2):30)*864e5;
+/* what the franchise was looked up for: renaming the entry or changing its type means looking again */
+const frSig=x=>x.type+"|"+nameKey(x.t);
+const frStale=x=>!x.fr||x.fr.k!==frSig(x)||Date.now()-x.fr.at>(x.fr.none?(x.fr.q?14:2):30)*864e5;
 const frYear=x=>String(x.rd||(x.tv&&x.tv.pr)||"").slice(0,4);
 
 /* 1. which Wikidata item the entry is: by the ids SuperTrack already found for it, else by its title */
@@ -2583,8 +2586,8 @@ async function ensureFr(id,force){const x=items.get(id);if(!x||!FRK.includes(x.t
   if(!force&&!frStale(x)&&(!x.fr||x.fr.none||frMem.has(x.fr.f)))return;
   frBusy.add(id);frErr.delete(id);drawFr(id);
   try{let fr=x.fr;
-    if(force||frStale(x)){const q=(fr&&fr.q)||await frItemQ(x),f=q?await frFind(q,x.type):null;
-      fr=f?{at:Date.now(),q,f:f.f,n:f.n}:{at:Date.now(),none:1,...(q?{q}:{})};
+    if(force||frStale(x)){const k=frSig(x),q=(fr&&fr.q&&fr.k===k&&fr.q)||await frItemQ(x),f=q?await frFind(q,x.type):null;
+      fr=f?{at:Date.now(),k,q,f:f.f,n:f.n}:{at:Date.now(),k,none:1,...(q?{q}:{})};
       const cur=items.get(id);if(!cur)return;const y=clean({...cur,fr});items.set(id,y);await put(id,y)}
     if(fr&&!fr.none)await frMembers(fr.f)}
   catch(e){frErr.add(id)}
@@ -2596,7 +2599,7 @@ function frRow(m,me,i,tag,note){const o=me?null:srFind(m.t,m.k),ox=o&&items.get(
     +(me?'<span class="src">This one</span>':ox?`<button class="lnk" type="button" data-fro="${esc(o)}">${esc(TABN[tabOf(ox)])}</button>`:`<button class="btn" type="button" data-fra="${i}">+ Up next</button>`)+"</li>"}
 function drawFr(id){const el=frEl(id);if(!el)return;const x=items.get(id);
   if(!x||!FRK.includes(x.type)){el.innerHTML="";return}
-  const fr=x.fr&&!x.fr.none?x.fr:null,c=fr&&frMem.get(fr.f);
+  const fr=x.fr&&!x.fr.none&&x.fr.k===frSig(x)?x.fr:null,c=fr&&frMem.get(fr.f);
   if(!c){el.innerHTML=frBusy.has(id)?'<h3>Franchise</h3><p class="src">Looking for a franchise…</p>':fr&&frErr.has(id)?`<h3>Franchise</h3><p class="src">Couldn't load ${esc(fr.n)}. <button class="lnk" type="button" data-frretry>Try again</button></p>`:"";return}
   const l=c.l,T=TL[fr.f],me=m=>m.q===fr.q||(!FRQ.test(m.q)&&m.k===x.type&&nameKey(m.t)===nameKey(x.t));
   const n={};for(const m of l)n[m.k]=(n[m.k]||0)+1;
